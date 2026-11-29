@@ -406,7 +406,8 @@ def check_citations(answer: str, sources: list[str] | int) -> tuple[str, int, li
     cite once at the end of a short run of sentences. Anything else uncited
     is dropped. Citations to sources that do not exist are removed. Broken
     fragments, and sentences naming people or works that their cited sources
-    never mention, are dropped too.
+    never mention, are dropped too, and so are claims of watching or
+    listening on a media site that quote no title from the sources.
     """
     texts = sources if isinstance(sources, list) else [""] * sources
     n_sources = len(texts)
@@ -433,7 +434,8 @@ def check_citations(answer: str, sources: list[str] | int) -> tuple[str, int, li
         if not valid:
             waiting.append(body)
             continue
-        if any(texts) and unsupported_names(body, " ".join(texts[n - 1] for n in valid)):
+        cited_text = " ".join(texts[n - 1] for n in valid)
+        if any(texts) and (unsupported_names(body, cited_text) or media.unbacked_claim(body, cited_text)):
             dropped += 1
             continue
         for w in waiting:
@@ -590,7 +592,9 @@ def activity_matches(question: str, period: Period | None, tz, limit: int = 3) -
     grouped: dict[tuple, dict] = {}
     for s in db.sessions_between(since, until):
         title = s["window_title"] or ""
-        if title == "[excluded]":
+        # Excluded windows, and titles that name nothing ("(643) YouTube 🔊"
+        # on a feed page), are not evidence of what was watched or read.
+        if title == "[excluded]" or media.bare_title(title):
             continue
         hay = set(re.findall(r"[a-z0-9]+", (title + " " + s["app_name"]).lower()))
         score = 2 * len(words & hay) + len(app_words & set(re.findall(r"[a-z0-9]+", s["app_name"].lower())))

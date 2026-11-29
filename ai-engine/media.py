@@ -66,6 +66,32 @@ def clean_title(title: str) -> str:
     return " ".join(t.split()).strip(" -–—|•·")
 
 
+_SITE_NAMES = {name.lower() for name, _ in list(SITES.values()) + list(APPS.values())}
+
+
+def bare_title(title: str) -> bool:
+    """A window title that names no video, song or page: empty, or just a
+    site ("(643) YouTube 🔊" while a feed plays in the background)."""
+    name = clean_title(title).lower()
+    return not name or name in _SITE_NAMES or name in ("spotify premium", "spotify free")
+
+
+MEDIA_VERBS = re.compile(r"\b(watch(?:ed|ing)?|listen(?:ed|ing)?|play(?:ed|ing)?|stream(?:ed|ing)?)\b", re.IGNORECASE)
+_QUOTED = re.compile(r'["“]([^"”]{3,})["”]')
+
+
+def unbacked_claim(sentence: str, evidence: str) -> bool:
+    """A sentence that says the user watched or listened to something on a
+    media site but quotes no title found in its sources ("You listened to
+    YouTube audio content at 20:07")."""
+    if not MEDIA_VERBS.search(sentence):
+        return False
+    known = evidence.lower()
+    if not any(site in known for site in _SITE_NAMES):
+        return False   # not about a media site: "I watched the lecture" in a note
+    return not any(t.lower().strip() in known for t in _QUOTED.findall(sentence))
+
+
 def is_item_page(site: str, url: str) -> bool:
     if not url:  # a desktop app: its title is the playing item
         return True

@@ -79,6 +79,7 @@ def main() -> None:
         os.environ["ENGRAM_LLM_FILE"] = args.model
 
     import paths  # noqa: F401  (offline mode)
+    import media
     import fake_models
     import recall
     import store
@@ -143,12 +144,18 @@ def main() -> None:
         found = list(expand([s["id"] for s in meta.get("sources", [])]))
         cited = list(expand([s["id"] for s in done.get("sources", [])]))
         abstained = answer.strip() == recall.NOT_FOUND
+        # Sentences that claim watching or listening with no title behind them.
+        evidence = " ".join(" ".join(str(c.get(k, "")) for k in ("app_name", "window_title", "url", "snippet"))
+                            for c in done.get("sources", []))
+        unbacked = [x for x in recall.split_sentences(answer) if media.unbacked_claim(x, evidence)]
         rows.append({
             "kind": kind, "question": question, "route": done.get("route"), "answer": answer,
             "found": found, "cited": cited, "gold": gold, "abstained": abstained,
             "claimed": claims(answer, forbidden),
+            "unbacked": unbacked,
             "correct": (abstained if kind == "unanswerable"
-                        else (not abstained and matches(answer, groups) and not claims(answer, forbidden))),
+                        else (not abstained and matches(answer, groups) and not claims(answer, forbidden)
+                              and not unbacked)),
             "retrieved_gold": bool(set(gold) & set(found)) if gold else None,
             "cited_gold": bool(set(gold) & set(cited)) if gold else None,
             "first_token": first_token, "total": total, "tokens": tokens,
@@ -179,6 +186,7 @@ def main() -> None:
         "abstention_on_unanswerable": sum(r["abstained"] for r in unans) / len(unans),
         "false_abstention_on_content": sum(r["abstained"] for r in content) / len(content),
         "sidebar_claims": sum(bool(r["claimed"]) for r in rows),
+        "untitled_media_claims": sum(len(r["unbacked"]) for r in rows),
         "uncited_sentences_dropped": sum(r["dropped"] for r in rows),
         "first_token_s": {"p50": pct([r["first_token"] for r in model_rows], 50), "p95": pct([r["first_token"] for r in model_rows], 95)},
         "full_answer_s": {"p50": pct([r["total"] for r in model_rows], 50), "p95": pct([r["total"] for r in model_rows], 95)},
@@ -217,6 +225,7 @@ def markdown(name: str, report: dict, rows: list[dict], fx) -> str:
         f"| Correct abstention on unanswerable | {pc(report['abstention_on_unanswerable'])} |",
         f"| Wrong abstention on answerable content | {pc(report['false_abstention_on_content'])} |",
         f"| Answers claiming something only seen in a sidebar or feed | {report['sidebar_claims']} |",
+        f"| Sentences claiming watching or listening with no title behind them | {report['untitled_media_claims']} |",
         f"| First token p50 / p95 | {report['first_token_s']['p50']:.2f} s / {report['first_token_s']['p95']:.2f} s |",
         f"| Full answer p50 / p95 | {report['full_answer_s']['p50']:.2f} s / {report['full_answer_s']['p95']:.2f} s |",
         "",

@@ -21,7 +21,7 @@ runs in CI, or to a measurement script whose output is committed under
 removed or reworded.
 
 **A harder, independent evaluation.** `evaluation/workday_fixture.py` scripts
-a synthetic workday with 43 questions. Each question has the words a correct
+a synthetic workday with 44 questions. Each question has the words a correct
 answer must contain, the words it must not contain, and the memories that
 support it. All of it was written before the first run and is not tuned
 afterwards; the pipeline is fixed instead, and each report keeps its misses.
@@ -45,7 +45,10 @@ of such pages are shown to the model by their title only.
 **Answers are checked for what they claim.** On top of the citation check
 (ADR 0012), Recall drops sentences with misplaced or unbalanced quotes, and
 sentences that name capitalised people or works that the cited sources
-never mention. The sentence splitter no longer splits on initials ("U.S.A"),
+never mention, and sentences saying the user watched or listened to
+something on a media site that quote no title from their sources. Window
+titles that name nothing ("YouTube" with a speaker icon) are not offered
+as sources at all. The sentence splitter no longer splits on initials ("U.S.A"),
 on punctuation inside a quoted title, or on dots inside words
 ("parser.py"). The prompts tell the model to name videos and songs only by
 their quoted titles.

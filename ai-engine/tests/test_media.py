@@ -54,3 +54,38 @@ def test_old_video_captures_are_shown_by_title(fresh_store):
     untitled = {**old, "id": "m3", "window_title": "", "url": "https://www.youtube.com/watch?v=def"}
     sources = recall.build_sources([old, feed, untitled], "what did I watch")
     assert [s.snippet for s in sources] == ['Watched on YouTube: "Paper Moons Reaction"']
+
+
+@pytest.mark.parametrize("title,bare", [
+    ("(643) YouTube 🔊", True), ("", True), ("YouTube Music", True), ("Spotify Premium", True),
+    ("(643) Bulbulay Ep 251 - ARY Digital Drama - YouTube 🔊", False), ("Lo-Fi Beats - YouTube", False),
+])
+def test_bare_titles_name_nothing(title, bare):
+    assert media.bare_title(title) is bare
+
+
+def test_watching_or_listening_needs_a_title_from_the_sources():
+    import recall
+
+    feed = ["Google Chrome (643) YouTube 🔊 for 5 minutes"]
+    video = ['Google Chrome Watched on YouTube: "Bulbulay Ep 251 - ARY Digital Drama"']
+    clean, dropped, _ = recall.check_citations("You listened to YouTube audio content at 20:07 [1].", feed)
+    assert clean == "" and dropped == 1
+    ok = 'You watched "Bulbulay Ep 251 - ARY Digital Drama" on YouTube today [1].'
+    assert recall.check_citations(ok, video)[0] == ok
+    # Not about a media site: left alone.
+    assert recall.check_citations("You watched the Raft lecture [1].", ["Notes Raft lecture"])[0] == "You watched the Raft lecture [1]."
+
+
+def test_feed_sessions_are_not_offered_as_sources(fresh_store):
+    from datetime import datetime, timedelta, timezone
+
+    import db
+    import recall
+
+    start = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+    for i, title in enumerate(["(643) YouTube 🔊", "(643) Bulbulay Ep 251 - ARY Digital Drama - YouTube 🔊"]):
+        s = start + timedelta(minutes=10 * i)
+        db.insert_session("Google Chrome", title, s.isoformat(), (s + timedelta(minutes=5)).isoformat(), "switch")
+    found = recall.activity_matches("what did I watch on YouTube today?", None, timezone.utc)
+    assert [m["window_title"] for m in found] == ["(643) Bulbulay Ep 251 - ARY Digital Drama - YouTube 🔊"]

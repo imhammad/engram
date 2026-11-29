@@ -27,14 +27,14 @@ a measurement script whose output is in `docs/`.
 | Web pages and other programs can't use the engine | [`test_missing_token_is_rejected`, `test_preflight_from_other_origin_gets_no_cors_approval`](ai-engine/tests/test_api.py) |
 | Excluded and private windows are never captured, and secrets are removed before saving | [`test_excluded_window_is_never_captured`](ai-engine/tests/test_api.py), [Rust exclusion tests](app/src-tauri/src/exclusions.rs), [`test_redact.py`](ai-engine/tests/test_redact.py) |
 | Password fields are never read | [`secure_fields_are_recognised`](app/src-tauri/src/ax.rs) |
-| On YouTube and Spotify only the title is kept, never the feed or recommendations | [`test_media.py`](ai-engine/tests/test_media.py); 0 sidebar claims in [the workday evaluation](docs/eval/workday.md) |
+| On YouTube and Spotify only the title is kept, never the feed or recommendations, and Engram never says you watched or listened to something without a title | [`test_media.py`](ai-engine/tests/test_media.py); 0 sidebar claims and 0 untitled watching or listening claims in [the workday evaluation](docs/eval/workday.md) |
 | Windows are captured after 30 seconds in front and rechecked every 2 minutes | [Tracker tests](app/src-tauri/src/window_tracker.rs) |
 | Activity answers are exact | [`test_activity_answer_comes_from_sessions`](ai-engine/tests/test_recall.py); 100% on the activity questions of [both evaluations](docs/eval/README.md) |
 | Recall cites its sources and says so when it doesn't know | [Citation and abstention tests](ai-engine/tests/test_recall.py); 100% correct abstention in [the evaluations](docs/eval/README.md) |
-| Answer accuracy is 97% on a harder workday set of 43 questions written before the run | [docs/eval/workday.md](docs/eval/workday.md) |
+| Answer accuracy is 97% on a harder workday set of 44 questions written before the run | [docs/eval/workday.md](docs/eval/workday.md) |
 | "Today" lasts until 4 AM | [`test_timeparse.py`](ai-engine/tests/test_timeparse.py), [`test_just_after_midnight_today_includes_the_evening_and_says_so`](ai-engine/tests/test_recall.py) |
 | Forgetting is off until you choose it, and never removes what you kept | [`test_forgetting_is_off_by_default_and_previews_counts`, `test_forgetting_respects_pins_recall_and_keeps_episodes`](ai-engine/tests/test_consolidation.py) |
-| Answers start in under a second | First word 0.28 s p50 in [the workday evaluation](docs/eval/workday.md), and 0.78 s p50 over a synthetic week in [the benchmarks](docs/benchmarks.md) |
+| Answers start in under a second | First word 0.26 s p50 in [the workday evaluation](docs/eval/workday.md), and 0.78 s p50 over a synthetic week in [the benchmarks](docs/benchmarks.md) |
 | A capture costs about 17 ms, and a week of captures about 9 MB on disk | [docs/benchmarks.md](docs/benchmarks.md) |
 | In the background Engram uses under 1% of one CPU core | 0.4% average over 10 minutes for the app and engine together, about 1 GB of memory, mostly the models ([docs/benchmarks.md](docs/benchmarks.md)) |
 | Shortcuts that clash with the system are refused | [`shortcut_conflicts_are_caught`](app/src-tauri/src/overlay.rs) |
@@ -314,14 +314,14 @@ ADR 0011), running on the GPU through llama.cpp.
 How well this works is measured on two synthetic memories, with questions
 and answers written before the runs ([docs/eval](docs/eval/README.md)):
 
-| | Workday (43 questions) | Three days (35 questions) |
+| | Workday (44 questions) | Three days (35 questions) |
 |---|---|---|
 | Answer accuracy, answerable questions | 97% | 97% |
 | Retrieval recall at 5 | 100% | 100% |
 | Citations pointing at a supporting memory | 100% | 100% |
 | Unanswerable questions declined | 100% | 100% |
 | Answers claiming something only seen in a sidebar or feed | 0 | 0 |
-| First word, p50 | 0.28 s | 0.32 s |
+| First word, p50 | 0.26 s | 0.30 s |
 
 The sets are small and synthetic, so read 97% as "passes these", not as a
 guarantee. The misses are listed in each report. Qwen3-4B was chosen over

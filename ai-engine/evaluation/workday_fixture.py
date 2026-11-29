@@ -102,7 +102,7 @@ TRACES = [
      "Remind me to tell Tom in the morning."),
 ]
 
-# app, local start, minutes
+# app, local start, minutes, optional window title
 SESSIONS = [
     # Monday: 60 + 30 + 15 = 105 minutes (1 hour 45 minutes).
     ("Visual Studio Code", mon(9, 0), 60), ("Google Chrome", mon(10, 0), 30), ("Slack", mon(10, 30), 15),
@@ -111,7 +111,11 @@ SESSIONS = [
     # Word 60; Zoom 45; Notes 15. Total 540 minutes (9 hours).
     ("Visual Studio Code", tue(8, 30), 90), ("Google Chrome", tue(10, 0), 40), ("Zoom", tue(11, 0), 45),
     ("Notes", tue(11, 45), 15), ("Google Chrome", tue(13, 0), 30), ("Microsoft Word", tue(14, 0), 60),
-    ("Visual Studio Code", tue(15, 30), 120), ("Google Chrome", tue(21, 0), 50),
+    ("Visual Studio Code", tue(15, 30), 120),
+    # The evening's 50 minutes of Chrome: a video, then the YouTube home page
+    # with sound still playing, whose title names nothing.
+    ("Google Chrome", tue(21, 0), 25, "(5) Lo-Fi Beats to Code To - YouTube 🔊"),
+    ("Google Chrome", tue(21, 25), 25, "(5) YouTube 🔊"),
     ("Visual Studio Code", tue(23, 40), 90),   # runs past midnight, to 01:10
 ]
 
@@ -148,6 +152,9 @@ QUESTIONS = [
     ("content", "Which video about consensus did I watch?", [["Raft"]], ["w08"], SIDEBAR_ONLY),
     ("content", "What did I put on YouTube tonight?", [["Lo-Fi"]], ["w11"], SIDEBAR_ONLY),
     ("content", "Which song did I open on Spotify?", [["Weightless"]], ["w16"], SIDEBAR_ONLY),
+    # Added after the Phase 8 hands-on check, before running it: the feed
+    # page with only a sound icon in its title must not become "you listened".
+    ("content", "What did I listen to on YouTube tonight?", [["Lo-Fi"]], ["w11"], SIDEBAR_ONLY),
     ("content", "What default currency does migration 0007 use?", [["MYR"]], ["w13"], []),
     ("content", "Why does migration 0007 have to run outside a transaction?", [["CONCURRENTLY", "concurrent"]], ["w14", "w06"], []),
     ("content", "What is the default rounding mode in Python's decimal module?", [["ROUND_HALF_EVEN"]], ["w02"], []),
@@ -183,6 +190,7 @@ def load(embed) -> None:
     for tid, when, app, title, url, text in TRACES:
         db.insert_trace(text, embed(text), source="screen_ocr", app_name=app, window_title=title, url=url,
                         created_at=when.astimezone(timezone.utc).isoformat(), trace_id=tid, text_source="accessibility")
-    for app, start, minutes in SESSIONS:
+    for app, start, minutes, *title in SESSIONS:
         s = start.astimezone(timezone.utc)
-        db.insert_session(app, "", s.isoformat(), (s + timedelta(minutes=minutes)).isoformat(), "switch")
+        db.insert_session(app, title[0] if title else "", s.isoformat(),
+                          (s + timedelta(minutes=minutes)).isoformat(), "switch")

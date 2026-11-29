@@ -14,24 +14,25 @@
     "abstention_on_unanswerable": 1.0,
     "false_abstention_on_content": 0.0,
     "sidebar_claims": 0,
-    "uncited_sentences_dropped": 1,
+    "untitled_media_claims": 0,
+    "uncited_sentences_dropped": 2,
     "first_token_s": {
-      "p50": 0.321977625018917,
-      "p95": 0.7061388288158923
+      "p50": 0.3031898749759421,
+      "p95": 0.7263765462092124
     },
     "full_answer_s": {
-      "p50": 1.1915677919751033,
-      "p95": 2.949606654443778
+      "p50": 1.0954642919823527,
+      "p95": 2.4967770868563095
     },
     "activity_answer_s": {
-      "p50": 0.00018918747082352638
+      "p50": 0.0001246665487997234
     },
-    "tokens_per_s": 35.92719755290901,
-    "peak_rss_gb": 3.452305408,
+    "tokens_per_s": 39.89839885381117,
+    "peak_rss_gb": 3.46587136,
     "consolidation": {
       "days": 2,
       "episodes": 12,
-      "seconds": 25.0
+      "seconds": 23.4
     }
   },
   "rows": [
@@ -45,11 +46,12 @@
       "gold": [],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.0011283339699730277,
+      "total": 0.0006604579975828528,
       "tokens": 0,
       "dropped": 0
     },
@@ -63,11 +65,12 @@
       "gold": [],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00028483301866799593,
+      "total": 0.00022483395878225565,
       "tokens": 0,
       "dropped": 0
     },
@@ -81,11 +84,12 @@
       "gold": [],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00026158406399190426,
+      "total": 0.00017204100731760263,
       "tokens": 0,
       "dropped": 0
     },
@@ -99,11 +103,12 @@
       "gold": [],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.0002477919915691018,
+      "total": 0.00016620801761746407,
       "tokens": 0,
       "dropped": 0
     },
@@ -117,11 +122,12 @@
       "gold": [],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00011229200754314661,
+      "total": 7.554201874881983e-05,
       "tokens": 0,
       "dropped": 0
     },
@@ -135,11 +141,12 @@
       "gold": [],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00012374995276331902,
+      "total": 8.312507998198271e-05,
       "tokens": 0,
       "dropped": 0
     },
@@ -153,11 +160,12 @@
       "gold": [],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 9.51249385252595e-05,
+      "total": 6.429094355553389e-05,
       "tokens": 0,
       "dropped": 0
     },
@@ -171,11 +179,12 @@
       "gold": [],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00013058295007795095,
+      "total": 8.029106538742781e-05,
       "tokens": 0,
       "dropped": 0
     },
@@ -195,11 +204,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.4681766669964418,
-      "total": 1.6321110420394689,
+      "first_token": 0.4494982080068439,
+      "total": 1.587419708026573,
       "tokens": 48,
       "dropped": 0
     },
@@ -219,11 +229,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.28914329200051725,
-      "total": 2.022210582974367,
+      "first_token": 0.278554292046465,
+      "total": 1.8565797499613836,
       "tokens": 67,
       "dropped": 0
     },
@@ -243,11 +254,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.3130871249595657,
-      "total": 0.8353959579253569,
+      "first_token": 0.3765509999357164,
+      "total": 0.8811257500201464,
       "tokens": 21,
       "dropped": 0
     },
@@ -268,11 +280,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.30274391709826887,
-      "total": 0.5218192921020091,
+      "first_token": 0.30066437495406717,
+      "total": 0.5132705830037594,
       "tokens": 9,
       "dropped": 0
     },
@@ -282,8 +295,8 @@
       "route": "content",
       "answer": "You need to rerun EEGNet on the Siena recordings with the aligned features [3].",
       "found": [
-        "t02",
         "t09",
+        "t02",
         "t03"
       ],
       "cited": [
@@ -294,11 +307,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.6777999999467283,
-      "total": 1.1915677919751033,
+      "first_token": 0.6367336669936776,
+      "total": 1.0954642919823527,
       "tokens": 19,
       "dropped": 0
     },
@@ -318,11 +332,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.15762091695796698,
-      "total": 0.5613053339766338,
+      "first_token": 0.2724510410334915,
+      "total": 0.6467427080497146,
       "tokens": 16,
       "dropped": 0
     },
@@ -342,11 +357,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.1654619169421494,
-      "total": 0.7668991249520332,
+      "first_token": 0.15447041601873934,
+      "total": 0.717366624972783,
       "tokens": 24,
       "dropped": 0
     },
@@ -367,11 +383,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.33003487496171147,
-      "total": 0.8008208340033889,
+      "first_token": 0.3031898749759421,
+      "total": 0.7544550830498338,
       "tokens": 19,
       "dropped": 0
     },
@@ -379,12 +396,12 @@
       "kind": "content",
       "question": "What value of k does reciprocal rank fusion use?",
       "route": "content",
-      "answer": "The value of k used in reciprocal rank fusion is 60 [2][3].",
+      "answer": "The value of k used in reciprocal rank fusion is 60 [3].",
       "found": [
         "t10",
-        "t04",
+        "t02",
         "t01",
-        "t02"
+        "t04"
       ],
       "cited": [
         "t02"
@@ -394,12 +411,13 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.8360942919971421,
-      "total": 1.2880439169239253,
-      "tokens": 18,
+      "first_token": 0.7931115840328857,
+      "total": 1.1862222499912605,
+      "tokens": 16,
       "dropped": 0
     },
     {
@@ -408,8 +426,8 @@
       "route": "content",
       "answer": "Your Kuala Lumpur hotel booking is for Friday 12 December 2026 to Sunday 14 December 2026 [1][2].",
       "found": [
-        "t16",
-        "t05"
+        "t05",
+        "t16"
       ],
       "cited": [
         "t05"
@@ -419,11 +437,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.43798845808487386,
-      "total": 1.2714095420669764,
+      "first_token": 0.41507216601166874,
+      "total": 1.1973492910619825,
       "tokens": 33,
       "dropped": 0
     },
@@ -433,8 +452,8 @@
       "route": "content",
       "answer": "Your flight to Kuala Lumpur leaves at 08:30 [3].",
       "found": [
-        "t16",
-        "t05"
+        "t05",
+        "t16"
       ],
       "cited": [
         "t16"
@@ -444,11 +463,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.321977625018917,
-      "total": 0.7478383330162615,
+      "first_token": 0.4331140830181539,
+      "total": 0.8090067080920562,
       "tokens": 16,
       "dropped": 0
     },
@@ -469,11 +489,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.34268058300949633,
-      "total": 1.3899732501013204,
+      "first_token": 0.3217355409869924,
+      "total": 1.2374116249848157,
       "tokens": 39,
       "dropped": 0
     },
@@ -493,11 +514,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.42429220804478973,
-      "total": 1.9368298751069233,
+      "first_token": 0.285224916995503,
+      "total": 1.655242999899201,
       "tokens": 57,
       "dropped": 0
     },
@@ -507,8 +529,8 @@
       "route": "content",
       "answer": "You read that Stage Manager keeps the window you are working in front and centre and arranges your other apps in a strip on the left side of the screen so you can switch to them with a click [3].",
       "found": [
-        "t10",
         "t07",
+        "t10",
         "t04"
       ],
       "cited": [
@@ -519,11 +541,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.6916993329068646,
-      "total": 1.8594545829109848,
+      "first_token": 0.718961542006582,
+      "total": 1.7594487499445677,
       "tokens": 43,
       "dropped": 0
     },
@@ -533,8 +556,8 @@
       "route": "content",
       "answer": "You watched the \"First Listen: Juno Hart - Paper Moons (Full Album Reaction)\" [1].",
       "found": [
-        "t17",
-        "t14"
+        "t14",
+        "t17"
       ],
       "cited": [
         "t17"
@@ -544,11 +567,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.3067953330464661,
-      "total": 0.9148064160253853,
+      "first_token": 0.2730316249653697,
+      "total": 0.7910880839917809,
       "tokens": 22,
       "dropped": 0
     },
@@ -558,19 +582,19 @@
       "route": "summary",
       "answer": "You were active for 3 hours 55 minutes yesterday. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You explored Paolo Mignone's LinkedIn profile, noting his role as an Associate Professor and Senior ML Scientist focused on research-driven AI proofs of concept and model evaluation [1]. You reviewed a function that checks if a role or subrole matches \"AXSecureTextField\" to determine if a field is secure, noting that password fields are not read and accessibility walks have limits [2]. You learned how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation entirely [3]. You are being asked to volunteer as an interviewer for the CS club mock interview workshop on Wednesday at 5pm in the main lecture hall and need to confirm your availability by Monday [4]. You noted items to buy for the weekend including oat milk, coffee beans, basmati rice, spinach, eggs, and dark chocolate [6].",
       "found": [
-        "t10",
         "t08",
-        "t09",
-        "t07",
+        "t10",
         "t06",
-        "t11"
+        "t11",
+        "t07",
+        "t09"
       ],
       "cited": [
         "t08",
-        "t09",
         "t07",
         "t06",
-        "t11"
+        "t11",
+        "t09"
       ],
       "gold": [
         "t06",
@@ -582,11 +606,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.00038487499114125967,
+      "total": 0.0002824160037562251,
       "tokens": 0,
       "dropped": 0
     },
@@ -596,16 +621,16 @@
       "route": "summary",
       "answer": "You were active for 4 hours on Thursday 26 November. Most of it went to Google Chrome (1 hour 55 minutes), Visual Studio Code (1 hour 15 minutes), Notes (40 minutes). You reviewed a hybrid search function that combines keyword and vector rankings, removing stopwords to improve FTS5 query accuracy [1]. You analyzed Reciprocal Rank Fusion and found it outperformed Condorcet methods in TREC experiments using a 1/(k+rank) formula with k=60 [2]. You discussed improvements in seizure detection with Dr. Lee, noting a 17 percentage point increase in sensitivity and reduced false alarms after Euclidean alignment, with action items to rerun EEGNet and prepare figures [4]. You studied EEG's role in recording neocortical neuron activity and its application in diagnosing epilepsy [5].",
       "found": [
-        "t04",
+        "t05",
         "t02",
         "t01",
         "t03",
-        "t05"
+        "t04"
       ],
       "cited": [
         "t02",
-        "t04",
         "t01",
+        "t04",
         "t03"
       ],
       "gold": [
@@ -617,11 +642,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.000224500079639256,
+      "total": 0.00019216700457036495,
       "tokens": 0,
       "dropped": 0
     },
@@ -629,19 +655,18 @@
       "kind": "summary",
       "question": "Give me a recap of today",
       "route": "summary",
-      "answer": "You were active for 3 hours 25 minutes today. Most of it went to Google Chrome (1 hour 35 minutes), Visual Studio Code (1 hour 30 minutes), Slack (20 minutes). Reviewed and analyzed a full album reaction video by Juno Hart titled \"Paper Moons\" [1]. Listened to a lofi hip hop radio playlist on YouTube [4]. Confirmed flight details for AirAsia AK 6125 from Alor Setar to Kuala Lumpur on 12 December 2026 [2]. Received confirmation of access to the CHB-MIT extension dataset for lab research [3].",
+      "answer": "You were active for 3 hours 25 minutes today. Most of it went to Google Chrome (1 hour 35 minutes), Visual Studio Code (1 hour 30 minutes), Slack (20 minutes). Reviewed and analyzed a full album reaction video by Juno Hart titled \"Paper Moons\" [1]. Confirmed flight details for AirAsia AK 6125 from Alor Setar to Kuala Lumpur on 12 December 2026 [2]. Received confirmation of access to the CHB-MIT extension dataset for lab research [3].",
       "found": [
         "t15",
-        "t17",
-        "t14",
-        "t13",
         "t16",
-        "t12"
+        "t17",
+        "t12",
+        "t14",
+        "t13"
       ],
       "cited": [
-        "t17",
         "t16",
-        "t14",
+        "t17",
         "t15"
       ],
       "gold": [
@@ -653,13 +678,14 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.00019166606944054365,
-      "total": 4.253781915991567,
+      "first_token": 0.00016308308113366365,
+      "total": 3.739588625030592,
       "tokens": 121,
-      "dropped": 1
+      "dropped": 2
     },
     {
       "kind": "day",
@@ -667,19 +693,19 @@
       "route": "summary",
       "answer": "You were active for 3 hours 55 minutes on Friday 27 November. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You explored Paolo Mignone's LinkedIn profile, noting his role as an Associate Professor and Senior ML Scientist focused on research-driven AI proofs of concept and model evaluation [1]. You reviewed a function that checks if a role or subrole matches \"AXSecureTextField\" to determine if a field is secure, noting that password fields are not read and accessibility walks have limits [2]. You learned how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation entirely [3]. You are being asked to volunteer as an interviewer for the CS club mock interview workshop on Wednesday at 5pm in the main lecture hall and need to confirm your availability by Monday [4]. You noted items to buy for the weekend including oat milk, coffee beans, basmati rice, spinach, eggs, and dark chocolate [6].",
       "found": [
-        "t10",
         "t08",
-        "t09",
-        "t07",
+        "t10",
         "t06",
-        "t11"
+        "t11",
+        "t07",
+        "t09"
       ],
       "cited": [
         "t08",
-        "t09",
         "t07",
         "t06",
-        "t11"
+        "t11",
+        "t09"
       ],
       "gold": [
         "t06",
@@ -691,11 +717,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.0008991659851744771,
+      "total": 0.00030445901211351156,
       "tokens": 0,
       "dropped": 0
     },
@@ -705,16 +732,16 @@
       "route": "summary",
       "answer": "You were active for 4 hours on Thursday 26 November. Most of it went to Google Chrome (1 hour 55 minutes), Visual Studio Code (1 hour 15 minutes), Notes (40 minutes). You reviewed a hybrid search function that combines keyword and vector rankings, removing stopwords to improve FTS5 query accuracy [1]. You analyzed Reciprocal Rank Fusion and found it outperformed Condorcet methods in TREC experiments using a 1/(k+rank) formula with k=60 [2]. You discussed improvements in seizure detection with Dr. Lee, noting a 17 percentage point increase in sensitivity and reduced false alarms after Euclidean alignment, with action items to rerun EEGNet and prepare figures [4]. You studied EEG's role in recording neocortical neuron activity and its application in diagnosing epilepsy [5].",
       "found": [
-        "t04",
+        "t05",
         "t02",
         "t01",
         "t03",
-        "t05"
+        "t04"
       ],
       "cited": [
         "t02",
-        "t04",
         "t01",
+        "t04",
         "t03"
       ],
       "gold": [
@@ -726,11 +753,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.0005043339915573597,
+      "total": 0.0001949999714270234,
       "tokens": 0,
       "dropped": 0
     },
@@ -750,11 +778,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.610997874988243,
-      "total": 2.8046982920495793,
+      "first_token": 0.43567116605117917,
+      "total": 2.3586869159480557,
       "tokens": 81,
       "dropped": 0
     },
@@ -774,11 +803,12 @@
       ],
       "abstained": false,
       "claimed": [],
+      "unbacked": [],
       "correct": false,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.23217391700018197,
-      "total": 0.7900610419455916,
+      "first_token": 0.1681355000473559,
+      "total": 0.5842992500402033,
       "tokens": 17,
       "dropped": 0
     },
@@ -792,11 +822,12 @@
       "gold": [],
       "abstained": true,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.005535666015930474,
+      "total": 0.004271458019502461,
       "tokens": 0,
       "dropped": 0
     },
@@ -810,11 +841,12 @@
       "gold": [],
       "abstained": true,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.004027709015645087,
+      "total": 0.0031971250427886844,
       "tokens": 0,
       "dropped": 0
     },
@@ -828,11 +860,12 @@
       "gold": [],
       "abstained": true,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00422779202926904,
+      "total": 0.002997666015289724,
       "tokens": 0,
       "dropped": 0
     },
@@ -846,11 +879,12 @@
       "gold": [],
       "abstained": true,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.003407042007893324,
+      "total": 0.002805209020152688,
       "tokens": 0,
       "dropped": 0
     },
@@ -866,11 +900,12 @@
       "gold": [],
       "abstained": true,
       "claimed": [],
+      "unbacked": [],
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.16608075005933642,
-      "total": 0.3853446670109406,
+      "first_token": 0.14943470805883408,
+      "total": 0.36309925001114607,
       "tokens": 9,
       "dropped": 0
     }
