@@ -83,6 +83,30 @@ def test_sentence_splitting_handles_abbreviations_versions_and_trailing_citation
     assert parts == ["Meet Dr. Lee about version 2.0 at 08.30.[1]", "Then rest. [2]"]
 
 
+def test_initialisms_and_quoted_titles_do_not_split_a_sentence():
+    # Seen live: "Watched U.S.A President Vibe [2]" lost its first half.
+    text = 'Watched "U.S.A President Vibe" and "Vegas Gone Wild!" [2]. Read about the U.S. market and A.I. tools [1]. Done.'
+    assert recall.split_sentences(text) == [
+        'Watched "U.S.A President Vibe" and "Vegas Gone Wild!" [2].',
+        "Read about the U.S. market and A.I. tools [1].",
+        "Done.",
+    ]
+
+
+def test_broken_fragments_are_dropped():
+    sources = ['Watched on YouTube: "Vegas Gone Wild!"']
+    clean, dropped, _ = recall.check_citations('A President Vibe" and "Vegas Gone Wild! " [1]. You watched "Vegas Gone Wild!" [1].', sources)
+    assert clean == 'You watched "Vegas Gone Wild!" [1].' and dropped == 2  # the fragment and its stray citation
+
+
+def test_names_the_cited_source_never_mentions_are_dropped():
+    sources = ['Google Chrome First Listen: Juno Hart - Paper Moons (Full Album Reaction)']
+    text = ("You watched a reaction to Juno Hart's Paper Moons [1]. "
+            "It covered Mira Vale's album Glass Rivers [1].")
+    clean, dropped, _ = recall.check_citations(text, sources)
+    assert clean == "You watched a reaction to Juno Hart's Paper Moons [1]." and dropped == 1
+
+
 def test_citation_check_recognises_abstention():
     assert recall.check_citations("I couldn't find that in your memories.", 3) == ("", 0, [])
 

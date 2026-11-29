@@ -56,7 +56,7 @@ class FakeLlama:
             m = re.search(r"\[1\] (.+?) \(", user)
             text = f"Worked on {m.group(1)} [1]." if m else "I couldn't find that in your memories."
             return {"choices": [{"message": {"content": text}}]}
-        m = re.search(r"\[1\] \([^)]*\)\n(.+)", user)
+        m = re.search(r"\[1\] \(.*?\)\n(.+)", user)  # the header can hold "(12)" itself
         if m:
             first = re.split(r"(?<=[.!?])\s", m.group(1).strip())[0].rstrip(".")
             text = f"{first} [1]."
