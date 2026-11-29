@@ -216,21 +216,132 @@ fn connection_message(body: &Value) -> Option<String> {
     Some(format!("This connects to something you saved before: \"{snippet}\""))
 }
 
+/// Why activity stopped: the Mac slept (with how long ago it went), capture
+/// was paused, the screen locked, or the user went idle (seconds ago).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) enum Away {
+    Sleep(f64),
+    Pause,
+    Lock,
+    Idle(f64),
+}
+
+impl Away {
+    fn reason(self) -> &'static str {
+        match self {
+            Away::Sleep(_) => "sleep",
+            Away::Pause => "pause",
+            Away::Lock => "lock",
+            Away::Idle(_) => "idle",
+        }
+    }
+    fn seconds_ago(self) -> f64 {
+        match self {
+            Away::Sleep(s) | Away::Idle(s) => s,
+            Away::Pause | Away::Lock => 0.0,
+        }
+    }
+}
+
+/// What to do about the window in front on this poll.
+#[derive(Debug, PartialEq)]
+pub(crate) enum Decision {
+    Nothing,
+    /// A different window: end the old activity session and start one.
+    NewSession,
+    /// The window has been in front long enough, but it is excluded.
+    LogExcluded,
+    Capture(&'static str),
+}
+
+/// The tracker's decisions, separate from the polling and I/O so they can be
+/// tested: when a session starts and stops, when a window is captured first
+/// (after the dwell) and when it is looked at again (the recapture interval).
+/// Times are seconds on a monotonic clock.
+#[derive(Debug, Default)]
+pub(crate) struct Tracker {
+    // Keyed on process and title: without Screen Recording permission macOS
+    // reports empty titles, and app switches must still be noticed.
+    last_key: Option<(u64, String)>,
+    window_start: u64,
+    handled_this_session: bool,
+    // When the current window was last captured or re-checked.
+    last_look: Option<u64>,
+    // Set while activity is stopped (idle, sleep, lock, pause); the next
+    // window seen after that starts a fresh session.
+    away: bool,
+}
+
+impl Tracker {
+    /// Feed in whether the user is away. Returns the stop to report (once per
+    /// absence, except sleep, which always ends at the gap) and whether to go
+    /// on and look at the window this poll.
+    pub(crate) fn away(&mut self, away: Option<Away>) -> (Option<Away>, bool) {
+        match away {
+            Some(a) => {
+                let is_sleep = matches!(a, Away::Sleep(_));
+                let report = (!self.away || is_sleep).then_some(a);
+                if is_sleep {
+                    // Woken up: whatever is in front now is a new session.
+                    self.away = false;
+                    self.last_key = None;
+                    return (report, true);
+                }
+                self.away = true;
+                (report, false)
+            }
+            None => {
+                if self.away {
+                    self.away = false;
+                    self.last_key = None;
+                }
+                (None, true)
+            }
+        }
+    }
+
+    pub(crate) fn is_switch(&self, key: &(u64, String)) -> bool {
+        self.last_key.as_ref() != Some(key)
+    }
+
+    pub(crate) fn on_window(&mut self, now: u64, key: (u64, String), excluded: bool, timing: CaptureTiming) -> Decision {
+        if self.is_switch(&key) {
+            self.last_key = Some(key);
+            self.window_start = now;
+            self.handled_this_session = false;
+            self.last_look = None;
+            return Decision::NewSession;
+        }
+        let trigger = if !self.handled_this_session {
+            if now.saturating_sub(self.window_start) < timing.dwell_seconds {
+                return Decision::Nothing;
+            }
+            self.handled_this_session = true;
+            if excluded {
+                return Decision::LogExcluded;
+            }
+            "dwell"
+        } else {
+            // Still on the same window: look again on the recapture interval.
+            let due = timing.recapture_minutes > 0
+                && self.last_look.is_some_and(|t| now.saturating_sub(t) >= timing.recapture_minutes * 60);
+            if excluded || !due {
+                return Decision::Nothing;
+            }
+            "recheck"
+        };
+        self.last_look = Some(now);
+        Decision::Capture(trigger)
+    }
+}
+
 pub fn start_tracking(app: AppHandle, paused: Arc<AtomicBool>) {
     tauri::async_runtime::spawn(async move {
-        // Keyed on process and title: without Screen Recording permission macOS
-        // reports empty titles, and app switches must still be noticed.
-        let mut last_key = (0u64, String::new());
         let own_pid = std::process::id() as u64;
-        let mut window_start = Instant::now();
-        let mut handled_this_session = false;
-        // When the current window was last captured or re-checked.
-        let mut last_look: Option<Instant> = None;
+        let clock = Instant::now();
+        let mut tracker = Tracker::default();
         let mut last_refresh: Option<Instant> = None;
         let mut current_private = false;
-        // Set while activity is stopped (idle, sleep, lock, pause); the next
-        // window seen after that starts a fresh session.
-        let mut away = false;
         let mut last_consolidation: Option<Instant> = None;
         // Wall-clock time of the previous poll. Monotonic time stops while
         // the Mac sleeps, so only the wall clock shows the gap.
@@ -246,34 +357,26 @@ pub fn start_tracking(app: AppHandle, paused: Arc<AtomicBool>) {
             }
 
             // Work out whether the user has stepped away, and end the session if so.
-            let stop = if gap >= SLEEP_GAP_SECS {
-                Some(("sleep", gap as f64))
+            let away = if gap >= SLEEP_GAP_SECS {
+                Some(Away::Sleep(gap as f64))
             } else if paused.load(Ordering::Relaxed) {
-                Some(("pause", 0.0))
+                Some(Away::Pause)
             } else if crate::presence::screen_locked() {
-                Some(("lock", 0.0))
+                Some(Away::Lock)
             } else {
                 let idle = crate::presence::idle_seconds();
-                (idle >= IDLE_THRESHOLD_SECS).then_some(("idle", idle))
+                (idle >= IDLE_THRESHOLD_SECS).then_some(Away::Idle(idle))
             };
-            if let Some((reason, seconds_ago)) = stop {
-                // Sleep is reported even if already away, since it ends at the gap.
-                if !away || reason == "sleep" {
-                    println!("[window-tracker] activity stopped ({reason})");
-                    stop_activity(&app, reason, seconds_ago).await;
-                    if reason == "idle" {
-                        consolidate_while_idle(&app, &mut last_consolidation);
-                    }
-                }
-                away = true;
-                if reason != "sleep" {
-                    continue;
+            let (report, carry_on) = tracker.away(away);
+            if let Some(a) = report {
+                println!("[window-tracker] activity stopped ({})", a.reason());
+                stop_activity(&app, a.reason(), a.seconds_ago()).await;
+                if matches!(a, Away::Idle(_)) {
+                    consolidate_while_idle(&app, &mut last_consolidation);
                 }
             }
-            if away {
-                // Back: treat the current window as a new session.
-                away = false;
-                last_key = (0, String::new());
+            if !carry_on {
+                continue;
             }
             if last_refresh.map_or(true, |t| t.elapsed().as_secs() >= EXCLUSION_REFRESH_SECS) {
                 refresh_timing(&app).await;
@@ -295,11 +398,10 @@ pub fn start_tracking(app: AppHandle, paused: Arc<AtomicBool>) {
             }
 
             let key = (window.process_id, window.title.clone());
-            let is_switch = key != last_key;
             let mut excluded = rules.matches(&window.app_name, &window.title);
             // Asking a browser for its window mode costs an AppleScript call, so
             // do it once per window switch and remember the answer.
-            if is_switch {
+            if tracker.is_switch(&key) {
                 current_private = check_private(&window.app_name).await;
             }
             if excluded.is_none() && current_private {
@@ -310,44 +412,27 @@ pub fn start_tracking(app: AppHandle, paused: Arc<AtomicBool>) {
                 *app.state::<LastWindow>().0.lock().unwrap() = Some(snapshot.clone());
             }
 
-            if is_switch {
-                last_key = key;
-                window_start = Instant::now();
-                handled_this_session = false;
-                last_look = None;
-                let logged_title = if excluded.is_some() { EXCLUDED_TITLE } else { window.title.as_str() };
-                println!("[window-tracker] switched to {} {}", window.app_name, if excluded.is_some() { "(excluded)" } else { "" });
-                if let Some(req) = engine::request(&app, reqwest::Method::POST, "/activity") {
-                    let _ = req
-                        .json(&json!({ "window_title": logged_title, "app_name": window.app_name }))
-                        .send()
-                        .await;
-                }
-                continue;
-            }
-
             let timing = *app.state::<TimingState>().0.lock().unwrap();
-            let trigger = if !handled_this_session {
-                if window_start.elapsed().as_secs() < timing.dwell_seconds {
+            let trigger = match tracker.on_window(clock.elapsed().as_secs(), key, excluded.is_some(), timing) {
+                Decision::Nothing => continue,
+                Decision::NewSession => {
+                    let logged_title = if excluded.is_some() { EXCLUDED_TITLE } else { window.title.as_str() };
+                    println!("[window-tracker] switched to {} {}", window.app_name, if excluded.is_some() { "(excluded)" } else { "" });
+                    if let Some(req) = engine::request(&app, reqwest::Method::POST, "/activity") {
+                        let _ = req
+                            .json(&json!({ "window_title": logged_title, "app_name": window.app_name }))
+                            .send()
+                            .await;
+                    }
                     continue;
                 }
-                handled_this_session = true;
-                if let Some(reason) = excluded {
+                Decision::LogExcluded => {
                     println!("[window-tracker] dwell on excluded window ({}), not capturing", window.app_name);
-                    log_excluded(&app, &window.app_name, &reason).await;
+                    log_excluded(&app, &window.app_name, excluded.as_deref().unwrap_or("excluded")).await;
                     continue;
                 }
-                "dwell"
-            } else {
-                // Still on the same window: look again on the recapture interval.
-                let due = timing.recapture_minutes > 0
-                    && last_look.is_some_and(|t| t.elapsed().as_secs() >= timing.recapture_minutes * 60);
-                if excluded.is_some() || !due {
-                    continue;
-                }
-                "recheck"
+                Decision::Capture(trigger) => trigger,
             };
-            last_look = Some(Instant::now());
 
             println!("[window-tracker] {trigger} capture of {}", window.app_name);
             let app_handle = app.clone();
@@ -509,6 +594,108 @@ mod tests {
             process_id: 1,
             process_path: String::new(),
         }
+    }
+
+    // --- the tracker: sessions, dwell and recapture --------------------------
+
+    const TIMING: CaptureTiming = CaptureTiming { dwell_seconds: 30, recapture_minutes: 2 };
+
+    fn key(pid: u64, title: &str) -> (u64, String) {
+        (pid, title.to_string())
+    }
+
+    #[test]
+    fn a_new_window_starts_a_session_then_is_captured_after_the_dwell() {
+        let mut t = Tracker::default();
+        assert_eq!(t.on_window(0, key(1, "Docs"), false, TIMING), Decision::NewSession);
+        assert_eq!(t.on_window(5, key(1, "Docs"), false, TIMING), Decision::Nothing);
+        assert_eq!(t.on_window(29, key(1, "Docs"), false, TIMING), Decision::Nothing);
+        assert_eq!(t.on_window(30, key(1, "Docs"), false, TIMING), Decision::Capture("dwell"));
+        // Captured once; nothing more until the recapture interval.
+        assert_eq!(t.on_window(35, key(1, "Docs"), false, TIMING), Decision::Nothing);
+    }
+
+    #[test]
+    fn staying_on_a_window_rechecks_it_on_the_interval() {
+        let mut t = Tracker::default();
+        t.on_window(0, key(1, "Docs"), false, TIMING);
+        assert_eq!(t.on_window(30, key(1, "Docs"), false, TIMING), Decision::Capture("dwell"));
+        assert_eq!(t.on_window(149, key(1, "Docs"), false, TIMING), Decision::Nothing);
+        assert_eq!(t.on_window(150, key(1, "Docs"), false, TIMING), Decision::Capture("recheck"));
+        assert_eq!(t.on_window(200, key(1, "Docs"), false, TIMING), Decision::Nothing);
+        assert_eq!(t.on_window(270, key(1, "Docs"), false, TIMING), Decision::Capture("recheck"));
+    }
+
+    #[test]
+    fn recapture_off_means_one_capture_per_visit() {
+        let off = CaptureTiming { dwell_seconds: 15, recapture_minutes: 0 };
+        let mut t = Tracker::default();
+        t.on_window(0, key(1, "Docs"), false, off);
+        assert_eq!(t.on_window(15, key(1, "Docs"), false, off), Decision::Capture("dwell"));
+        assert_eq!(t.on_window(3600, key(1, "Docs"), false, off), Decision::Nothing);
+    }
+
+    #[test]
+    fn switching_windows_or_titles_starts_over() {
+        let mut t = Tracker::default();
+        t.on_window(0, key(1, "Docs"), false, TIMING);
+        assert_eq!(t.on_window(20, key(1, "Inbox"), false, TIMING), Decision::NewSession); // same app, new title
+        assert_eq!(t.on_window(45, key(1, "Inbox"), false, TIMING), Decision::Nothing); // dwell counts from the switch
+        assert_eq!(t.on_window(50, key(1, "Inbox"), false, TIMING), Decision::Capture("dwell"));
+        assert_eq!(t.on_window(55, key(2, "Inbox"), false, TIMING), Decision::NewSession); // another app
+    }
+
+    #[test]
+    fn an_excluded_window_is_logged_once_and_never_captured() {
+        let mut t = Tracker::default();
+        assert_eq!(t.on_window(0, key(7, "1Password"), true, TIMING), Decision::NewSession);
+        assert_eq!(t.on_window(30, key(7, "1Password"), true, TIMING), Decision::LogExcluded);
+        assert_eq!(t.on_window(600, key(7, "1Password"), true, TIMING), Decision::Nothing);
+    }
+
+    #[test]
+    fn going_idle_stops_the_session_once_and_coming_back_starts_a_new_one() {
+        let mut t = Tracker::default();
+        t.on_window(0, key(1, "Docs"), false, TIMING);
+        assert_eq!(t.away(Some(Away::Idle(300.0))), (Some(Away::Idle(300.0)), false));
+        assert_eq!(t.away(Some(Away::Idle(305.0))), (None, false)); // reported once
+        assert_eq!(t.away(None), (None, true));
+        // The same window after the break is a fresh session.
+        assert_eq!(t.on_window(900, key(1, "Docs"), false, TIMING), Decision::NewSession);
+    }
+
+    #[test]
+    fn pause_and_lock_stop_activity_without_looking_at_windows() {
+        let mut t = Tracker::default();
+        t.on_window(0, key(1, "Docs"), false, TIMING);
+        assert_eq!(t.away(Some(Away::Pause)), (Some(Away::Pause), false));
+        assert_eq!(t.away(Some(Away::Lock)), (None, false)); // still away
+        assert_eq!(Away::Pause.reason(), "pause");
+        assert_eq!(Away::Lock.seconds_ago(), 0.0);
+    }
+
+    #[test]
+    fn waking_from_sleep_reports_the_gap_and_carries_on_with_a_new_session() {
+        let mut t = Tracker::default();
+        t.on_window(0, key(1, "Docs"), false, TIMING);
+        t.on_window(30, key(1, "Docs"), false, TIMING);
+        let (report, carry_on) = t.away(Some(Away::Sleep(3600.0)));
+        assert_eq!(report.map(|a| (a.reason(), a.seconds_ago())), Some(("sleep", 3600.0)));
+        assert!(carry_on);
+        assert_eq!(t.on_window(3640, key(1, "Docs"), false, TIMING), Decision::NewSession);
+        // Sleep is reported even when already away (it ends at the gap).
+        t.away(Some(Away::Idle(400.0)));
+        assert_eq!(t.away(Some(Away::Sleep(900.0))).0, Some(Away::Sleep(900.0)));
+    }
+
+    #[test]
+    fn a_connection_message_quotes_a_short_snippet() {
+        let body = json!({ "saved": true, "related_memory": { "content": "Raft   elects a leader\nby majority" } });
+        assert_eq!(
+            connection_message(&body).unwrap(),
+            "This connects to something you saved before: \"Raft elects a leader by majority\""
+        );
+        assert!(connection_message(&json!({ "saved": true, "related_memory": null })).is_none());
     }
 
     #[test]
