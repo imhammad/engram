@@ -3,13 +3,15 @@ warning at every quit)."""
 
 import multiprocessing.synchronize
 
+import pytest
+
 
 def test_progress_bars_use_a_thread_lock(monkeypatch):
     created = []
     original = multiprocessing.synchronize.SemLock.__init__
     monkeypatch.setattr(multiprocessing.synchronize.SemLock, "__init__",
                         lambda self, *a, **k: (created.append(1), original(self, *a, **k))[1])
-    import tqdm
+    tqdm = pytest.importorskip("tqdm")
 
     import quiet_locks  # noqa: F401
 

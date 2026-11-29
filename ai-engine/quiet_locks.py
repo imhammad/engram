@@ -10,6 +10,10 @@ enough. Import this before any model is loaded.
 
 import threading
 
-import tqdm
+try:
+    import tqdm
+except ImportError:  # the test environment has no model libraries, so no tqdm
+    tqdm = None
 
-tqdm.tqdm.set_lock(threading.RLock())
+if tqdm is not None:
+    tqdm.tqdm.set_lock(threading.RLock())
