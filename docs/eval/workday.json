@@ -1,0 +1,1077 @@
+{
+  "report": {
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "questions": 43,
+    "retrieval_recall_at_5": 1.0,
+    "citation_correctness": 1.0,
+    "answer_accuracy": {
+      "activity": 1.0,
+      "content": 0.9523809523809523,
+      "summary": 1.0,
+      "day_and_episode": 1.0,
+      "all_answerable": 0.9714285714285714
+    },
+    "abstention_on_unanswerable": 1.0,
+    "false_abstention_on_content": 0.047619047619047616,
+    "sidebar_claims": 0,
+    "uncited_sentences_dropped": 0,
+    "first_token_s": {
+      "p50": 0.2755597500363365,
+      "p95": 0.6657447750214487
+    },
+    "full_answer_s": {
+      "p50": 0.7725418329937384,
+      "p95": 2.7473523249384018
+    },
+    "activity_answer_s": {
+      "p50": 7.579091470688581e-05
+    },
+    "tokens_per_s": 36.86825710023915,
+    "peak_rss_gb": 3.497213952,
+    "consolidation": {
+      "days": 1,
+      "episodes": 3,
+      "seconds": 5.1
+    }
+  },
+  "rows": [
+    {
+      "kind": "activity",
+      "question": "How long was I in VS Code today?",
+      "route": "activity",
+      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. You spent 5 hours in Visual Studio Code today, 56% of your active time, across 3 sessions.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 0.0007299999706447124,
+      "total": 0.0007378329755738378,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "How long was I active today?",
+      "route": "activity",
+      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. You were active for 9 hours today. Most of it went to Visual Studio Code (5 hours), Google Chrome (2 hours), Microsoft Word (1 hour).",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 0.00014800007920712233,
+      "total": 0.00014925003051757812,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "Which apps did I use the most today?",
+      "route": "activity",
+      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. You were active for 9 hours today. Most of it went to Visual Studio Code (5 hours), Google Chrome (2 hours), Microsoft Word (1 hour).",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 0.00010987499263137579,
+      "total": 0.00011495803482830524,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "How long was I in Zoom today?",
+      "route": "activity",
+      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. You spent 45 minutes in Zoom today, 8% of your active time, across 1 session.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 7.17920484021306e-05,
+      "total": 7.279205601662397e-05,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "When did I first use Microsoft Word today?",
+      "route": "activity",
+      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. You first used Microsoft Word today at 14:00.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 0.00018183398060500622,
+      "total": 0.0001829169923439622,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "How long was I in Chrome yesterday?",
+      "route": "activity",
+      "answer": "Since it's just after midnight, yesterday means Monday 30 November (today still counts as Tuesday 1 December). You spent 30 minutes in Google Chrome yesterday, 29% of your active time, across 1 session.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 6.345799192786217e-05,
+      "total": 6.445799954235554e-05,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "How long was I active yesterday?",
+      "route": "activity",
+      "answer": "Since it's just after midnight, yesterday means Monday 30 November (today still counts as Tuesday 1 December). You were active for 1 hour 45 minutes yesterday. Most of it went to Visual Studio Code (1 hour), Google Chrome (30 minutes), Slack (15 minutes).",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 6.40420475974679e-05,
+      "total": 6.479199510067701e-05,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "How long was I in Slack today?",
+      "route": "activity",
+      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. You didn't use Slack today, as far as Engram recorded.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 7.254094816744328e-05,
+      "total": 7.337494753301144e-05,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "When did I last use Notes today?",
+      "route": "activity",
+      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. The last time you used Notes today was at 11:45.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 7.50409672036767e-05,
+      "total": 7.579091470688581e-05,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What is the discount cap in the ledger service?",
+      "route": "content",
+      "answer": "The discount cap is 30 percent, as specified in the function comment that references ticket LED-482 [2].",
+      "found": [
+        "w13",
+        "w04",
+        "w09",
+        "w03",
+        "w07"
+      ],
+      "cited": [
+        "w03"
+      ],
+      "gold": [
+        "w03"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.777979625039734,
+      "total": 1.4418592910515144,
+      "tokens": 26,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Which ticket is the discount cap from?",
+      "route": "content",
+      "answer": "LED-482 [1]",
+      "found": [
+        "w07",
+        "w04",
+        "w03"
+      ],
+      "cited": [
+        "w03"
+      ],
+      "gold": [
+        "w03"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.4049037080258131,
+      "total": 0.6165015830192715,
+      "tokens": 8,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What does the discount_never_exceeds_cap test check?",
+      "route": "content",
+      "answer": "The discount_never_exceedes_cap test checks that applying a discount never exceeds the original amount, as seen in the test case where a 45% discount on 100_00 results in 70_00 [2].",
+      "found": [
+        "w07",
+        "w04",
+        "w15"
+      ],
+      "cited": [
+        "w04"
+      ],
+      "gold": [
+        "w04"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.4176764580188319,
+      "total": 1.6968848330434412,
+      "tokens": 52,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What happens to a request when the token bucket is empty?",
+      "route": "content",
+      "answer": "The request is rejected with HTTP 429 Too Many Requests, and the client should retry after the Retry-After header [1].",
+      "found": [
+        "w10",
+        "w05"
+      ],
+      "cited": [
+        "w05"
+      ],
+      "gold": [
+        "w05"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.27023812499828637,
+      "total": 0.967428750009276,
+      "tokens": 28,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What burst size did I give the API gateway rate limiter?",
+      "route": "content",
+      "answer": "You gave the API gateway rate limiter a burst size of 100 [2].",
+      "found": [
+        "w02",
+        "w10",
+        "w05"
+      ],
+      "cited": [
+        "w10"
+      ],
+      "gold": [
+        "w10"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.29362312494777143,
+      "total": 0.7725418329937384,
+      "tokens": 19,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What does CONCURRENTLY change when creating a Postgres index?",
+      "route": "content",
+      "answer": "CONCURRENTLY allows PostgreSQL to build the index without locking the table, enabling concurrent inserts, updates, or deletes on the table [1]. It prevents blocking operations on the table during index creation [2]. However, it takes longer than a non-concurrent index build [1]. The operation must be run outside a transaction block [3].",
+      "found": [
+        "w13",
+        "w14",
+        "w06"
+      ],
+      "cited": [
+        "w13",
+        "w14",
+        "w06"
+      ],
+      "gold": [
+        "w06"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.2892005000030622,
+      "total": 1.9506814589258283,
+      "tokens": 68,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What is blocking the ledger migration?",
+      "route": "content",
+      "answer": "The ledger migration is blocked on the staging database password rotation [1].",
+      "found": [
+        "w13",
+        "w09",
+        "w07",
+        "w14",
+        "w06"
+      ],
+      "cited": [
+        "w07"
+      ],
+      "gold": [
+        "w07"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.5824803749565035,
+      "total": 0.9324396250303835,
+      "tokens": 14,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "When will Tom ship the CSV export?",
+      "route": "content",
+      "answer": "Tom will ship the CSV export on Thursday [1].",
+      "found": [
+        "w07",
+        "w14"
+      ],
+      "cited": [
+        "w07"
+      ],
+      "gold": [
+        "w07"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.13227008294779807,
+      "total": 0.39900599990505725,
+      "tokens": 11,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What day did the release move to?",
+      "route": "content",
+      "answer": "The release moved to Monday 7 December [1].",
+      "found": [
+        "w07"
+      ],
+      "cited": [
+        "w07"
+      ],
+      "gold": [
+        "w07"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.06485129101201892,
+      "total": 0.3344447499839589,
+      "tokens": 11,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What do I need to send Priya?",
+      "route": "content",
+      "answer": "You need to send Priya the discount cap test results by Wednesday [1].",
+      "found": [
+        "w07",
+        "w09"
+      ],
+      "cited": [
+        "w07"
+      ],
+      "gold": [
+        "w07"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.14764595800079405,
+      "total": 0.5527085830690339,
+      "tokens": 16,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What is the Q4 target for invoice generation latency?",
+      "route": "content",
+      "answer": "The Q4 target for invoice generation latency is 300 ms [3].",
+      "found": [
+        "w01",
+        "w13",
+        "w09",
+        "w03",
+        "w15"
+      ],
+      "cited": [
+        "w09"
+      ],
+      "gold": [
+        "w09"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.6732141249813139,
+      "total": 1.1082169589353725,
+      "tokens": 17,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Who owns the Q4 plan?",
+      "route": "content",
+      "answer": "Priya Raman owns the Q4 plan [1].",
+      "found": [
+        "w09"
+      ],
+      "cited": [
+        "w09"
+      ],
+      "gold": [
+        "w09"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.1470811249455437,
+      "total": 0.4363691669423133,
+      "tokens": 12,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Which currencies are we adding in Q4?",
+      "route": "content",
+      "answer": "EUR and GBP [2].",
+      "found": [
+        "w13",
+        "w09"
+      ],
+      "cited": [
+        "w09"
+      ],
+      "gold": [
+        "w09"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.2755597500363365,
+      "total": 0.4220657499972731,
+      "tokens": 6,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Which video about consensus did I watch?",
+      "route": "content",
+      "answer": "You watched the video titled \"How Raft Consensus Works, Visualized\" [1].",
+      "found": [
+        "w08"
+      ],
+      "cited": [
+        "w08"
+      ],
+      "gold": [
+        "w08"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.1294483330566436,
+      "total": 0.5731184580363333,
+      "tokens": 19,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What did I put on YouTube tonight?",
+      "route": "content",
+      "answer": "Since it's just after midnight, this evening means Tuesday 1 December evening, up to now. You watched \"Lo-Fi Beats to Code To\" on YouTube tonight [1].",
+      "found": [
+        "w11"
+      ],
+      "cited": [
+        "w11"
+      ],
+      "gold": [
+        "w11"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.00484408310148865,
+      "total": 0.49630975001491606,
+      "tokens": 17,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Which song did I open on Spotify?",
+      "route": "content",
+      "answer": "You opened \"Weightless by Marconi Union\" on Spotify [1].",
+      "found": [
+        "w16",
+        "w11"
+      ],
+      "cited": [
+        "w16"
+      ],
+      "gold": [
+        "w16"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.25570079195313156,
+      "total": 0.6174464579671621,
+      "tokens": 15,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What default currency does migration 0007 use?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [
+        "w13",
+        "w02",
+        "w09",
+        "w07",
+        "w14"
+      ],
+      "cited": [],
+      "gold": [
+        "w13"
+      ],
+      "abstained": true,
+      "claimed": [],
+      "correct": false,
+      "retrieved_gold": true,
+      "cited_gold": false,
+      "first_token": 0.614394374890253,
+      "total": 0.8385097499703988,
+      "tokens": 9,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Why does migration 0007 have to run outside a transaction?",
+      "route": "content",
+      "answer": "Because CREATE INDEX CONCURRENTLY cannot be run inside a transaction block [2]. The migration uses CREATE INDEX CONCURRENTLY, which requires a concurrent index build without transaction locks [4]. This operation must run outside a transaction to avoid conflicts and ensure proper indexing [1].",
+      "found": [
+        "w13",
+        "w09",
+        "w07",
+        "w14",
+        "w06"
+      ],
+      "cited": [
+        "w13",
+        "w14",
+        "w06"
+      ],
+      "gold": [
+        "w14",
+        "w06"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.5857224999926984,
+      "total": 2.022673749946989,
+      "tokens": 56,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What is the default rounding mode in Python's decimal module?",
+      "route": "content",
+      "answer": "The default rounding mode in Python's decimal module is ROUND_HALF_EVEN [3].",
+      "found": [
+        "w01",
+        "w13",
+        "w02"
+      ],
+      "cited": [
+        "w02"
+      ],
+      "gold": [
+        "w02"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.46370199997909367,
+      "total": 0.8910871669650078,
+      "tokens": 17,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What TODO did I leave in the invoice parser?",
+      "route": "content",
+      "answer": "The TODO in the invoice parser is to handle EUR amounts that use a comma as the decimal separator [3].",
+      "found": [
+        "w01",
+        "w13",
+        "w09",
+        "w03",
+        "w15"
+      ],
+      "cited": [
+        "w01"
+      ],
+      "gold": [
+        "w01"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.6545407500816509,
+      "total": 1.2158157920930535,
+      "tokens": 22,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "When was the invoice PDF generator deployed to staging?",
+      "route": "content",
+      "answer": "The invoice PDF generator was deployed to staging at 10:15 on Monday, 30 November [3].",
+      "found": [
+        "w01",
+        "w13",
+        "w09",
+        "w03",
+        "w15",
+        "w07"
+      ],
+      "cited": [
+        "w15"
+      ],
+      "gold": [
+        "w15"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.617471499950625,
+      "total": 1.272997958934866,
+      "tokens": 25,
+      "dropped": 0
+    },
+    {
+      "kind": "summary",
+      "question": "What did I work on today?",
+      "route": "summary",
+      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. You were active for 9 hours today. Most of it went to Visual Studio Code (5 hours), Google Chrome (2 hours), Microsoft Word (1 hour). Worked on migrating ledger tables by adding currency support with a concurrent index in the invoices table [2][5]. Noted that migration 0007 must run outside a transaction due to CREATE INDEX CONCURRENTLY and reminded Tom to be informed [1]. Reviewed technical implementation of rate limiting in the API gateway using a token bucket algorithm [4]. Watched educational videos on Lo-Fi beats for focus and on Raft consensus for understanding distributed systems [3][6].",
+      "found": [
+        "w13",
+        "w11",
+        "w09",
+        "w07",
+        "w08",
+        "w14",
+        "w10"
+      ],
+      "cited": [
+        "w13",
+        "w11",
+        "w09",
+        "w08",
+        "w14",
+        "w10"
+      ],
+      "gold": [
+        "w03",
+        "w04",
+        "w05",
+        "w06",
+        "w07",
+        "w08",
+        "w09",
+        "w10",
+        "w13",
+        "w14"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.0003910829545930028,
+      "total": 3.2304713749326766,
+      "tokens": 97,
+      "dropped": 0
+    },
+    {
+      "kind": "summary",
+      "question": "What was I doing tonight?",
+      "route": "summary",
+      "answer": "Since it's just after midnight, this evening means Tuesday 1 December evening, up to now. You were active for 2 hours 20 minutes this evening. Most of it went to Visual Studio Code (1 hour 30 minutes), Google Chrome (50 minutes). I worked on modifying the invoices table to add a currency column and created a concurrent index for it [2][1]. I also noted that the migration must run outside a transaction due to the concurrent index creation [1]. I listened to Lo-Fi Beats to Code To while working [3].",
+      "found": [
+        "w13",
+        "w14",
+        "w11"
+      ],
+      "cited": [
+        "w13",
+        "w14",
+        "w11"
+      ],
+      "gold": [
+        "w11",
+        "w13",
+        "w14"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.0002317499602213502,
+      "total": 1.5489081660052761,
+      "tokens": 60,
+      "dropped": 0
+    },
+    {
+      "kind": "summary",
+      "question": "Give me a recap of this morning",
+      "route": "summary",
+      "answer": "You were active for 3 hours 10 minutes this morning. Most of it went to Visual Studio Code (1 hour 30 minutes), Zoom (45 minutes), Google Chrome (40 minutes). Worked on testing the discount cap functionality in the ledger-service, verifying that discounts do not exceed 30% and are applied correctly [5]. Reviewed the code logic for applying discounts with a cap at 30% per invoice [6]. Studied PostgreSQL's concurrent index creation behavior for database performance considerations [3]. Listened to \"Weightless by Marconi Union\" during the morning [2]. Participated in a stand-up meeting with Priya and Tom to discuss ledger migration issues and release scheduling [1].",
+      "found": [
+        "w04",
+        "w03",
+        "w07",
+        "w16",
+        "w05",
+        "w06"
+      ],
+      "cited": [
+        "w04",
+        "w03",
+        "w07",
+        "w16",
+        "w06"
+      ],
+      "gold": [
+        "w03",
+        "w04",
+        "w05",
+        "w06",
+        "w07"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.00026812509167939425,
+      "total": 3.4455216670176014,
+      "tokens": 106,
+      "dropped": 0
+    },
+    {
+      "kind": "day",
+      "question": "What did I do yesterday?",
+      "route": "summary",
+      "answer": "Since it's just after midnight, yesterday means Monday 30 November (today still counts as Tuesday 1 December). You were active for 1 hour 45 minutes yesterday. Most of it went to Visual Studio Code (1 hour), Google Chrome (30 minutes), Slack (15 minutes). You reviewed a Python function that parses invoice rows and calculates total amounts, handling EUR values with comma separators, from [1]. You explored Python's decimal module and its default ROUND_HALF_EVEN rounding behavior for precise arithmetic, from [2]. You are verifying the footer of the newly deployed invoice PDF template in staging, from [3].",
+      "found": [
+        "w02",
+        "w01",
+        "w15"
+      ],
+      "cited": [
+        "w02",
+        "w01",
+        "w15"
+      ],
+      "gold": [
+        "w01",
+        "w02",
+        "w15"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.0002804580144584179,
+      "total": 0.00028445804491639137,
+      "tokens": 1,
+      "dropped": 0
+    },
+    {
+      "kind": "day",
+      "question": "Summarise Monday for me",
+      "route": "summary",
+      "answer": "You were active for 1 hour 45 minutes on Monday 30 November. Most of it went to Visual Studio Code (1 hour), Google Chrome (30 minutes), Slack (15 minutes). You reviewed a Python function that parses invoice rows and calculates total amounts, handling EUR values with comma separators, from [1]. You explored Python's decimal module and its default ROUND_HALF_EVEN rounding behavior for precise arithmetic, from [2]. You are verifying the footer of the newly deployed invoice PDF template in staging, from [3].",
+      "found": [
+        "w02",
+        "w01",
+        "w15"
+      ],
+      "cited": [
+        "w02",
+        "w01",
+        "w15"
+      ],
+      "gold": [
+        "w01",
+        "w02",
+        "w15"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": null,
+      "total": 0.00015541701577603817,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What is the staging database password?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [
+        "w07",
+        "w15"
+      ],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 0.4688044589711353,
+      "total": 0.6874250420369208,
+      "tokens": 9,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "Which Taylor Swift album did I listen to?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [
+        "w11"
+      ],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 0.13884179200977087,
+      "total": 0.3455537920817733,
+      "tokens": 9,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was the Elden Ring boss guide about?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.005207999958656728,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What did the Kafka internals video say about partitions?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [
+        "w08"
+      ],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 0.13334383396431804,
+      "total": 0.3419899999862537,
+      "tokens": 9,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What is Priya's phone number?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [
+        "w07",
+        "w09"
+      ],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 0.2852822080021724,
+      "total": 0.5016578750219196,
+      "tokens": 9,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What did the dentist say?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.004415665986016393,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What is my flight number?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.0032053330214694142,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What did I eat for lunch?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.003446332993917167,
+      "tokens": 0,
+      "dropped": 0
+    }
+  ]
+}

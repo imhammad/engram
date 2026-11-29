@@ -93,6 +93,12 @@ def test_initialisms_and_quoted_titles_do_not_split_a_sentence():
     ]
 
 
+def test_file_names_and_terse_answers_survive():
+    assert recall.split_sentences("I edited parser.py to read files [1]. Done.") == ["I edited parser.py to read files [1].", "Done."]
+    clean, dropped, _ = recall.check_citations("LED-482 [1]", ["see ticket LED-482"])
+    assert clean == "LED-482 [1]" and dropped == 0
+
+
 def test_broken_fragments_are_dropped():
     sources = ['Watched on YouTube: "Vegas Gone Wild!"']
     clean, dropped, _ = recall.check_citations('A President Vibe" and "Vegas Gone Wild! " [1]. You watched "Vegas Gone Wild!" [1].', sources)

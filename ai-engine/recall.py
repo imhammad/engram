@@ -336,7 +336,7 @@ def split_sentences(text: str) -> list[str]:
     protected = text
     for abbr in _ABBREVIATIONS:
         protected = protected.replace(abbr, abbr.replace(".", "\x00"))
-    protected = re.sub(r"(?<=\d)\.(?=\d)", "\x00", protected)   # 2.0, 08.30
+    protected = re.sub(r"(?<=\w)\.(?=\w)", "\x00", protected)   # 2.0, 08.30, parser.py, example.com
     # Initialisms: "U.S.A President", "the U.S. market", "A.I." stay one sentence.
     protected = re.sub(r"(?<=\b[A-Z])\.(?=[A-Z]\b)", "\x00", protected)
     protected = re.sub(r"(?<=[A-Z]\x00[A-Z])\.", "\x00", protected)
@@ -370,7 +370,7 @@ _NOT_NAMES = {
 
 
 def malformed(sentence: str) -> bool:
-    """A broken fragment: unbalanced quotes, or no real words before the citation."""
+    """A broken fragment: misplaced or unbalanced quotes, or no word at all."""
     body = _CITE.sub("", sentence).strip()
     if body.count('"') % 2 or body.count("“") != body.count("”"):
         return True
@@ -384,7 +384,8 @@ def malformed(sentence: str) -> bool:
             return True
         if last + 1 < len(body) and body[last + 1].isalnum():
             return True
-    return len(re.findall(r"[A-Za-z]{2,}", body)) < 2
+    # A terse answer ("LED-482 [1]") is fine; only text with no word at all is not.
+    return not re.search(r"[A-Za-z0-9]{2,}", body)
 
 
 def unsupported_names(sentence: str, evidence: str) -> list[str]:
