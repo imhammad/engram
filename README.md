@@ -8,12 +8,35 @@ laptop — and helps you query your own working memory using local AI.
 
 ## Current status
 
-Engram now targets macOS on Apple Silicon. Under the new phased plan,
-Phases 0 to 7 (cleanup, run on macOS, trust baseline, memory store,
-smarter capture, recall, consolidation and forgetting, the presence) are
-complete; Phase 8 (proof: measuring that Engram helps) is next. See PROJECT_STATUS.md for
-details and docs/decisions/ for the architecture decision records.
-The phase sections below describe the original build.
+Engram targets macOS on Apple Silicon. Under the new phased plan, Phases 0
+to 8 are complete: cleanup, run on macOS, trust baseline, memory store,
+smarter capture, recall, consolidation and forgetting, the presence, and
+proof. See PROJECT_STATUS.md for details, docs/decisions/ for the
+architecture decision records, and [the security write-up](docs/threat-model.md).
+The phase sections further down describe the original build.
+
+## Claims and evidence
+
+Each claim this README makes is checked by a test that runs in CI, or by
+a measurement script whose output is in `docs/`.
+
+| Claim | Evidence |
+| --- | --- |
+| Nothing leaves your Mac | Every API test runs with outbound sockets and DNS blocked ([`test_network_guard_itself_blocks_outside_addresses`](ai-engine/tests/test_api.py)); [`scripts/verify-network-zero.sh`](scripts/verify-network-zero.sh) runs the real engine in a sandbox that denies outbound traffic; the interface requests nothing but the engine ([smoke test](app/src/__tests__/smoke.test.tsx)) |
+| Memories are encrypted at rest, and the key never appears in argv, the environment or logs | [`test_database_file_is_encrypted`, `test_wrong_key_cannot_open_the_database`, `test_key_comes_from_stdin_and_never_reaches_env_or_logs`](ai-engine/tests/test_store.py) |
+| Web pages and other programs can't use the engine | [`test_missing_token_is_rejected`, `test_preflight_from_other_origin_gets_no_cors_approval`](ai-engine/tests/test_api.py) |
+| Excluded and private windows are never captured, and secrets are removed before saving | [`test_excluded_window_is_never_captured`](ai-engine/tests/test_api.py), [Rust exclusion tests](app/src-tauri/src/exclusions.rs), [`test_redact.py`](ai-engine/tests/test_redact.py) |
+| Password fields are never read | [`secure_fields_are_recognised`](app/src-tauri/src/ax.rs) |
+| On YouTube and Spotify only the title is kept, never the feed or recommendations | [`test_media.py`](ai-engine/tests/test_media.py); 0 sidebar claims in [the workday evaluation](docs/eval/workday.md) |
+| Windows are captured after 30 seconds in front and rechecked every 2 minutes | [Tracker tests](app/src-tauri/src/window_tracker.rs) |
+| Activity answers are exact | [`test_activity_answer_comes_from_sessions`](ai-engine/tests/test_recall.py); 100% on the activity questions of [both evaluations](docs/eval/README.md) |
+| Recall cites its sources and says so when it doesn't know | [Citation and abstention tests](ai-engine/tests/test_recall.py); 100% correct abstention in [the evaluations](docs/eval/README.md) |
+| Answer accuracy is 97% on a harder workday set of 43 questions written before the run | [docs/eval/workday.md](docs/eval/workday.md) |
+| "Today" lasts until 4 AM | [`test_timeparse.py`](ai-engine/tests/test_timeparse.py), [`test_just_after_midnight_today_includes_the_evening_and_says_so`](ai-engine/tests/test_recall.py) |
+| Forgetting is off until you choose it, and never removes what you kept | [`test_forgetting_is_off_by_default_and_previews_counts`, `test_forgetting_respects_pins_recall_and_keeps_episodes`](ai-engine/tests/test_consolidation.py) |
+| Answers start in under a second | First word 0.28 s p50 in [the workday evaluation](docs/eval/workday.md), and 0.78 s p50 over a synthetic week in [the benchmarks](docs/benchmarks.md) |
+| A capture costs about 17 ms, and a week of captures about 9 MB on disk | [docs/benchmarks.md](docs/benchmarks.md) |
+| Shortcuts that clash with the system are refused | [`shortcut_conflicts_are_caught`](app/src-tauri/src/overlay.rs) |
 
 ## Original Phase 1 - Desktop Foundation
 
@@ -287,31 +310,21 @@ between 2 and 4pm) are worked out in your local time zone by code, not by
 the model. The answer model is Qwen3-4B-Instruct-2507 (Apache 2.0, 2.5 GB,
 ADR 0011), running on the GPU through llama.cpp.
 
-Evaluation (`ai-engine/scripts/eval_recall.py`): a synthetic three-day memory
-with 30 questions, on an M5 MacBook Air:
+How well this works is measured on two synthetic memories, with questions
+and answers written before the runs ([docs/eval](docs/eval/README.md)):
 
-| metric | Qwen3-4B (chosen) | Phi-4-mini |
+| | Workday (43 questions) | Three days (35 questions) |
 |---|---|---|
-| answer accuracy (25 answerable) | 100% | 96% |
-| retrieval recall at 5 | 100% | 100% |
-| citations pointing at the right memory | 100% | 100% |
-| unanswerable questions declined (5) | 100% | 100% |
-| answerable questions wrongly declined | 0% | 7% |
-| time to first token, p50 / p95 | 0.19 s / 0.43 s | 0.20 s / 0.56 s |
-| full answer, p50 / p95 | 0.82 s / 3.6 s | 0.97 s / 5.6 s |
+| Answer accuracy, answerable questions | 97% | 97% |
+| Retrieval recall at 5 | 100% | 100% |
+| Citations pointing at a supporting memory | 100% | 100% |
+| Unanswerable questions declined | 100% | 100% |
+| Answers claiming something only seen in a sidebar or feed | 0 | 0 |
+| First word, p50 | 0.28 s | 0.32 s |
 
-The set is small and was written alongside the pipeline, so treat 100% as
-"passes these 30", not as a guarantee.
-
-Phase 6 added four questions answered from consolidated memory (two day
-summaries, two episodes). Consolidating the two finished fixture days into
-12 episodes took 21 seconds. Three of the four were answered correctly; the
-miss ("What was I coding in the engram project on Friday?") was cited but
-too vague to name the code. Over all 29 answerable questions accuracy is
-97%, with every unanswerable question still declined. Answers drawn from a
-day summary need no model call at all. On real memories, where captured
-pages are long, answers took 1.5 to 4.5 seconds (first words after about
-one second).
+The sets are small and synthetic, so read 97% as "passes these", not as a
+guarantee. The misses are listed in each report. Qwen3-4B was chosen over
+Phi-4-mini on the three-day set (ADR 0011).
 
 ## How Engram forgets
 
@@ -350,8 +363,9 @@ Capture is automatic. When a window has been in front for 30 seconds,
 Engram captures it, and while you stay on it Engram looks again every 2
 minutes and saves only if the content meaningfully changed, for example
 after you scroll to a new section (ADR 0010). Both times are adjustable in
-Settings. "Capture now" on the Memories page is there for the rare moment
-you want something saved immediately.
+Settings. To save the window in front for good right now, press Keep
+(Option-Shift-K). On YouTube, Spotify and similar sites Engram keeps the
+video or song title, not the recommendations and feed around it.
 
 Engram reads the window's actual text through the macOS Accessibility API
 when you allow it: a web page's content and address, a document in an
@@ -403,7 +417,8 @@ synthetic memories:
 | vector only | 20.1 ms | 25.2 ms |
 
 Inserting takes about 0.3 ms per memory (plus embedding), and 10,000
-memories take 25.8 MB.
+memories take 25.8 MB. The full capture path, idle cost and a week's index
+size are in [docs/benchmarks.md](docs/benchmarks.md).
 
 On the first start after updating from an earlier version, Engram moves the
 old plain `engram.db` and `chroma/` into a `backup-before-phase3-...` folder
@@ -551,10 +566,21 @@ terminal app you launched it from.
 
 ```bash
 cd ai-engine && .venv/bin/python -m pytest tests/ -v
-cd app && npm run build
+cd app && npm run build && npm test
 cd app/src-tauri && cargo check && cargo test --lib
 scripts/verify-network-zero.sh
 ai-engine/.venv/bin/python ai-engine/scripts/benchmark_store.py
+```
+
+Evaluations and benchmarks, which need the real models (results go to
+`docs/eval/` and `docs/benchmarks/`):
+
+```bash
+ai-engine/.venv/bin/python ai-engine/scripts/eval_recall.py --fixture workday --save
+ai-engine/.venv/bin/python ai-engine/scripts/eval_recall.py --fixture recall --save
+ai-engine/.venv/bin/python scripts/bench/engine_bench.py
+python3 scripts/bench/idle.py          # with Engram running
+python3 scripts/bench/report.py        # writes docs/benchmarks.md
 ```
 
 ### Existing memories from before Phase 2

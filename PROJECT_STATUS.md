@@ -65,6 +65,13 @@ phased plan.
   login (off by default); Vision OCR reads multi-column screens column
   by column; IBM Plex bundled instead of loaded from Google Fonts
   (ADR 0015).
+- Phase 8 (proof) is complete:
+  - Every README claim links to a test or a measurement.
+  - A harder, independent workday evaluation with 43 questions scores 97% answer accuracy, with no answer claiming something only seen in a sidebar (docs/eval).
+  - Benchmark scripts measure capture, search and answer latency, idle cost and index size on this Mac (docs/benchmarks.md).
+  - Video and music pages keep their title and skip feeds, and Recall drops broken fragments and names its sources never mention (ADR 0016).
+  - Added tracker state-machine tests in Rust and front-end smoke tests, and fixed the leaked-semaphore warning at quit.
+  - The threat model is now a one-page security write-up.
 
 Under the original plan, Phases 1-10 were completed (see README.md for full phase-by-phase details).
 Working local-first "second brain" app: native Tauri shell, local AI
@@ -83,7 +90,7 @@ Branch per feature → PR → merge → delete branch → sync local main.
 Conventional commit prefixes: feat/fix/chore/docs.
 
 ## Next planned phase
-Phase 8 of the new plan: proof (measuring that Engram actually helps).
+Phase 9 of the new plan (to be confirmed with the owner).
 
 ## Known open items
 - OCR still picks up UI chrome within a scoped window; the quality
