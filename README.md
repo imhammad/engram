@@ -36,6 +36,7 @@ a measurement script whose output is in `docs/`.
 | Forgetting is off until you choose it, and never removes what you kept | [`test_forgetting_is_off_by_default_and_previews_counts`, `test_forgetting_respects_pins_recall_and_keeps_episodes`](ai-engine/tests/test_consolidation.py) |
 | Answers start in under a second | First word 0.28 s p50 in [the workday evaluation](docs/eval/workday.md), and 0.78 s p50 over a synthetic week in [the benchmarks](docs/benchmarks.md) |
 | A capture costs about 17 ms, and a week of captures about 9 MB on disk | [docs/benchmarks.md](docs/benchmarks.md) |
+| In the background Engram uses under 1% of one CPU core | 0.4% average over 10 minutes for the app and engine together, about 1 GB of memory, mostly the models ([docs/benchmarks.md](docs/benchmarks.md)) |
 | Shortcuts that clash with the system are refused | [`shortcut_conflicts_are_caught`](app/src-tauri/src/overlay.rs) |
 
 ## Original Phase 1 - Desktop Foundation

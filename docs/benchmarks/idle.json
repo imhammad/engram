@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "build": "debug build (npm run tauri dev)",
+  "minutes": 10.1,
+  "app": {
+    "cpu_avg_pct": 0.06615040495903896,
+    "cpu_p95_pct": 0.1985586643246625,
+    "rss_avg_mb": 53.1603456,
+    "rss_max_mb": 65.86368
+  },
+  "engine": {
+    "cpu_avg_pct": 0.34398210578700245,
+    "cpu_p95_pct": 0.3976360866254869,
+    "rss_avg_mb": 912.318464,
+    "rss_max_mb": 1290.190848
+  },
+  "total": {
+    "cpu_avg_pct": 0.4101325107460414,
+    "rss_avg_mb": 965.4788096
+  }
+}

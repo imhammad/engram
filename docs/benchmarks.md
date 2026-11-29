@@ -4,7 +4,15 @@ Measured on a MacBook Air (Apple M5, 16 GB memory, macOS 27.0.1). Every number b
 
 ## Running in the background
 
-Not measured yet: run `python3 scripts/bench/idle.py` with Engram open.
+[`idle.py`](../scripts/bench/idle.py), 10.1 minutes with Engram in the background (debug build (npm run tauri dev)), measured 2026-11-29. CPU is the share of one core, from CPU time over wall time.
+
+| Process | CPU average | CPU p95 (5 s samples) | Memory average | Memory peak |
+| --- | --- | --- | --- | --- |
+| App (window tracking, mark, panels) | 0.1% | 0.2% | 53 MB | 66 MB |
+| Engine (models loaded) | 0.3% | 0.4% | 912 MB | 1290 MB |
+| **Total** | **0.4%** | | **965 MB** | |
+
+The engine's memory is mostly the three models (the answer model is memory-mapped, so macOS can page it out under pressure). Not included: the WebKit processes macOS starts to draw Engram's windows, which are not children of the app and cannot be attributed reliably.
 
 ## Capturing, searching and answering
 

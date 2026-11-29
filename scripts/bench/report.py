@@ -56,7 +56,10 @@ def main() -> None:
             lines.append(f"| {label} | {p['cpu_avg_pct']:.1f}% | {p['cpu_p95_pct']:.1f}% | "
                          f"{p['rss_avg_mb']:.0f} MB | {p['rss_max_mb']:.0f} MB |")
         t = idle["total"]
-        lines += [f"| **Total** | **{t['cpu_avg_pct']:.1f}%** | | **{t['rss_avg_mb']:.0f} MB** | |", ""]
+        lines += [f"| **Total** | **{t['cpu_avg_pct']:.1f}%** | | **{t['rss_avg_mb']:.0f} MB** | |", "",
+                  "The engine's memory is mostly the three models (the answer model is memory-mapped, so macOS "
+                  "can page it out under pressure). Not included: the WebKit processes macOS starts to draw "
+                  "Engram's windows, which are not children of the app and cannot be attributed reliably.", ""]
     else:
         lines += ["Not measured yet: run `python3 scripts/bench/idle.py` with Engram open.", ""]
 
