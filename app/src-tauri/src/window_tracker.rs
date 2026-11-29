@@ -300,6 +300,17 @@ impl Tracker {
         }
     }
 
+    /// The key for the window in front. A blank title from the same app
+    /// counts as the window already in front: Chrome reports an empty title
+    /// for a moment now and then (while a video plays, for example), and
+    /// that must not start a new session or restart the dwell.
+    pub(crate) fn key_for(&self, pid: u64, title: &str) -> (u64, String) {
+        match &self.last_key {
+            Some((last_pid, last_title)) if title.is_empty() && *last_pid == pid => (pid, last_title.clone()),
+            _ => (pid, title.to_string()),
+        }
+    }
+
     pub(crate) fn is_switch(&self, key: &(u64, String)) -> bool {
         self.last_key.as_ref() != Some(key)
     }
@@ -397,8 +408,10 @@ pub fn start_tracking(app: AppHandle, paused: Arc<AtomicBool>) {
                 continue;
             }
 
-            let key = (window.process_id, window.title.clone());
-            let mut excluded = rules.matches(&window.app_name, &window.title);
+            let key = tracker.key_for(window.process_id, &window.title);
+            // The title as known: the last one seen, while Chrome reports it blank.
+            let title = key.1.clone();
+            let mut excluded = rules.matches(&window.app_name, &title);
             // Asking a browser for its window mode costs an AppleScript call, so
             // do it once per window switch and remember the answer.
             if tracker.is_switch(&key) {
@@ -407,7 +420,8 @@ pub fn start_tracking(app: AppHandle, paused: Arc<AtomicBool>) {
             if excluded.is_none() && current_private {
                 excluded = Some("private browsing window".into());
             }
-            let snapshot = WindowSnapshot::from_active(&window);
+            let mut snapshot = WindowSnapshot::from_active(&window);
+            snapshot.title = title.clone();
             if excluded.is_none() {
                 *app.state::<LastWindow>().0.lock().unwrap() = Some(snapshot.clone());
             }
@@ -416,7 +430,7 @@ pub fn start_tracking(app: AppHandle, paused: Arc<AtomicBool>) {
             let trigger = match tracker.on_window(clock.elapsed().as_secs(), key, excluded.is_some(), timing) {
                 Decision::Nothing => continue,
                 Decision::NewSession => {
-                    let logged_title = if excluded.is_some() { EXCLUDED_TITLE } else { window.title.as_str() };
+                    let logged_title = if excluded.is_some() { EXCLUDED_TITLE } else { title.as_str() };
                     println!("[window-tracker] switched to {} {}", window.app_name, if excluded.is_some() { "(excluded)" } else { "" });
                     if let Some(req) = engine::request(&app, reqwest::Method::POST, "/activity") {
                         let _ = req
@@ -686,6 +700,18 @@ mod tests {
         // Sleep is reported even when already away (it ends at the gap).
         t.away(Some(Away::Idle(400.0)));
         assert_eq!(t.away(Some(Away::Sleep(900.0))).0, Some(Away::Sleep(900.0)));
+    }
+
+    #[test]
+    fn a_blank_title_for_a_moment_is_the_same_window() {
+        let mut t = Tracker::default();
+        t.on_window(0, t.key_for(1, "Raft Visualized - YouTube"), false, TIMING);
+        let k = t.key_for(1, "");
+        assert_eq!(k, key(1, "Raft Visualized - YouTube"));
+        assert_eq!(t.on_window(20, k, false, TIMING), Decision::Nothing);
+        assert_eq!(t.on_window(30, t.key_for(1, "Raft Visualized - YouTube"), false, TIMING), Decision::Capture("dwell"));
+        // A blank title from another app is a switch.
+        assert_eq!(t.on_window(35, t.key_for(2, ""), false, TIMING), Decision::NewSession);
     }
 
     #[test]

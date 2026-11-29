@@ -279,7 +279,7 @@ def build_sources(memories: list[dict], question: str) -> list[Source]:
         # A video or music page: only its title is a fact; the rest was feed
         # and recommendations (media.py). Covers captures from before that rule.
         known = media.fact(m.get("app_name", ""), m.get("window_title", ""), m.get("url", ""))
-        if known == "":
+        if known in ("", media.UNTITLED):
             continue
         excerpt = known or best_excerpt(m["content"], question)
         if used + len(excerpt) > CONTEXT_CHARS and sources:

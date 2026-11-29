@@ -339,8 +339,11 @@ def capture_screen(request: ScreenCaptureRequest = ScreenCaptureRequest()):
 
     # Video and music pages: keep the title, not the feed around it (media.py).
     media_fact = media.fact(app_name, title, url)
+    if media_fact == media.UNTITLED:
+        # Not logged: the next look, with the title back, decides.
+        return {"saved": False, "reason": "Waiting for the video or song title."}
     if media_fact == "":
-        log_capture(trigger, "dropped-noise", app_name, title, "a feed or list page: only recommendations", url=url)
+        log_capture(trigger, "skipped-feed", app_name, title, "a feed or list page: only recommendations", url=url)
         return {"saved": False, "reason": "Nothing worth saving: a feed page."}
     if media_fact:
         text, text_source, noise = media_fact, "title", None

@@ -18,6 +18,7 @@ from test_api import engine, no_network  # noqa: F401  (fixtures)
     ("Google Chrome", "lofi beats - YouTube", "https://www.youtube.com/results?search_query=lofi", ""),  # search
     ("Google Chrome", "Subscriptions - YouTube", "https://www.youtube.com/feed/subscriptions", ""),
     ("Spotify", "Spotify Premium", "", ""),                                         # nothing playing
+    ("Google Chrome", "", "https://www.youtube.com/watch?v=x", media.UNTITLED),     # title missing for a moment
     ("Google Chrome", "Electroencephalography - Wikipedia", "https://en.wikipedia.org/wiki/EEG", None),
     ("Notes", "Meeting with Dr. Lee", "", None),
 ])
@@ -36,7 +37,11 @@ def test_capture_of_a_video_keeps_only_its_title(engine):
     assert not feed["saved"] and "feed" in feed["reason"]
     ledger = client.get("/ledger?limit=2").json()
     entries = ledger if isinstance(ledger, list) else ledger["entries"]
-    assert entries[0]["outcome"] == "dropped-noise" and entries[1]["text_source"] == "title"
+    assert entries[0]["outcome"] == "skipped-feed" and entries[1]["text_source"] == "title"
+    # A video page whose title is missing for the moment: nothing kept, nothing logged.
+    waiting = client.post("/capture/screen", json={**page, "window_title": ""}).json()
+    assert not waiting["saved"] and "title" in waiting["reason"]
+    assert client.get("/ledger?limit=1").json()[0]["outcome"] == "skipped-feed"
 
 
 def test_old_video_captures_are_shown_by_title(fresh_store):
@@ -46,5 +51,6 @@ def test_old_video_captures_are_shown_by_title(fresh_store):
            "window_title": "Paper Moons Reaction - YouTube", "url": "https://www.youtube.com/watch?v=abc",
            "created_at": "2026-11-28T10:00:00+00:00"}
     feed = {**old, "id": "m2", "window_title": "YouTube", "url": "https://www.youtube.com/"}
-    sources = recall.build_sources([old, feed], "what did I watch")
+    untitled = {**old, "id": "m3", "window_title": "", "url": "https://www.youtube.com/watch?v=def"}
+    sources = recall.build_sources([old, feed, untitled], "what did I watch")
     assert [s.snippet for s in sources] == ['Watched on YouTube: "Paper Moons Reaction"']

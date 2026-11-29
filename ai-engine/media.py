@@ -73,14 +73,25 @@ def is_item_page(site: str, url: str) -> bool:
     return bool(pattern and pattern.match(urlparse(url).path or "/"))
 
 
+# Returned for a video or song page whose window title is missing for the
+# moment (Chrome reports an empty title now and then, for example while a
+# video plays): wait for the title rather than keep the page's text.
+UNTITLED = "untitled"
+
+
 def fact(app_name: str, title: str, url: str) -> str | None:
     """The one sentence worth keeping about a media window, or None when
-    it is not a media window. Returns "" for a feed page: nothing to keep."""
+    it is not a media window. Returns "" for a feed page (nothing to keep)
+    and UNTITLED for an item page whose title is not known yet."""
     found = site_for(app_name, url)
     if not found:
         return None
     site, verb = found
+    if not is_item_page(site, url):
+        return ""
     name = clean_title(title)
-    if not name or name.lower().startswith(site.lower()) or not is_item_page(site, url):
+    if not name:
+        return UNTITLED
+    if name.lower().startswith(site.lower()):
         return ""
     return f'{verb} on {site}: "{name}"'
