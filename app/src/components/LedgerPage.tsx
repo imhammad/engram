@@ -43,6 +43,7 @@ const triggerLabels: Record<string, string> = {
 const sourceLabels: Record<string, string> = {
   accessibility: "Read from the app",
   ocr: "Read from the screen",
+  title: "From the video or song title",
 };
 
 export default function LedgerPage() {
