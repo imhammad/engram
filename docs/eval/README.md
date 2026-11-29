@@ -8,7 +8,7 @@ and answer models on this Mac.
 | Fixture | Questions | What it covers | Results |
 | --- | --- | --- | --- |
 | [`workday_fixture.py`](../../ai-engine/evaluation/workday_fixture.py) | 43 | One scripted workday: Rust and Go code, a SQL migration, docs and articles, a stand-up note, a planning document, YouTube and Spotify pages whose sidebars name things never watched, a session past midnight, and traps whose subject only appears in a feed | [workday.md](workday.md) |
-| [`recall_fixture.py`](../../ai-engine/evaluation/recall_fixture.py) | 36 | Three days of coding, reading, meetings, mail, chat, shopping and travel, with consolidated days and episodes | [recall.md](recall.md) |
+| [`recall_fixture.py`](../../ai-engine/evaluation/recall_fixture.py) | 35 | Three days of coding, reading, meetings, mail, chat, shopping and travel, with consolidated days and episodes | [recall.md](recall.md) |
 
 Run them again with:
 

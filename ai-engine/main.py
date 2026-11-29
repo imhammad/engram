@@ -7,6 +7,7 @@ if __name__ == "__main__":
     multiprocessing.freeze_support()
 
 import paths  # first: puts the Hugging Face libraries in offline mode
+import quiet_locks  # noqa: F401  (before any model loads: no leaked semaphore at quit)
 
 import hmac
 import json
