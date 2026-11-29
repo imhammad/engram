@@ -1,141 +1,64 @@
-# Engram threat model
+# Engram security, on one page
 
-This document describes what Engram stores, where it lives, who can reach it,
-what the macOS permissions it asks for allow, and what it does not try to
-defend against. It reflects the state after Phase 7 (the presence).
+Engram reads your screen so that you can ask about it later. That makes it a
+target worth explaining. This page covers what is stored, who can read it,
+and what each macOS permission allows. Each claim links to the test or
+script that checks it. It reflects the state after Phase 8.
 
-## What Engram stores
+## What is stored, and where
 
-Everything is kept under `~/Library/Application Support/dev.engram.app`:
+Everything is under `~/Library/Application Support/dev.engram.app`.
 
-- `data/memory.db`, one SQLCipher-encrypted SQLite database (ADR 0007, 0008):
-  - `traces`: typed notes (as written), screen captures and audio transcripts
-    (redacted, see below), with source, app, redacted window title, page URL, where the text came from (app or screen) and time,
-    plus their keyword index and vectors.
-  - `activity_sessions`: time spent per window, with the app name and the
-    redacted window title, or `[excluded]` for excluded windows.
-  - `capture_log` (the Capture Ledger): each capture attempt with time, app,
-    redacted title, trigger, outcome and reason.
-  - `exclusion_rules`, `settings`, and the empty `episodes` and `days`
-    tables for later phases.
-  - `recall_history`: questions asked in Recall and the answers given,
-    cleared from the Recall page or with "Delete everything".
-  - `episodes`, `days`, `episode_sources` and `open_loops`: the summaries
-    consolidation writes from the captures, the sources each episode drew
-    on, and commitments found in the user's own notes and messages. They
-    are deleted with "Delete everything".
+| What | Where | Protection |
+| --- | --- | --- |
+| Captures, notes, transcripts, activity sessions, the Ledger, Recall history, episodes, day summaries, open loops, settings | `data/memory.db`, one SQLite file | SQLCipher, AES-256. The file is unreadable without the key ([`test_database_file_is_encrypted`](../ai-engine/tests/test_store.py), [`test_wrong_key_cannot_open_the_database`](../ai-engine/tests/test_store.py)) |
+| The database key, 256 random bits | Login Keychain, item `dev.engram.app` | Read by the app through the Security framework and passed to the engine on stdin; never in argv, the environment or logs ([`test_key_comes_from_stdin_and_never_reaches_env_or_logs`](../ai-engine/tests/test_store.py)) |
+| Models | `models/` | Downloaded once by `fetch_models.py`, pinned to revisions and SHA-256 hashes |
+| Shortcut and mark position preferences | `presence.json` | No content |
 
-**Forgetting reduces what is kept.** With forgetting turned on (it starts
-at Never), raw captures older than the chosen window are deleted after
-their day has been summarised, unless the user kept them or a recent
-answer used them. They are removed from the database, the search indexes
-and, after a vacuum, the disk, so an old copy of the database holds less
-over time (ADR 0014).
-- `models/`: the three model files, installed once by `fetch_models.py`.
-- `backup-before-phase3-*/`: the pre-Phase-3 plain database and Chroma
-  folder, moved there during the one-time import. **These are not
-  encrypted** and should be deleted once the import has been checked.
+**Not stored:**
+- **Screenshots:** only held in memory while OCR runs.
+- **Audio:** a temporary file that is deleted right after transcription.
+- **Excluded windows:** neither their text nor their titles. The Ledger records them as `[excluded]` ([`test_excluded_window_is_never_captured`](../ai-engine/tests/test_api.py)).
+- **Video and music pages:** only their title is kept, not the feed or recommendations around it ([`test_capture_of_a_video_keeps_only_its_title`](../ai-engine/tests/test_media.py)).
 
-Screenshots and audio recordings are not stored. A screen grab exists only in
-memory while it is read by OCR; an audio clip is written to a temporary file
-for transcription and deleted immediately afterwards.
+**Removed before saving:** emails, phone numbers, card numbers, API keys and tokens, private keys, secret-looking `KEY=value` pairs and long random strings ([`test_redact.py`](../ai-engine/tests/test_redact.py), [`test_screen_capture_is_redacted_and_logged`](../ai-engine/tests/test_api.py)). These are heuristics: they reduce what is kept, but they cannot promise that nothing sensitive is ever captured from an ordinary window.
 
-The database key is a random 256-bit value in the login Keychain (item
-`dev.engram.app`, account `database-key`). The app passes it to the engine
-over stdin; it is never in argv, the environment or a log.
+**Forgetting**, which is off until you choose it, deletes raw captures older than the chosen window from the database and its indexes once their day has been summarised (ADR 0014).
 
-## What is kept out
+## Who can read it
 
-- **Excluded windows** are never captured and their titles are never stored:
-  Engram itself, Terminal, iTerm2, Warp, 1Password, Bitwarden, Keychain Access,
-  System Settings, private browsing windows, and anything matching the
-  user's rules. Firefox private windows are recognised by their title;
-  Chrome, Edge and Brave incognito windows only if the user allows the
-  Automation permission, because those browsers do not mark the window title
-  on macOS. Safari private windows cannot be detected.
-- **Redaction** removes emails, phone numbers, card numbers, API keys and
-  tokens, private keys, secret-looking `KEY=value` pairs and long random
-  strings from captures, transcripts and titles before they are stored.
-- **Noise** captures that are mostly unreadable are not saved; the Ledger
-  records that they were dropped.
+| Who | Can they? | Why |
+| --- | --- | --- |
+| Anyone on the network | No | The engine listens on 127.0.0.1 only and makes no outbound connections. The test suite runs the whole API with outbound sockets and DNS blocked ([`test_network_guard_itself_blocks_outside_addresses`](../ai-engine/tests/test_api.py)), and [`scripts/verify-network-zero.sh`](../scripts/verify-network-zero.sh) runs the real engine in a macOS sandbox that denies every outbound connection. The interface loads nothing remote either ([front-end smoke test](../app/src/__tests__/smoke.test.tsx)) |
+| A web page in your browser | No | Every request needs a per-launch 256-bit token in a custom header, and CORS approves only the app's own origins ([`test_missing_token_is_rejected`](../ai-engine/tests/test_api.py), [`test_preflight_from_other_origin_gets_no_cors_approval`](../ai-engine/tests/test_api.py)) |
+| Another program on the Mac | Only with the token | The port is random at every launch and requests without the token are refused |
+| Malware running as you | Partly | It can copy `memory.db` but not read it. It could ask the Keychain for the key (macOS may prompt), read the engine's token from its environment, or read the engine's memory. Engram does not defend against this |
+| Someone with a copy of the file (a backup, a synced folder) | No | They get ciphertext, unless they also have your Keychain |
+| Other users of this Mac | No | Normal home-folder permissions |
 
-These are heuristics. They reduce what is stored; they do not guarantee that
-nothing sensitive is ever captured from an ordinary window.
+## What each permission allows, and what Engram does with it
 
-Questions asked in Recall are answered by the local model on the Mac. The
-question, the memories used to answer it and the answer never leave the
-device, the same as everything else.
+| Permission | It would allow | Engram uses it to |
+| --- | --- | --- |
+| Screen & System Audio Recording | Seeing every window's pixels and title | Read the front window's title, and capture that window after it has been in front for 30 seconds (and again on the recapture interval), or when you press Keep |
+| Accessibility | Reading, and in principle controlling, other apps' interfaces | Only read the focused window of the front app at capture time. It never reads password fields ([`secure_fields_are_recognised`](../app/src-tauri/src/ax.rs)), never presses or types, and stops after 6,000 elements, 20,000 characters or 600 ms |
+| Microphone | Recording audio at any time | Record only while you press Record, for 8 seconds, and transcribe on the Mac |
+| Automation (Chrome and similar) | Sending any AppleScript command to that browser | Ask only whether the front window is incognito, so it can be skipped |
+| Global shortcuts | Nothing beyond the registered keys | Receive only the ask and Keep combinations. Engram never sees other keystrokes and asks for no Input Monitoring |
 
-## Who can reach the data
-
-- **The network: no one.** The engine binds 127.0.0.1 only and makes no
-  outbound connections at runtime. The Hugging Face libraries run in offline
-  mode, and the store is SQLite, which has no telemetry. The only code that
-  downloads anything is
-  `fetch_models.py`, which the user runs once. This is checked two ways: the
-  test suite runs the whole API with outbound sockets and DNS blocked, and
-  `scripts/verify-network-zero.sh` runs the real engine under a macOS sandbox
-  that denies all outbound network access except loopback.
-- **Web pages in a browser: no.** Requests need a per-launch token in a custom
-  header, and CORS only approves the app's own origins, so a page cannot read
-  the token or make an authenticated request.
-- **Other local programs: only with the token.** The engine listens on a
-  random port each launch and rejects requests without the 256-bit token.
-- **Anything running as the same macOS user: partly.** Such a program can
-  copy `memory.db` but not read it without the key. It could ask the
-  Keychain for the key (macOS may prompt), read the engine's token from its
-  environment, or read the engine's memory. Engram does not defend against
-  malware already running as the user.
-- **Someone with a copy of the file** (a backup drive, a synced folder, a
-  disk image): they get ciphertext only, unless they also have the Keychain.
-- **Other macOS users on the same Mac: no**, by the normal permissions on the
-  home folder.
-
-## What each macOS permission allows
-
-- **Screen & System Audio Recording.** Lets Engram read window titles and
-  capture the pixels of the screen. Engram uses it to read the title of the
-  frontmost window and to capture that window's region after it has been in
-  front for 30 seconds, or when the user presses Capture Screen. During
-  development the permission belongs to the terminal app that runs
-  `npm run tauri dev`, which means anything else run from that terminal has
-  it too.
-- **Accessibility.** Lets Engram read the user interface of other apps:
-  text, buttons, fields and window structure, and, in principle, act on
-  them. Engram only reads, and only the focused window of the frontmost app
-  at capture time: a web page's text and URL, an editor's document, or the
-  window's visible text. It never reads secure (password) fields, never
-  presses buttons or types, and stops after 6,000 elements, 20,000
-  characters or 600 ms. The text goes through the same exclusions, redaction
-  and clean-up as any capture. Without the permission Engram reads the
-  screen with OCR instead. During development the permission belongs to the
-  terminal app running `npm run tauri dev`, so anything run from that
-  terminal has it too.
-- **Microphone.** Lets Engram record audio. It records only while the user
-  presses Record, for 8 seconds, and transcribes on the Mac.
-- **Automation (Google Chrome and similar).** Lets Engram send AppleScript
-  commands to that browser. Engram only asks for the mode of the front window
-  (normal or incognito), so that it can skip incognito windows. It sends no
-  other commands.
-- **Global shortcuts** (ask and Keep) are registered as system hot keys,
-  which macOS delivers only when that exact combination is pressed.
-  Engram does not see any other keystrokes. Keep captures the window in
-  front through the same exclusions and redaction as any capture.
-- Engram does not ask for Input Monitoring, Full Disk Access, Contacts,
-  Calendars or Location.
+Engram asks for no Full Disk Access, Contacts, Calendars or Location. During
+development, Screen Recording and Accessibility belong to the terminal that
+runs `npm run tauri dev`, which means anything else run from that terminal
+has them too.
 
 ## Out of scope
 
-- Malware or another program running as the same user (see above).
-- Someone with physical access to an unlocked Mac.
-- Backups: Time Machine and other tools copy `memory.db` like any other file;
-  the copy stays encrypted, but restoring it on another Mac needs the
-  Keychain item too.
-- Losing the Keychain item: the database cannot be recovered without it.
-- Shoulder surfing and screen sharing: Engram's own window shows memories.
-- Supply-chain attacks on dependencies and models. Model files are pinned to
-  revisions and SHA-256 hashes, which protects against a changed download but
-  not against a model that was malicious when it was pinned.
-- Crashes: if the app crashes rather than quitting, the engine notices
-  within about two seconds (it watches the app's process id) and shuts
-  itself down.
+- **Someone with your unlocked Mac.** Engram's own window shows your memories, and so does screen sharing.
+- **Losing the Keychain item.** The database cannot be recovered without it.
+- **Supply-chain attacks.** Pinned hashes catch a changed download, but not a model that was already malicious when it was pinned.
+- **Private windows:**
+  - Safari private windows cannot be detected.
+  - Chrome, Edge and Brave incognito windows are recognised only if you allow Automation.
+  - Firefox private windows are recognised by their title.
+- **Crashes.** If the app crashes, the engine notices within about two seconds and shuts itself down.
