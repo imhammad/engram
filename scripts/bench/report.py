@@ -45,7 +45,7 @@ def main() -> None:
     ]
     if idle:
         lines += [
-            f"[`idle.py`](../scripts/bench/idle.py), {idle['minutes']} minutes with Engram in the background "
+            f"[`idle.py`](../scripts/bench/idle.py), {idle['minutes']} minutes with Engram in the background and the Mac left untouched, so not the cost while working "
             f"({idle['build']}), measured {idle['date']}. CPU is the share of one core, from CPU time over wall time.",
             "",
             "| Process | CPU average | CPU p95 (5 s samples) | Memory average | Memory peak |",
@@ -95,7 +95,8 @@ def main() -> None:
         f"**Index size:** {idx['traces']:,} captures took {idx['bytes'] / 1e6:.1f} MB on disk, encrypted, with their "
         f"keyword and vector indexes: about {idx['bytes_per_trace'] / 1000:.0f} KB per capture and "
         f"**{idx['mb_per_week']:.0f} MB per week** at this volume. A year would be roughly "
-        f"{idx['mb_per_week'] * 52 / 1000:.1f} GB, or less with forgetting turned on.",
+        f"{idx['mb_per_week'] * 52 / 1000:.1f} GB, or less with forgetting turned on. The text is random words from a list of about 130, which makes a small "
+        "keyword index, so real text will probably take more.",
         "",
     ]
     if ans:

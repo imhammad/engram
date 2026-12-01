@@ -249,3 +249,69 @@ def test_just_after_midnight_today_includes_the_evening_and_says_so(fresh_store)
     assert events[1] == {"type": "token", "text": note + " "}
     assert events[-1]["answer"].startswith(note)
     assert "1 hour in Google Chrome" in events[-1]["answer"]
+
+
+# --- last and latest -------------------------------------------------------------
+
+@pytest.mark.parametrize("q,expected", [
+    ("what was the last thing I watched on YouTube?", True), ("my latest note", True),
+    ("what did I most recently read about Raft?", True),
+    ("what did I watch last night?", False), ("what did I read in the last 2 hours", False),
+    ("what did I do last week", False), ("what did I watch on YouTube?", False),
+])
+def test_latest_questions_are_recognised(q, expected):
+    import recall as rc
+    assert rc.asks_for_latest(q) is expected
+
+
+def _watched(db, title, when, url, text=""):
+    from fake_models import embed
+    db.insert_trace(text or title, embed(text or title), source="screen_ocr", app_name="Google Chrome",
+                    window_title=f"{title} - YouTube", url=url, created_at=when.isoformat())
+
+
+def test_the_last_video_is_the_newest_not_the_best_match(fresh_store):
+    import db
+    import recall as rc
+
+    start = datetime(2026, 11, 20, 9, 0, tzinfo=timezone.utc)
+    for i in range(30):   # more older videos than search would ever return, rich in matching words
+        _watched(db, f"Old Video {i}", start + timedelta(hours=i), f"https://www.youtube.com/watch?v=old{i}",
+                 f"last thing watched on YouTube video number {i}")
+    _watched(db, "Harbour Lane Ep 7", datetime(2026, 11, 29, 12, 13, tzinfo=timezone.utc), "https://www.youtube.com/watch?v=new")
+    q = "what was the last thing I watched on YouTube?"
+    done = list(rc.recall(q, None, None, tz=timezone.utc))[-1]
+    assert '"Harbour Lane Ep 7"' in done["answer"] and "Sunday 29 November at 12:13" in done["answer"]
+    # Watching an older video again makes it the last one, though it is not captured twice.
+    again = datetime(2026, 11, 30, 8, 0, tzinfo=timezone.utc)
+    db.insert_session("Google Chrome", "(3) Old Video 4 - YouTube", again.isoformat(),
+                      (again + timedelta(minutes=5)).isoformat(), "switch")
+    assert '"Old Video 4"' in list(rc.recall(q, None, None, tz=timezone.utc))[-1]["answer"]
+
+
+def test_newest_matches_come_first_and_must_fit_the_subject(fresh_store):
+    import db
+    import recall as rc
+    from fake_models import embed
+
+    for tid, day, text in (("old", 1, "invoice parser notes"), ("new", 5, "invoice parser notes, revised"),
+                           ("other", 9, "parser for calendars")):
+        db.insert_trace(text, embed(text), source="screen_ocr", app_name="Notes", window_title=text, url="",
+                        created_at=datetime(2026, 11, day, tzinfo=timezone.utc).isoformat(), trace_id=tid)
+    q = "what was the last invoice parser note I wrote?"
+    assert [m["id"] for m in rc.newest_matches(q, embed(q), None, None, None)] == ["new", "old"]
+
+
+def test_last_watched_on_a_site_never_used_abstains(fresh_store):
+    import recall as rc
+    assert rc.latest_media("what was the last thing I watched on Netflix?", None, None) is None
+
+
+def test_a_last_video_question_with_a_subject_goes_to_search(fresh_store):
+    import db
+    import recall as rc
+
+    _watched(db, "Raft Explained", datetime(2026, 11, 1, tzinfo=timezone.utc), "https://www.youtube.com/watch?v=r")
+    _watched(db, "Lentil Soup", datetime(2026, 11, 9, tzinfo=timezone.utc), "https://www.youtube.com/watch?v=s")
+    for q in ("what was the last video I watched about Raft?", "when did I last watch Raft Explained?"):
+        assert rc.latest_media(q, None, None) is None

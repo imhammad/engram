@@ -4,7 +4,7 @@ Measured on a MacBook Air (Apple M5, 16 GB memory, macOS 27.0.1). Every number b
 
 ## Running in the background
 
-[`idle.py`](../scripts/bench/idle.py), 10.1 minutes with Engram in the background (debug build (npm run tauri dev)), measured 2026-11-29. CPU is the share of one core, from CPU time over wall time.
+[`idle.py`](../scripts/bench/idle.py), 10.1 minutes with Engram in the background and the Mac left untouched, so not the cost while working (debug build (npm run tauri dev)), measured 2026-11-29. CPU is the share of one core, from CPU time over wall time.
 
 | Process | CPU average | CPU p95 (5 s samples) | Memory average | Memory peak |
 | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ The engine's memory is mostly the three models (the answer model is memory-mappe
 | Answer, first word (Qwen3-4B-Instruct-2507-Q4_K_M.gguf) | 0.78 s / 1.00 s |
 | Answer, complete | 1.25 s / 1.40 s |
 
-**Index size:** 1,050 captures took 9.5 MB on disk, encrypted, with their keyword and vector indexes: about 9 KB per capture and **9 MB per week** at this volume. A year would be roughly 0.5 GB, or less with forgetting turned on.
+**Index size:** 1,050 captures took 9.5 MB on disk, encrypted, with their keyword and vector indexes: about 9 KB per capture and **9 MB per week** at this volume. A year would be roughly 0.5 GB, or less with forgetting turned on. The text is random words from a list of about 130, which makes a small keyword index, so real text will probably take more.
 
 The ten answer questions ask about facts hidden among the week's captures; 10 of 10 answers contained the fact.
 
