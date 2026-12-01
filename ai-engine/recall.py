@@ -28,6 +28,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Callable, Iterator
 
 import db
+import media
 from search import relevant_search
 from timeparse import Period, parse_period, today_period
 
@@ -66,6 +67,10 @@ class Source:
     created_at: str
     snippet: str
     kind: str = "memory"   # memory | activity | episode
+
+    def evidence(self) -> str:
+        """Everything the model was shown about this source, for checking its answer."""
+        return " ".join(x for x in (self.app_name, self.window_title, self.url, self.snippet) if x)
 
     def card(self) -> dict:
         return {"n": self.n, "id": self.id, "app_name": self.app_name, "window_title": self.window_title,
@@ -271,7 +276,12 @@ def build_sources(memories: list[dict], question: str) -> list[Source]:
             fullest[page] = m
     sources, used = [], 0
     for m in (fullest[p] for p in order):
-        excerpt = best_excerpt(m["content"], question)
+        # A video or music page: only its title is a fact; the rest was feed
+        # and recommendations (media.py). Covers captures from before that rule.
+        known = media.fact(m.get("app_name", ""), m.get("window_title", ""), m.get("url", ""))
+        if known in ("", media.UNTITLED):
+            continue
+        excerpt = known or best_excerpt(m["content"], question)
         if used + len(excerpt) > CONTEXT_CHARS and sources:
             break
         used += len(excerpt)
@@ -289,11 +299,19 @@ def source_block(sources: list[Source], tz) -> str:
     return "\n\n".join(parts)
 
 
+MEDIA_RULE = (
+    " A source that says Watched, Listened to or Opened names one video, song or page by its quoted title: "
+    "mention it only that way, quote the title exactly, and never add artists, albums or shows that are not in "
+    "the sources."
+)
+
 SYSTEM_PROMPT = (
     "You are Engram, a private memory assistant. Answer the user's question using ONLY the numbered "
     "sources from their own memories, speaking to them as \"you\". Rules: every sentence must end with the number of the source it "
     "comes from, like [1] or [2][3]. Do not use outside knowledge. Do not invent details. Keep it to "
-    "one to four short sentences. If the sources do not contain the answer, reply with exactly: "
+    "one to four short sentences."
+    + MEDIA_RULE
+    + " If the sources do not contain the answer, reply with exactly: "
     + NOT_FOUND
 )
 
@@ -302,6 +320,7 @@ SUMMARY_PROMPT = (
     "numbered sources from their own memories. Write two to four short sentences about the main "
     "topics and tasks. Every sentence must end with the source numbers it comes from, like [1] or "
     "[2][4]. Do not mention times or durations. Do not invent details."
+    + MEDIA_RULE
 )
 
 
@@ -312,15 +331,20 @@ _STOP = re.compile(r"[.!?]")
 
 def split_sentences(text: str) -> list[str]:
     """Split an answer into sentences, keeping trailing citations ("... brain.[1]")
-    with their sentence and not splitting on "Dr.", "2.0" or "...".
+    with their sentence and not splitting on "Dr.", "2.0", "U.S.A", a quoted "Title!" or "...".
     """
     protected = text
     for abbr in _ABBREVIATIONS:
         protected = protected.replace(abbr, abbr.replace(".", "\x00"))
-    protected = re.sub(r"(?<=\d)\.(?=\d)", "\x00", protected)   # 2.0, 08.30
+    protected = re.sub(r"(?<=\w)\.(?=\w)", "\x00", protected)   # 2.0, 08.30, parser.py, example.com
+    # Initialisms: "U.S.A President", "the U.S. market", "A.I." stay one sentence.
+    protected = re.sub(r"(?<=\b[A-Z])\.(?=[A-Z]\b)", "\x00", protected)
+    protected = re.sub(r"(?<=[A-Z]\x00[A-Z])\.", "\x00", protected)
+    # Punctuation inside a quoted title ("Vegas Gone Wild!") does not end the sentence.
+    protected = re.sub(r"[.!?](?=[\"”’])", lambda m: {".": "\x00", "!": "\x01", "?": "\x02"}[m.group(0)], protected)
     protected = protected.replace("...", "\x00\x00\x00")
     pieces = re.findall(r"[^.!?\n]+(?:[.!?]+(?:\s*\[\d+\])*)?|\s*\[\d+\]", protected)
-    return [p.replace("\x00", ".").strip() for p in pieces if p.strip()]
+    return [p.replace("\x00", ".").replace("\x01", "!").replace("\x02", "?").strip() for p in pieces if p.strip()]
 
 
 def _content_words(text: str) -> set[str]:
@@ -333,6 +357,46 @@ def supported(sentence: str, source_text: str, threshold: float = 0.6) -> bool:
     return bool(words) and len(words & _content_words(source_text)) / len(words) >= threshold
 
 
+# Capitalised words that are not names: sentence glue, days and months.
+_NOT_NAMES = {
+    "you", "your", "the", "this", "that", "these", "those", "then", "there", "they", "and", "but", "also", "with",
+    "for", "from", "after", "before", "during", "while", "when", "where", "which", "what", "who", "how", "both",
+    "watched", "listened", "opened", "read", "reviewed", "worked", "looked", "spent", "used", "browsed",
+    "episode", "video", "song", "page", "notes", "note", "today", "yesterday", "morning", "afternoon", "evening",
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+    "january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+    "november", "december",
+}
+
+
+def malformed(sentence: str) -> bool:
+    """A broken fragment: misplaced or unbalanced quotes, or no word at all."""
+    body = _CITE.sub("", sentence).strip()
+    if body.count('"') % 2 or body.count("“") != body.count("”"):
+        return True
+    quotes = [m.start() for m in re.finditer('"', body)]
+    if quotes:
+        first, last = quotes[0], quotes[-1]
+        # The first quote must open a title and the last one close it: a
+        # fragment cut from the middle of a sentence starts with a closing one.
+        if (first > 0 and not body[first - 1].isspace() and body[first - 1] not in "([") or \
+                (first + 1 < len(body) and body[first + 1].isspace()):
+            return True
+        if last + 1 < len(body) and body[last + 1].isalnum():
+            return True
+    # A terse answer ("LED-482 [1]") is fine; only text with no word at all is not.
+    return not re.search(r"[A-Za-z0-9]{2,}", body)
+
+
+def unsupported_names(sentence: str, evidence: str) -> list[str]:
+    """Capitalised names in the sentence (after its first word) that its cited
+    sources never mention: an artist, album or person the model brought in."""
+    words = [re.sub(r"['’]s$", "", w).strip(".'’-") for w in re.findall(r"[A-Za-z][\w'’&.-]*", _CITE.sub("", sentence))]
+    known = evidence.lower()
+    return [w for w in words[1:] if len(w) >= 3 and w[0].isupper() and w.lower() not in _NOT_NAMES
+            and w.lower() not in known]
+
+
 def check_citations(answer: str, sources: list[str] | int) -> tuple[str, int, list[int]]:
     """Keep only sentences that cite a real source. Returns (clean text,
     sentences dropped, source numbers cited).
@@ -340,7 +404,10 @@ def check_citations(answer: str, sources: list[str] | int) -> tuple[str, int, li
     A sentence without a citation is kept only when the next cited sentence's
     source supports it (most of its words are in that source): writers often
     cite once at the end of a short run of sentences. Anything else uncited
-    is dropped. Citations to sources that do not exist are removed.
+    is dropped. Citations to sources that do not exist are removed. Broken
+    fragments, and sentences naming people or works that their cited sources
+    never mention, are dropped too, and so are claims of watching or
+    listening on a media site that quote no title from the sources.
     """
     texts = sources if isinstance(sources, list) else [""] * sources
     n_sources = len(texts)
@@ -361,8 +428,15 @@ def check_citations(answer: str, sources: list[str] | int) -> tuple[str, int, li
                 kept[-1] += " " + "".join(f"[{n}]" for n in valid)
                 cited += valid
             continue
+        if malformed(body):
+            dropped += 1
+            continue
         if not valid:
             waiting.append(body)
+            continue
+        cited_text = " ".join(texts[n - 1] for n in valid)
+        if any(texts) and (unsupported_names(body, cited_text) or media.unbacked_claim(body, cited_text)):
+            dropped += 1
             continue
         for w in waiting:
             if any(supported(w, texts[n - 1]) for n in valid):
@@ -453,7 +527,7 @@ def _recall(question: str, llm, embed: Callable[[str], list[float]], tz=None, no
         if lead:
             yield {"type": "token", "text": lead + " "}
         text = yield from _generate(llm, SUMMARY_PROMPT, sources, f"What did I work on {when(period)}?", tz)
-        body, dropped, cited = check_citations(text, [s.snippet for s in sources])
+        body, dropped, cited = check_citations(text, [s.evidence() for s in sources])
         final = " ".join(x for x in (lead, body) if x) or NOT_FOUND
         db.touch_recalled([s.id for s in sources if s.n in cited])
         yield {"type": "done", "route": route, "answer": final, "breakdown": activity["breakdown"],
@@ -489,7 +563,7 @@ def _recall(question: str, llm, embed: Callable[[str], list[float]], tz=None, no
         yield {"type": "done", "route": route, "answer": NOT_FOUND, "sources": [], "dropped_sentences": 0}
         return
     text = yield from _generate(llm, SYSTEM_PROMPT, sources, question, tz)
-    body, dropped, cited = check_citations(text, [s.snippet for s in sources])
+    body, dropped, cited = check_citations(text, [s.evidence() for s in sources])
     final = body or NOT_FOUND
     db.touch_recalled([s.id for s in sources if s.n in cited and s.kind == "memory"])
     yield {"type": "done", "route": route, "answer": final,
@@ -518,7 +592,9 @@ def activity_matches(question: str, period: Period | None, tz, limit: int = 3) -
     grouped: dict[tuple, dict] = {}
     for s in db.sessions_between(since, until):
         title = s["window_title"] or ""
-        if title == "[excluded]":
+        # Excluded windows, and titles that name nothing ("(643) YouTube 🔊"
+        # on a feed page), are not evidence of what was watched or read.
+        if title == "[excluded]" or media.bare_title(title):
             continue
         hay = set(re.findall(r"[a-z0-9]+", (title + " " + s["app_name"]).lower()))
         score = 2 * len(words & hay) + len(app_words & set(re.findall(r"[a-z0-9]+", s["app_name"].lower())))

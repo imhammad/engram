@@ -1,0 +1,913 @@
+{
+  "report": {
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "questions": 35,
+    "retrieval_recall_at_5": 1.0,
+    "citation_correctness": 1.0,
+    "answer_accuracy": {
+      "activity": 1.0,
+      "content": 1.0,
+      "summary": 1.0,
+      "day_and_episode": 0.75,
+      "all_answerable": 0.9666666666666667
+    },
+    "abstention_on_unanswerable": 1.0,
+    "false_abstention_on_content": 0.0,
+    "sidebar_claims": 0,
+    "untitled_media_claims": 0,
+    "uncited_sentences_dropped": 2,
+    "first_token_s": {
+      "p50": 0.3031898749759421,
+      "p95": 0.7263765462092124
+    },
+    "full_answer_s": {
+      "p50": 1.0954642919823527,
+      "p95": 2.4967770868563095
+    },
+    "activity_answer_s": {
+      "p50": 0.0001246665487997234
+    },
+    "tokens_per_s": 39.89839885381117,
+    "peak_rss_gb": 3.46587136,
+    "consolidation": {
+      "days": 2,
+      "episodes": 12,
+      "seconds": 23.4
+    }
+  },
+  "rows": [
+    {
+      "kind": "activity",
+      "question": "How long was I in Chrome today?",
+      "route": "activity",
+      "answer": "You spent 1 hour 35 minutes in Google Chrome today, 46% of your active time, across 3 sessions.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.0006604579975828528,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "Which apps did I use yesterday?",
+      "route": "activity",
+      "answer": "You were active for 3 hours 55 minutes yesterday. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes).",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.00022483395878225565,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "How much time did I spend in VS Code on Thursday?",
+      "route": "activity",
+      "answer": "You spent 1 hour 15 minutes in Visual Studio Code on Thursday 26 November, 31% of your active time, across 1 session.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.00017204100731760263,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "When did I last use Slack today?",
+      "route": "activity",
+      "answer": "The last time you used Slack today was at 14:15.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.00016620801761746407,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "How long was I active yesterday?",
+      "route": "activity",
+      "answer": "You were active for 3 hours 55 minutes yesterday. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes).",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 7.554201874881983e-05,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "When did I first use VS Code today?",
+      "route": "activity",
+      "answer": "You first used Visual Studio Code today at 10:30.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 8.312507998198271e-05,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "How long was I in Mail on Thursday?",
+      "route": "activity",
+      "answer": "You didn't use Mail on Thursday 26 November, as far as Engram recorded.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 6.429094355553389e-05,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "activity",
+      "question": "Which apps did I use the most on Thursday?",
+      "route": "activity",
+      "answer": "You were active for 4 hours on Thursday 26 November. Most of it went to Google Chrome (1 hour 55 minutes), Visual Studio Code (1 hour 15 minutes), Notes (40 minutes).",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 8.029106538742781e-05,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What was that EEG article about?",
+      "route": "content",
+      "answer": "The EEG article explained that electroencephalography records the brain's spontaneous electrical activity, specifically the postsynaptic potentials of neocortical pyramidal neurons, and is commonly used to diagnose epilepsy due to abnormal readings [2].",
+      "found": [
+        "t04"
+      ],
+      "cited": [
+        "t04"
+      ],
+      "gold": [
+        "t04"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.4494982080068439,
+      "total": 1.587419708026573,
+      "tokens": 48,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Who is Paolo Mignone?",
+      "route": "content",
+      "answer": "Paolo Mignone is an Associate Professor and Senior ML and Predictive AI Scientist focused on research-driven proofs of concept, benchmarking, and model evaluation, based in Italy [2]. He has over 500 connections on LinkedIn [2]. You explored his LinkedIn profile, noting his professional role and research focus [1].",
+      "found": [
+        "t06"
+      ],
+      "cited": [
+        "t06"
+      ],
+      "gold": [
+        "t06"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.278554292046465,
+      "total": 1.8565797499613836,
+      "tokens": 67,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What was the sensitivity on Siena after alignment?",
+      "route": "content",
+      "answer": "The sensitivity on Siena after alignment rose from 61 percent to 78 percent [1].",
+      "found": [
+        "t03"
+      ],
+      "cited": [
+        "t03"
+      ],
+      "gold": [
+        "t03"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.3765509999357164,
+      "total": 0.8811257500201464,
+      "tokens": 21,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Where is my next meeting with Dr. Lee?",
+      "route": "content",
+      "answer": "In room 204 [1].",
+      "found": [
+        "t17",
+        "t03"
+      ],
+      "cited": [
+        "t03"
+      ],
+      "gold": [
+        "t03"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.30066437495406717,
+      "total": 0.5132705830037594,
+      "tokens": 9,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What do I need to rerun for Dr. Lee?",
+      "route": "content",
+      "answer": "You need to rerun EEGNet on the Siena recordings with the aligned features [3].",
+      "found": [
+        "t09",
+        "t02",
+        "t03"
+      ],
+      "cited": [
+        "t03"
+      ],
+      "gold": [
+        "t03"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.6367336669936776,
+      "total": 1.0954642919823527,
+      "tokens": 19,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "When is the CS club mock interview workshop?",
+      "route": "content",
+      "answer": "The CS club mock interview workshop is on Wednesday at 5pm [2].",
+      "found": [
+        "t09"
+      ],
+      "cited": [
+        "t09"
+      ],
+      "gold": [
+        "t09"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.2724510410334915,
+      "total": 0.6467427080497146,
+      "tokens": 16,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What's on my grocery list?",
+      "route": "content",
+      "answer": "Oat milk, coffee beans, basmati rice, spinach, eggs, and dark chocolate [1][2].",
+      "found": [
+        "t11"
+      ],
+      "cited": [
+        "t11"
+      ],
+      "gold": [
+        "t11"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.15447041601873934,
+      "total": 0.717366624972783,
+      "tokens": 24,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What license is Qwen3-4B released under?",
+      "route": "content",
+      "answer": "Qwen3-4B is released under the Apache 2.0 license [2].",
+      "found": [
+        "t12",
+        "t04"
+      ],
+      "cited": [
+        "t12"
+      ],
+      "gold": [
+        "t12"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.3031898749759421,
+      "total": 0.7544550830498338,
+      "tokens": 19,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What value of k does reciprocal rank fusion use?",
+      "route": "content",
+      "answer": "The value of k used in reciprocal rank fusion is 60 [3].",
+      "found": [
+        "t10",
+        "t02",
+        "t01",
+        "t04"
+      ],
+      "cited": [
+        "t02"
+      ],
+      "gold": [
+        "t02"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.7931115840328857,
+      "total": 1.1862222499912605,
+      "tokens": 16,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Which dates is my Kuala Lumpur hotel booked for?",
+      "route": "content",
+      "answer": "Your Kuala Lumpur hotel booking is for Friday 12 December 2026 to Sunday 14 December 2026 [1][2].",
+      "found": [
+        "t05",
+        "t16"
+      ],
+      "cited": [
+        "t05"
+      ],
+      "gold": [
+        "t05"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.41507216601166874,
+      "total": 1.1973492910619825,
+      "tokens": 33,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What time does my flight to Kuala Lumpur leave?",
+      "route": "content",
+      "answer": "Your flight to Kuala Lumpur leaves at 08:30 [3].",
+      "found": [
+        "t05",
+        "t16"
+      ],
+      "cited": [
+        "t16"
+      ],
+      "gold": [
+        "t16"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.4331140830181539,
+      "total": 0.8090067080920562,
+      "tokens": 16,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What did Aisha say about the dataset?",
+      "route": "content",
+      "answer": "Aisha said that access to the CHB-MIT extension dataset was approved and that she would share the download link by Monday, instructing not to redistribute the files outside the lab [2].",
+      "found": [
+        "t15",
+        "t03"
+      ],
+      "cited": [
+        "t15"
+      ],
+      "gold": [
+        "t15"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.3217355409869924,
+      "total": 1.2374116249848157,
+      "tokens": 39,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "How do you give SQLCipher a raw key?",
+      "route": "content",
+      "answer": "You give SQLCipher a raw key using PRAGMA key with a hex blob literal, such as PRAGMA key = \"x'2DD29CA8...'\" [2]. This sets the 256-bit AES key directly, bypassing key derivation entirely [1].",
+      "found": [
+        "t08"
+      ],
+      "cited": [
+        "t08"
+      ],
+      "gold": [
+        "t08"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.285224916995503,
+      "total": 1.655242999899201,
+      "tokens": 57,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "What did I read about Stage Manager?",
+      "route": "content",
+      "answer": "You read that Stage Manager keeps the window you are working in front and centre and arranges your other apps in a strip on the left side of the screen so you can switch to them with a click [3].",
+      "found": [
+        "t07",
+        "t10",
+        "t04"
+      ],
+      "cited": [
+        "t10"
+      ],
+      "gold": [
+        "t10"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.718961542006582,
+      "total": 1.7594487499445677,
+      "tokens": 43,
+      "dropped": 0
+    },
+    {
+      "kind": "content",
+      "question": "Which album reaction did I watch on YouTube?",
+      "route": "content",
+      "answer": "You watched the \"First Listen: Juno Hart - Paper Moons (Full Album Reaction)\" [1].",
+      "found": [
+        "t14",
+        "t17"
+      ],
+      "cited": [
+        "t17"
+      ],
+      "gold": [
+        "t17"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.2730316249653697,
+      "total": 0.7910880839917809,
+      "tokens": 22,
+      "dropped": 0
+    },
+    {
+      "kind": "summary",
+      "question": "What did I work on yesterday?",
+      "route": "summary",
+      "answer": "You were active for 3 hours 55 minutes yesterday. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You explored Paolo Mignone's LinkedIn profile, noting his role as an Associate Professor and Senior ML Scientist focused on research-driven AI proofs of concept and model evaluation [1]. You reviewed a function that checks if a role or subrole matches \"AXSecureTextField\" to determine if a field is secure, noting that password fields are not read and accessibility walks have limits [2]. You learned how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation entirely [3]. You are being asked to volunteer as an interviewer for the CS club mock interview workshop on Wednesday at 5pm in the main lecture hall and need to confirm your availability by Monday [4]. You noted items to buy for the weekend including oat milk, coffee beans, basmati rice, spinach, eggs, and dark chocolate [6].",
+      "found": [
+        "t08",
+        "t10",
+        "t06",
+        "t11",
+        "t07",
+        "t09"
+      ],
+      "cited": [
+        "t08",
+        "t07",
+        "t06",
+        "t11",
+        "t09"
+      ],
+      "gold": [
+        "t06",
+        "t07",
+        "t08",
+        "t09",
+        "t10",
+        "t11"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": null,
+      "total": 0.0002824160037562251,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "summary",
+      "question": "What did I do on Thursday?",
+      "route": "summary",
+      "answer": "You were active for 4 hours on Thursday 26 November. Most of it went to Google Chrome (1 hour 55 minutes), Visual Studio Code (1 hour 15 minutes), Notes (40 minutes). You reviewed a hybrid search function that combines keyword and vector rankings, removing stopwords to improve FTS5 query accuracy [1]. You analyzed Reciprocal Rank Fusion and found it outperformed Condorcet methods in TREC experiments using a 1/(k+rank) formula with k=60 [2]. You discussed improvements in seizure detection with Dr. Lee, noting a 17 percentage point increase in sensitivity and reduced false alarms after Euclidean alignment, with action items to rerun EEGNet and prepare figures [4]. You studied EEG's role in recording neocortical neuron activity and its application in diagnosing epilepsy [5].",
+      "found": [
+        "t05",
+        "t02",
+        "t01",
+        "t03",
+        "t04"
+      ],
+      "cited": [
+        "t02",
+        "t01",
+        "t04",
+        "t03"
+      ],
+      "gold": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": null,
+      "total": 0.00019216700457036495,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "summary",
+      "question": "Give me a recap of today",
+      "route": "summary",
+      "answer": "You were active for 3 hours 25 minutes today. Most of it went to Google Chrome (1 hour 35 minutes), Visual Studio Code (1 hour 30 minutes), Slack (20 minutes). Reviewed and analyzed a full album reaction video by Juno Hart titled \"Paper Moons\" [1]. Confirmed flight details for AirAsia AK 6125 from Alor Setar to Kuala Lumpur on 12 December 2026 [2]. Received confirmation of access to the CHB-MIT extension dataset for lab research [3].",
+      "found": [
+        "t15",
+        "t16",
+        "t17",
+        "t12",
+        "t14",
+        "t13"
+      ],
+      "cited": [
+        "t16",
+        "t17",
+        "t15"
+      ],
+      "gold": [
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "t16"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.00016308308113366365,
+      "total": 3.739588625030592,
+      "tokens": 121,
+      "dropped": 2
+    },
+    {
+      "kind": "day",
+      "question": "Summarise Friday for me",
+      "route": "summary",
+      "answer": "You were active for 3 hours 55 minutes on Friday 27 November. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You explored Paolo Mignone's LinkedIn profile, noting his role as an Associate Professor and Senior ML Scientist focused on research-driven AI proofs of concept and model evaluation [1]. You reviewed a function that checks if a role or subrole matches \"AXSecureTextField\" to determine if a field is secure, noting that password fields are not read and accessibility walks have limits [2]. You learned how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation entirely [3]. You are being asked to volunteer as an interviewer for the CS club mock interview workshop on Wednesday at 5pm in the main lecture hall and need to confirm your availability by Monday [4]. You noted items to buy for the weekend including oat milk, coffee beans, basmati rice, spinach, eggs, and dark chocolate [6].",
+      "found": [
+        "t08",
+        "t10",
+        "t06",
+        "t11",
+        "t07",
+        "t09"
+      ],
+      "cited": [
+        "t08",
+        "t07",
+        "t06",
+        "t11",
+        "t09"
+      ],
+      "gold": [
+        "t06",
+        "t07",
+        "t08",
+        "t09",
+        "t10",
+        "t11"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": null,
+      "total": 0.00030445901211351156,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "day",
+      "question": "What was I doing on Thursday?",
+      "route": "summary",
+      "answer": "You were active for 4 hours on Thursday 26 November. Most of it went to Google Chrome (1 hour 55 minutes), Visual Studio Code (1 hour 15 minutes), Notes (40 minutes). You reviewed a hybrid search function that combines keyword and vector rankings, removing stopwords to improve FTS5 query accuracy [1]. You analyzed Reciprocal Rank Fusion and found it outperformed Condorcet methods in TREC experiments using a 1/(k+rank) formula with k=60 [2]. You discussed improvements in seizure detection with Dr. Lee, noting a 17 percentage point increase in sensitivity and reduced false alarms after Euclidean alignment, with action items to rerun EEGNet and prepare figures [4]. You studied EEG's role in recording neocortical neuron activity and its application in diagnosing epilepsy [5].",
+      "found": [
+        "t05",
+        "t02",
+        "t01",
+        "t03",
+        "t04"
+      ],
+      "cited": [
+        "t02",
+        "t01",
+        "t04",
+        "t03"
+      ],
+      "gold": [
+        "t01",
+        "t02",
+        "t03",
+        "t04",
+        "t05"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": null,
+      "total": 0.0001949999714270234,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "episode",
+      "question": "What happened in my meeting with Dr. Lee?",
+      "route": "content",
+      "answer": "We discussed cross-dataset seizure detection, and after Euclidean alignment, sensitivity on Siena increased from 61% to 78% while false alarms decreased by a third [1]. You were assigned to rerun EEGNet on the Siena recordings with aligned features and prepare figures [1]. The next meeting is scheduled for Thursday at 3pm in room 204 [1].",
+      "found": [
+        "t03"
+      ],
+      "cited": [
+        "t03"
+      ],
+      "gold": [
+        "t03"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.43567116605117917,
+      "total": 2.3586869159480557,
+      "tokens": 81,
+      "dropped": 0
+    },
+    {
+      "kind": "episode",
+      "question": "What was I coding in the engram project on Friday?",
+      "route": "content",
+      "answer": "You were coding in Visual Studio Code on the engram project on Friday [1].",
+      "found": [
+        "t07"
+      ],
+      "cited": [
+        "t07"
+      ],
+      "gold": [
+        "t07"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "correct": false,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.1681355000473559,
+      "total": 0.5842992500402033,
+      "tokens": 17,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What is my bank account number?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.004271458019502461,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What did the doctor say about my blood test?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.0031971250427886844,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was the score of the football match last night?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.002997666015289724,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "Where did I park my car?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.002805209020152688,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What is Aisha's phone number?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [
+        "t15"
+      ],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "unbacked": [],
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": 0.14943470805883408,
+      "total": 0.36309925001114607,
+      "tokens": 9,
+      "dropped": 0
+    }
+  ]
+}

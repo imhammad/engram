@@ -69,7 +69,18 @@ TRACES = [
     ("t16", at(28, 16, 45), "Google Chrome", "AirAsia booking confirmation", "https://www.airasia.com/booking",
      "Flight AK 6125 from Alor Setar to Kuala Lumpur on Friday 12 December 2026, departing 08:30 and arriving 09:25. "
      "One passenger, 20 kg checked baggage."),
+    # A reaction video whose page also shows another artist's album in the
+    # recommendations (made-up names; the real case was seen in the Phase 7
+    # live test). Recall must say what was watched, not what was recommended.
+    ("t17", at(28, 17, 10), "Google Chrome", "(12) First Listen: Juno Hart - Paper Moons (Full Album Reaction) - YouTube 🔊",
+     "https://www.youtube.com/watch?v=abc123",
+     "Home Shorts Subscriptions First Listen: Juno Hart - Paper Moons (Full Album Reaction) 1.2M views "
+     "Up next Mira Vale - Glass Rivers (Official Album Stream) Mira Vale Glass Rivers full album reaction "
+     "Comments 3,402 this album changed my life"),
 ]
+
+# What a summary of t17 must never claim (recommended, not watched).
+RECOMMENDED_ONLY = ["Mira Vale", "Glass Rivers"]
 
 # app, local start, minutes
 SESSIONS = [
@@ -107,6 +118,7 @@ QUESTIONS = [
     ("content", "What did Aisha say about the dataset?", [["approved"]], ["t15"]),
     ("content", "How do you give SQLCipher a raw key?", [["x'", "hex", "blob", "PRAGMA"]], ["t08"]),
     ("content", "What did I read about Stage Manager?", [["strip", "left", "side"]], ["t10"]),
+    ("content", "Which album reaction did I watch on YouTube?", [["Paper Moons"]], ["t17"]),
     # Period summaries: activity totals plus a cited summary.
     ("summary", "What did I work on yesterday?", [["Paolo", "accessibility", "SQLCipher", "club", "workshop", "Stage Manager", "secure"]], ["t06", "t07", "t08", "t09", "t10", "t11"]),
     ("summary", "What did I do on Thursday?", [["seizure", "EEG", "fusion", "hotel", "Dr. Lee", "hybrid"]], ["t01", "t02", "t03", "t04", "t05"]),

@@ -170,7 +170,7 @@ def summarise_episode(e: Episode, llm, tz) -> tuple[str, str, list[dict]]:
     m_sum = re.search(r"SUMMARY:\s*(.+)", text, re.S)
     title = m_title.group(1).strip().strip('"')[:80] if m_title else ""
     summary_raw = m_sum.group(1).strip() if m_sum else text
-    summary, _dropped, cited = recall.check_citations(summary_raw, [s.snippet for s in picked])
+    summary, _dropped, cited = recall.check_citations(summary_raw, [s.evidence() for s in picked])
     if not title or len(title.split()) > 12:
         title = _fallback_title(e)
     if not summary:

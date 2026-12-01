@@ -9,7 +9,7 @@ type Entry = {
   trigger: "manual" | "auto" | "dwell" | "changed";
   text_source?: string;
   url?: string;
-  outcome: "saved" | "dropped-noise" | "duplicate" | "excluded" | "failed" | "faded";
+  outcome: "saved" | "dropped-noise" | "skipped-feed" | "duplicate" | "excluded" | "failed" | "faded";
   reason: string | null;
   memory_id: string | null;
 };
@@ -17,6 +17,7 @@ type Entry = {
 const outcomeLabels: Record<Entry["outcome"], string> = {
   saved: "Saved",
   "dropped-noise": "Dropped, unreadable",
+  "skipped-feed": "Skipped, only recommendations",
   duplicate: "Already saved",
   faded: "Faded",
   excluded: "Not captured, excluded",
@@ -26,6 +27,7 @@ const outcomeLabels: Record<Entry["outcome"], string> = {
 const outcomeColors: Record<Entry["outcome"], string> = {
   saved: "text-accent",
   "dropped-noise": "text-ink-muted",
+  "skipped-feed": "text-ink-muted",
   duplicate: "text-ink-muted",
   faded: "text-ink-muted",
   excluded: "text-ink-muted",
@@ -43,6 +45,7 @@ const triggerLabels: Record<string, string> = {
 const sourceLabels: Record<string, string> = {
   accessibility: "Read from the app",
   ocr: "Read from the screen",
+  title: "From the video or song title",
 };
 
 export default function LedgerPage() {

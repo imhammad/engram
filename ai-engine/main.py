@@ -7,6 +7,7 @@ if __name__ == "__main__":
     multiprocessing.freeze_support()
 
 import paths  # first: puts the Hugging Face libraries in offline mode
+import quiet_locks  # noqa: F401  (before any model loads: no leaked semaphore at quit)
 
 import hmac
 import json
@@ -40,6 +41,7 @@ from exclusions import (
 from ocr_capture import capture_screen_text
 from redact import redact
 from search import hybrid_search
+import media
 import text_change
 from cleanup import clean_text
 from text_quality import accessibility_noise_reason, assess_capture, is_meaningful, word_stats
@@ -335,14 +337,24 @@ def capture_screen(request: ScreenCaptureRequest = ScreenCaptureRequest()):
         log_capture(trigger, "excluded", app_name, EXCLUDED_TITLE_MARKER, reason)
         return {"saved": False, "reason": f"Not captured: {reason}."}
 
-    others = recent_captures_of_other_windows(app_name, title, url)
-    try:
-        cleaned, text_source, noise = extract_capture_text(request, others)
-    except Exception as exc:  # OCR or screen grab failure
-        log_capture(trigger, "failed", app_name, title, str(exc), url=url)
-        return {"saved": False, "reason": str(exc)}
-
-    text = redact(cleaned)
+    # Video and music pages: keep the title, not the feed around it (media.py).
+    media_fact = media.fact(app_name, title, url)
+    if media_fact == media.UNTITLED:
+        # Not logged: the next look, with the title back, decides.
+        return {"saved": False, "reason": "Waiting for the video or song title."}
+    if media_fact == "":
+        log_capture(trigger, "skipped-feed", app_name, title, "a feed or list page: only recommendations", url=url)
+        return {"saved": False, "reason": "Nothing worth saving: a feed page."}
+    if media_fact:
+        text, text_source, noise = media_fact, "title", None
+    else:
+        others = recent_captures_of_other_windows(app_name, title, url)
+        try:
+            cleaned, text_source, noise = extract_capture_text(request, others)
+        except Exception as exc:  # OCR or screen grab failure
+            log_capture(trigger, "failed", app_name, title, str(exc), url=url)
+            return {"saved": False, "reason": str(exc)}
+        text = redact(cleaned)
     previous = last_capture_of_window(app_name, title, url)
     previous_text = previous["content"] if previous else None
 

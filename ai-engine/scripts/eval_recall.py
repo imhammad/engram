@@ -1,7 +1,13 @@
-"""Evaluate Recall on the synthetic three-day memory (evaluation/recall_fixture.py).
+"""Evaluate Recall on a synthetic memory: the three-day fixture
+(evaluation/recall_fixture.py) or the harder scripted workday
+(evaluation/workday_fixture.py).
 
-    ai-engine/.venv/bin/python ai-engine/scripts/eval_recall.py --model Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+    ai-engine/.venv/bin/python ai-engine/scripts/eval_recall.py --fixture workday --save
+    ai-engine/.venv/bin/python ai-engine/scripts/eval_recall.py --fixture recall --model Qwen3-4B-Instruct-2507-Q4_K_M.gguf
     ai-engine/.venv/bin/python ai-engine/scripts/eval_recall.py --fake      # pipeline only, no models
+
+--save writes docs/eval/<fixture>.json (every question and answer) and
+docs/eval/<fixture>.md (the summary).
 
 Builds a temporary encrypted store with the real embedding model, loads the
 fixture, asks every question through recall.recall() and reports:
@@ -11,7 +17,8 @@ fixture, asks every question through recall.recall() and reports:
 - citation correctness: answered content and summary questions whose cited
   sources include a gold memory (citations always point at real sources;
   the pipeline removes any that do not);
-- answer accuracy: every keyword group matched in the answer;
+- answer accuracy: every keyword group matched in the answer, and none of
+  the question's forbidden words (things only seen in sidebars and feeds);
 - abstention: unanswerable questions declined, and answerable content
   questions wrongly declined;
 - latency p50/p95 for time to first token and full answer (model routes),
@@ -47,11 +54,21 @@ def matches(answer: str, groups: list[list[str]]) -> bool:
     return all(any(k.lower() in a for k in group) for group in groups)
 
 
+def claims(answer: str, forbidden: list[str]) -> list[str]:
+    a = answer.lower()
+    return [w for w in forbidden if w.lower() in a]
+
+
+REPO = Path(__file__).resolve().parents[2]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", help="GGUF file name in the models directory")
     parser.add_argument("--fake", action="store_true", help="stand-in models (pipeline check only)")
     parser.add_argument("--json", help="write per-question results here")
+    parser.add_argument("--fixture", choices=["recall", "workday"], default="recall")
+    parser.add_argument("--save", action="store_true", help="write the results to docs/eval/")
     args = parser.parse_args()
 
     os.environ["ENGRAM_DATA_DIR"] = tempfile.mkdtemp(prefix="engram-eval-")
@@ -62,10 +79,13 @@ def main() -> None:
         os.environ["ENGRAM_LLM_FILE"] = args.model
 
     import paths  # noqa: F401  (offline mode)
+    import media
     import fake_models
     import recall
     import store
-    from evaluation import recall_fixture as fx
+    import importlib
+    fx = importlib.import_module(f"evaluation.{args.fixture}_fixture")
+    from timeparse import logical_today
     from vector_store import embed_text
 
     store.configure(secrets.token_hex(32))
@@ -84,7 +104,7 @@ def main() -> None:
     import consolidation
     import db
     t0 = time.perf_counter()
-    consolidated = consolidation.consolidate_pending(llm, embed_text, fx.TZ, today=fx.NOW.date())
+    consolidated = consolidation.consolidate_pending(llm, embed_text, fx.TZ, today=logical_today(fx.NOW))
     consolidation_s = time.perf_counter() - t0
     episodes_built = sum(len(db.get_day(d)["episodes"]) for d in consolidated)
     print(f"consolidated {consolidated} into {episodes_built} episodes in {consolidation_s:.1f}s")
@@ -104,7 +124,8 @@ def main() -> None:
 
     trace_ids = {tid for tid, *_ in fx.TRACES}
     rows = []
-    for kind, question, groups, gold in fx.QUESTIONS:
+    for kind, question, groups, gold, *rest in fx.QUESTIONS:
+        forbidden = rest[0] if rest else []
         start = time.perf_counter()
         first_token = None
         tokens = 0
@@ -123,10 +144,18 @@ def main() -> None:
         found = list(expand([s["id"] for s in meta.get("sources", [])]))
         cited = list(expand([s["id"] for s in done.get("sources", [])]))
         abstained = answer.strip() == recall.NOT_FOUND
+        # Sentences that claim watching or listening with no title behind them.
+        evidence = " ".join(" ".join(str(c.get(k, "")) for k in ("app_name", "window_title", "url", "snippet"))
+                            for c in done.get("sources", []))
+        unbacked = [x for x in recall.split_sentences(answer) if media.unbacked_claim(x, evidence)]
         rows.append({
             "kind": kind, "question": question, "route": done.get("route"), "answer": answer,
             "found": found, "cited": cited, "gold": gold, "abstained": abstained,
-            "correct": (abstained if kind == "unanswerable" else (not abstained and matches(answer, groups))),
+            "claimed": claims(answer, forbidden),
+            "unbacked": unbacked,
+            "correct": (abstained if kind == "unanswerable"
+                        else (not abstained and matches(answer, groups) and not claims(answer, forbidden)
+                              and not unbacked)),
             "retrieved_gold": bool(set(gold) & set(found)) if gold else None,
             "cited_gold": bool(set(gold) & set(cited)) if gold else None,
             "first_token": first_token, "total": total, "tokens": tokens,
@@ -151,11 +180,13 @@ def main() -> None:
             "activity": sum(r["correct"] for r in activity) / len(activity),
             "content": sum(r["correct"] for r in content) / len(content),
             "summary": sum(r["correct"] for r in summary) / len(summary),
-            "day_and_episode": sum(r["correct"] for r in consolidated_q) / len(consolidated_q),
+            "day_and_episode": (sum(r["correct"] for r in consolidated_q) / len(consolidated_q)) if consolidated_q else None,
             "all_answerable": sum(r["correct"] for r in activity + content + summary + consolidated_q) / len(activity + content + summary + consolidated_q),
         },
         "abstention_on_unanswerable": sum(r["abstained"] for r in unans) / len(unans),
         "false_abstention_on_content": sum(r["abstained"] for r in content) / len(content),
+        "sidebar_claims": sum(bool(r["claimed"]) for r in rows),
+        "untitled_media_claims": sum(len(r["unbacked"]) for r in rows),
         "uncited_sentences_dropped": sum(r["dropped"] for r in rows),
         "first_token_s": {"p50": pct([r["first_token"] for r in model_rows], 50), "p95": pct([r["first_token"] for r in model_rows], 95)},
         "full_answer_s": {"p50": pct([r["total"] for r in model_rows], 50), "p95": pct([r["total"] for r in model_rows], 95)},
@@ -167,6 +198,48 @@ def main() -> None:
     print(json.dumps(report, indent=2))
     if args.json:
         Path(args.json).write_text(json.dumps({"report": report, "rows": rows}, indent=2))
+    if args.save:
+        out = REPO / "docs" / "eval"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f"{args.fixture}.json").write_text(json.dumps({"report": report, "rows": rows}, indent=2, default=str) + "\n")
+        (out / f"{args.fixture}.md").write_text(markdown(args.fixture, report, rows, fx))
+        print(f"saved docs/eval/{args.fixture}.md and .json")
+
+
+def markdown(name: str, report: dict, rows: list[dict], fx) -> str:
+    acc = report["answer_accuracy"]
+    pc = lambda x: "n/a" if x is None else f"{x * 100:.0f}%"  # noqa: E731
+    lines = [
+        f"# Recall evaluation: {name} fixture",
+        "",
+        f"Generated by `ai-engine/scripts/eval_recall.py --fixture {name} --save` on {time.strftime('%Y-%m-%d')}, "
+        f"model `{report['model']}`, {report['questions']} questions written before the run "
+        f"(`ai-engine/evaluation/{name}_fixture.py`).",
+        "",
+        "| Measure | Result |",
+        "| --- | --- |",
+        f"| Retrieval recall@5 (content questions) | {pc(report['retrieval_recall_at_5'])} |",
+        f"| Answer accuracy, all answerable | {pc(acc['all_answerable'])} |",
+        f"| Answer accuracy: activity / content / summary / day | {pc(acc['activity'])} / {pc(acc['content'])} / {pc(acc['summary'])} / {pc(acc['day_and_episode'])} |",
+        f"| Citation correctness (answers citing a gold memory) | {pc(report['citation_correctness'])} |",
+        f"| Correct abstention on unanswerable | {pc(report['abstention_on_unanswerable'])} |",
+        f"| Wrong abstention on answerable content | {pc(report['false_abstention_on_content'])} |",
+        f"| Answers claiming something only seen in a sidebar or feed | {report['sidebar_claims']} |",
+        f"| Sentences claiming watching or listening with no title behind them | {report['untitled_media_claims']} |",
+        f"| First token p50 / p95 | {report['first_token_s']['p50']:.2f} s / {report['first_token_s']['p95']:.2f} s |",
+        f"| Full answer p50 / p95 | {report['full_answer_s']['p50']:.2f} s / {report['full_answer_s']['p95']:.2f} s |",
+        "",
+        "## Misses",
+        "",
+    ]
+    misses = [r for r in rows if not r["correct"]]
+    lines += [f"- **{r['question']}** ({r['kind']}): {r['answer'][:300]}" + (f" (claimed: {', '.join(r['claimed'])})" if r["claimed"] else "")
+              for r in misses] or ["None."]
+    lines += ["", "## Every answer", "", "| | Kind | Question | Answer |", "| --- | --- | --- | --- |"]
+    for r in rows:
+        ans = r["answer"].replace("|", "\\|").replace("\n", " ")[:400]
+        lines.append(f"| {'ok' if r['correct'] else 'miss'} | {r['kind']} | {r['question']} | {ans} |")
+    return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
