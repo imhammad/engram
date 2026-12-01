@@ -340,7 +340,7 @@ def split_sentences(text: str) -> list[str]:
     # Initialisms: "U.S.A President", "the U.S. market", "A.I." stay one sentence.
     protected = re.sub(r"(?<=\b[A-Z])\.(?=[A-Z]\b)", "\x00", protected)
     protected = re.sub(r"(?<=[A-Z]\x00[A-Z])\.", "\x00", protected)
-    # Punctuation inside a quoted title ("Vegas Gone Wild!") does not end the sentence.
+    # Punctuation inside a quoted title ("Desert Gone Quiet!") does not end the sentence.
     protected = re.sub(r"[.!?](?=[\"”’])", lambda m: {".": "\x00", "!": "\x01", "?": "\x02"}[m.group(0)], protected)
     protected = protected.replace("...", "\x00\x00\x00")
     pieces = re.findall(r"[^.!?\n]+(?:[.!?]+(?:\s*\[\d+\])*)?|\s*\[\d+\]", protected)

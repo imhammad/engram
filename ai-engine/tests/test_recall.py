@@ -84,10 +84,10 @@ def test_sentence_splitting_handles_abbreviations_versions_and_trailing_citation
 
 
 def test_initialisms_and_quoted_titles_do_not_split_a_sentence():
-    # Seen live: "Watched U.S.A President Vibe [2]" lost its first half.
-    text = 'Watched "U.S.A President Vibe" and "Vegas Gone Wild!" [2]. Read about the U.S. market and A.I. tools [1]. Done.'
+    # An initialism once split a sentence and lost its first half.
+    text = 'Watched "U.S.A Road Diary" and "Desert Gone Quiet!" [2]. Read about the U.S. market and A.I. tools [1]. Done.'
     assert recall.split_sentences(text) == [
-        'Watched "U.S.A President Vibe" and "Vegas Gone Wild!" [2].',
+        'Watched "U.S.A Road Diary" and "Desert Gone Quiet!" [2].',
         "Read about the U.S. market and A.I. tools [1].",
         "Done.",
     ]
@@ -100,9 +100,9 @@ def test_file_names_and_terse_answers_survive():
 
 
 def test_broken_fragments_are_dropped():
-    sources = ['Watched on YouTube: "Vegas Gone Wild!"']
-    clean, dropped, _ = recall.check_citations('A President Vibe" and "Vegas Gone Wild! " [1]. You watched "Vegas Gone Wild!" [1].', sources)
-    assert clean == 'You watched "Vegas Gone Wild!" [1].' and dropped == 2  # the fragment and its stray citation
+    sources = ['Watched on YouTube: "Desert Gone Quiet!"']
+    clean, dropped, _ = recall.check_citations('A Road Diary" and "Desert Gone Quiet! " [1]. You watched "Desert Gone Quiet!" [1].', sources)
+    assert clean == 'You watched "Desert Gone Quiet!" [1].' and dropped == 2  # the fragment and its stray citation
 
 
 def test_names_the_cited_source_never_mentions_are_dropped():

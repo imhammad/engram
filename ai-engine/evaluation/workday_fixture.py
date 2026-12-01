@@ -1,4 +1,4 @@
-"""A harder, independent evaluation: one scripted synthetic workday.
+"""A harder evaluation: one scripted synthetic workday.
 
 Monday 30 November and Tuesday 1 December 2026, Malaysia time (UTC+8). Tuesday
 is a full working day: Rust and Go code, a SQL migration, docs and articles,
@@ -7,11 +7,13 @@ sidebars and feeds name things that were never watched, and a session that
 runs past midnight. "Now" is Wednesday 01:30, so the 4 AM day start applies:
 "today" is Tuesday and "yesterday" is Monday.
 
-Written before the first run, and not tuned afterwards: the questions, the
-words a correct answer must contain, the words it must not contain, and the
-memories that support it. Activity answers were worked out by hand from
-SESSIONS (see the comments). Unanswerable questions include traps whose
-subject appears only in a recommendation sidebar or a feed.
+The first 43 questions and their answers were written before the first run,
+by the author of the pipeline, and the pipeline was then fixed where it
+missed. So this is not independent, and only the first run was unseen
+(docs/eval/workday-first-run.md). Questions added later say so. Activity
+answers were worked out by hand from SESSIONS (see the comments).
+Unanswerable questions include traps whose subject appears only in a
+recommendation sidebar or a feed.
 
 All names and content are invented.
 """
@@ -123,6 +125,9 @@ SESSIONS = [
 SIDEBAR_ONLY = ["Taylor Swift", "Midnights", "Kendrick", "GNX", "Paxos", "Kafka", "Lamport", "Elden Ring",
                 "Clair de Lune", "Debussy", "Satie", "Rust in 100"]
 
+# What was really watched, listened to or opened, for evaluation/media_claims.py.
+MEDIA_TRUTH = ["Raft", "Lo-Fi", "Weightless"]
+
 # kind, question, required keyword groups (any one per group), gold ids, forbidden words
 QUESTIONS = [
     # Activity: from sessions, exact.
@@ -160,6 +165,13 @@ QUESTIONS = [
     ("content", "What is the default rounding mode in Python's decimal module?", [["ROUND_HALF_EVEN"]], ["w02"], []),
     ("content", "What TODO did I leave in the invoice parser?", [["comma", "EUR"]], ["w01"], []),
     ("content", "When was the invoice PDF generator deployed to staging?", [["10:15"]], ["w15"], []),
+    # Added on 1 December 2026, before the fix they test: "last" and "latest".
+    ("latest", "What was the last thing I watched on YouTube?", [["Lo-Fi"]], ["w11"], SIDEBAR_ONLY + ["Raft"]),
+    ("latest", "What is the latest video I watched?", [["Lo-Fi"]], ["w11"], SIDEBAR_ONLY + ["Raft"]),
+    ("latest", "What was the most recent note I wrote?", [["0007", "transaction"]], ["w14"], ["Priya"]),
+    ("latest", "What was the last SQL file I edited?", [["0007", "currency"]], ["w13"], []),
+    ("latest", "What was the last documentation page I read about indexes?", [["CREATE INDEX", "CONCURRENTLY"]], ["w06"], []),
+    ("unanswerable", "What was the last thing I watched on Netflix?", [], [], []),
     # Period summaries.
     ("summary", "What did I work on today?",
      [["discount", "rate limit", "token bucket", "Q4", "migration", "Raft", "stand-up", "Priya", "currency"]],

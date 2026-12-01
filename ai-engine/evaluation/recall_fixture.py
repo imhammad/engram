@@ -92,6 +92,9 @@ SESSIONS = [
     ("Slack", at(28, 14, 15), 20), ("Google Chrome", at(28, 16, 30), 25),
 ]
 
+# What was really watched or listened to, for evaluation/media_claims.py.
+MEDIA_TRUTH = ["Paper Moons", "Juno Hart", "lofi hip hop"]
+
 # type, question, required keyword groups (each group: any one matches), gold source ids
 QUESTIONS = [
     # Activity: answered from sessions; numbers are exact.

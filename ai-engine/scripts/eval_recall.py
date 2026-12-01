@@ -13,7 +13,8 @@ Builds a temporary encrypted store with the real embedding model, loads the
 fixture, asks every question through recall.recall() and reports:
 
 - retrieval recall@5: content questions whose gold memory is among the
-  sources found (before citation checking);
+  first five sources (an episode counts for the memories it was built from);
+  recall over every source shown, which can be more, is reported separately;
 - citation correctness: answered content and summary questions whose cited
   sources include a gold memory (citations always point at real sources;
   the pipeline removes any that do not);
@@ -79,7 +80,7 @@ def main() -> None:
         os.environ["ENGRAM_LLM_FILE"] = args.model
 
     import paths  # noqa: F401  (offline mode)
-    import media
+    from evaluation.media_claims import false_claims
     import fake_models
     import recall
     import store
@@ -122,10 +123,20 @@ def main() -> None:
             out |= {src["trace_id"] for src in e["sources"]}
         return out
 
+    # Keep what the model wrote before Recall's filters, to score that too.
+    raw: list[str] = []
+    real_check = recall.check_citations
+
+    def recording_check(text, sources):
+        raw.append(text)
+        return real_check(text, sources)
+
+    recall.check_citations = recording_check
     trace_ids = {tid for tid, *_ in fx.TRACES}
     rows = []
     for kind, question, groups, gold, *rest in fx.QUESTIONS:
         forbidden = rest[0] if rest else []
+        raw.clear()
         start = time.perf_counter()
         first_token = None
         tokens = 0
@@ -141,18 +152,20 @@ def main() -> None:
                 done = event
         total = time.perf_counter() - start
         answer = done.get("answer", "")
-        found = list(expand([s["id"] for s in meta.get("sources", [])]))
+        shown = [s["id"] for s in meta.get("sources", [])]
+        found, found5 = list(expand(shown)), list(expand(shown[:5]))
         cited = list(expand([s["id"] for s in done.get("sources", [])]))
         abstained = answer.strip() == recall.NOT_FOUND
-        # Sentences that claim watching or listening with no title behind them.
-        evidence = " ".join(" ".join(str(c.get(k, "")) for k in ("app_name", "window_title", "url", "snippet"))
-                            for c in done.get("sources", []))
-        unbacked = [x for x in recall.split_sentences(answer) if media.unbacked_claim(x, evidence)]
+        # Judged against the fixture's hand-written truth, sharing no code with Recall's own filter.
+        unbacked = false_claims(answer, fx.MEDIA_TRUTH)
         rows.append({
             "kind": kind, "question": question, "route": done.get("route"), "answer": answer,
             "found": found, "cited": cited, "gold": gold, "abstained": abstained,
             "claimed": claims(answer, forbidden),
             "unbacked": unbacked,
+            "raw_unbacked": false_claims(" ".join(raw), fx.MEDIA_TRUTH),
+            "gold_in_5": bool(set(gold) & set(found5)) if gold else None,
+            "sources_shown": len(shown),
             "correct": (abstained if kind == "unanswerable"
                         else (not abstained and matches(answer, groups) and not claims(answer, forbidden)
                               and not unbacked)),
@@ -167,25 +180,30 @@ def main() -> None:
     by = lambda k: [r for r in rows if r["kind"] == k]  # noqa: E731
     content, summary, activity, unans = by("content"), by("summary"), by("activity"), by("unanswerable")
     consolidated_q = by("day") + by("episode")
+    latest = by("latest")
     model_rows = [r for r in rows if r["route"] in ("content", "summary") and r["tokens"]]
     for r in consolidated_q:
         r["cited_gold"] = bool(set(r["gold"]) & set(r["cited"])) if r["gold"] else None
-    answered = [r for r in content + summary + consolidated_q if not r["abstained"]]
+    answered = [r for r in content + summary + consolidated_q + latest if not r["abstained"]]
     report = {
         "model": model_name,
         "questions": len(rows),
-        "retrieval_recall_at_5": sum(r["retrieved_gold"] for r in content) / len(content),
+        "retrieval_recall_at_5": sum(r["gold_in_5"] for r in content) / len(content),
+        "retrieval_recall_all_shown": sum(r["retrieved_gold"] for r in content) / len(content),
+        "max_sources_shown": max(r["sources_shown"] for r in content),
         "citation_correctness": (sum(r["cited_gold"] for r in answered) / len(answered)) if answered else 0,
         "answer_accuracy": {
             "activity": sum(r["correct"] for r in activity) / len(activity),
             "content": sum(r["correct"] for r in content) / len(content),
             "summary": sum(r["correct"] for r in summary) / len(summary),
             "day_and_episode": (sum(r["correct"] for r in consolidated_q) / len(consolidated_q)) if consolidated_q else None,
-            "all_answerable": sum(r["correct"] for r in activity + content + summary + consolidated_q) / len(activity + content + summary + consolidated_q),
+            "latest": (sum(r["correct"] for r in latest) / len(latest)) if latest else None,
+            "all_answerable": sum(r["correct"] for r in activity + content + summary + consolidated_q + latest) / len(activity + content + summary + consolidated_q + latest),
         },
         "abstention_on_unanswerable": sum(r["abstained"] for r in unans) / len(unans),
         "false_abstention_on_content": sum(r["abstained"] for r in content) / len(content),
         "sidebar_claims": sum(bool(r["claimed"]) for r in rows),
+        "raw_untitled_media_claims": sum(len(r["raw_unbacked"]) for r in rows),
         "untitled_media_claims": sum(len(r["unbacked"]) for r in rows),
         "uncited_sentences_dropped": sum(r["dropped"] for r in rows),
         "first_token_s": {"p50": pct([r["first_token"] for r in model_rows], 50), "p95": pct([r["first_token"] for r in model_rows], 95)},
@@ -213,19 +231,23 @@ def markdown(name: str, report: dict, rows: list[dict], fx) -> str:
         f"# Recall evaluation: {name} fixture",
         "",
         f"Generated by `ai-engine/scripts/eval_recall.py --fixture {name} --save` on {time.strftime('%Y-%m-%d')}, "
-        f"model `{report['model']}`, {report['questions']} questions written before the run "
-        f"(`ai-engine/evaluation/{name}_fixture.py`).",
+        f"model `{report['model']}`, {report['questions']} questions (`ai-engine/evaluation/{name}_fixture.py`). "
+        "The questions were written by the author of the pipeline, and the pipeline has been changed in response "
+        "to misses on them, so this is a regression test, not an independent measure. See [README.md](README.md).",
         "",
         "| Measure | Result |",
         "| --- | --- |",
-        f"| Retrieval recall@5 (content questions) | {pc(report['retrieval_recall_at_5'])} |",
+        f"| Retrieval recall@5: in the first five sources (content questions) | {pc(report['retrieval_recall_at_5'])} |",
+        f"| Retrieval recall, all sources shown (up to {report['max_sources_shown']}) | {pc(report['retrieval_recall_all_shown'])} |",
+        f"| Answer accuracy: last and latest questions | {pc(acc['latest'])} |",
         f"| Answer accuracy, all answerable | {pc(acc['all_answerable'])} |",
         f"| Answer accuracy: activity / content / summary / day | {pc(acc['activity'])} / {pc(acc['content'])} / {pc(acc['summary'])} / {pc(acc['day_and_episode'])} |",
         f"| Citation correctness (answers citing a gold memory) | {pc(report['citation_correctness'])} |",
         f"| Correct abstention on unanswerable | {pc(report['abstention_on_unanswerable'])} |",
         f"| Wrong abstention on answerable content | {pc(report['false_abstention_on_content'])} |",
         f"| Answers claiming something only seen in a sidebar or feed | {report['sidebar_claims']} |",
-        f"| Sentences claiming watching or listening with no title behind them | {report['untitled_media_claims']} |",
+        f"| Sentences claiming watching or listening that name nothing really watched, after Recall's filters | {report['untitled_media_claims']} |",
+        f"| The same, in what the model wrote before the filters | {report['raw_untitled_media_claims']} |",
         f"| First token p50 / p95 | {report['first_token_s']['p50']:.2f} s / {report['first_token_s']['p95']:.2f} s |",
         f"| Full answer p50 / p95 | {report['full_answer_s']['p50']:.2f} s / {report['full_answer_s']['p95']:.2f} s |",
         "",
