@@ -12,8 +12,8 @@ from test_api import engine, no_network  # noqa: F401  (fixtures)
 EEG = ("Electroencephalography (EEG) is a method to record an electrogram of the spontaneous electrical "
        "activity of the brain. The biosignals detected by EEG represent the postsynaptic potentials of "
        "pyramidal neurons in the neocortex.")
-PROFILE = ("Paolo Mignone. Associate Professor and senior machine learning scientist working on "
-           "predictive AI, benchmarking and model evaluation research.")
+PROFILE = ("Orrin Valdane. Senior hydrologist and flood forecasting lead working on "
+           "river gauges, rainfall models and early warnings.")
 
 
 @pytest.fixture
@@ -31,8 +31,8 @@ def ask(client, question, stream=False):
 def seed(client):
     client.post("/capture/screen", json={"app_name": "Google Chrome", "window_title": "Electroencephalography - Wikipedia",
                                          "url": "https://en.wikipedia.org/wiki/Electroencephalography", "text": EEG})
-    client.post("/capture/screen", json={"app_name": "Google Chrome", "window_title": "Paolo Mignone | LinkedIn",
-                                         "url": "https://www.linkedin.com/in/paolo", "text": PROFILE})
+    client.post("/capture/screen", json={"app_name": "Google Chrome", "window_title": "Orrin Valdane | Profile",
+                                         "url": "https://people.example/orrin", "text": PROFILE})
 
 
 # --- routing -----------------------------------------------------------------
@@ -46,7 +46,7 @@ def seed(client):
     ("give me a recap of this morning", "summary"),
     ("what was I doing last night", "summary"),
     ("What was that EEG article about?", "content"),
-    ("who is Paolo Mignone", "content"),
+    ("who is Orrin Valdane", "content"),
 ])
 def test_routing(q, route):
     assert recall.classify(q) == route
@@ -71,11 +71,11 @@ def test_citation_check_keeps_cited_and_drops_the_rest():
 
 
 def test_uncited_sentence_is_kept_only_if_the_next_source_supports_it():
-    sources = ["Paolo Mignone. Associate Professor and senior ML scientist. Based in Italy."]
-    ok = "Paolo Mignone is an Associate Professor and senior ML scientist. He is based in Italy [1]."
+    sources = ["Orrin Valdane. Senior Hydrologist and flood forecaster. Based in Norway."]
+    ok = "Orrin Valdane is a Senior Hydrologist and flood forecaster. He is based in Norway [1]."
     assert recall.check_citations(ok, sources) == (ok, 0, [1])
-    invented = "He won a Nobel prize in physics. He is based in Italy [1]."
-    assert recall.check_citations(invented, sources) == ("He is based in Italy [1].", 1, [1])
+    invented = "He won a Nobel prize in physics. He is based in Norway [1]."
+    assert recall.check_citations(invented, sources) == ("He is based in Norway [1].", 1, [1])
 
 
 def test_sentence_splitting_handles_abbreviations_versions_and_trailing_citations():
@@ -218,7 +218,7 @@ def test_small_talk_gets_a_reply_without_sources(client, q):
     assert "Ask me about anything" in result["answer"]
 
 
-@pytest.mark.parametrize("q", ["Can I ask you about the EEG article?", "who is Paolo", "what did I read about seizures"])
+@pytest.mark.parametrize("q", ["Can I ask you about the EEG article?", "who is Orrin", "what did I read about seizures"])
 def test_real_questions_are_not_small_talk(q):
     assert recall.classify(q) != "chat"
 

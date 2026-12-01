@@ -66,8 +66,8 @@ def test_redaction_applies_to_accessibility_text_and_url(client):
 
 def test_name_heavy_page_passes_the_accessibility_gate():
     """A profile page full of names and short labels: fine as real text, not as OCR."""
-    page = ("Paolo Mignone\nSenior ML Engineer · Toronto, ON\n500+ connections\nAbout\n"
-            "EEG, BCI, PyTorch, CUDA, MLOps\nExperience\nNeuroTech Inc. · 3 yrs")
+    page = ("Orrin Valdane\nSenior Hydrologist · Bergen\n500+ connections\nAbout\n"
+            "HEC-RAS, QGIS, LiDAR, GNSS, SWAT\nExperience\nFjordWater AS · 3 yrs")
     assert accessibility_noise_reason(page) is None
 
 

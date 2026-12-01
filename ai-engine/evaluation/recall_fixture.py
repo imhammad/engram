@@ -38,9 +38,9 @@ TRACES = [
     ("t05", at(26, 20, 15), "Google Chrome", "Booking.com: Hotel Maya Kuala Lumpur", "https://www.booking.com/hotel/my/maya",
      "Your booking is confirmed. Hotel Maya Kuala Lumpur, check-in Friday 12 December 2026, check-out Sunday 14 December 2026. "
      "Deluxe room, breakfast included, free cancellation until 10 December."),
-    ("t06", at(27, 9, 15), "Google Chrome", "Paolo Mignone | LinkedIn", "https://www.linkedin.com/in/paolo-mignone",
-     "Paolo Mignone. Associate Professor and Senior ML and Predictive AI Scientist. Research-driven proofs of concept, "
-     "benchmarking, model evaluation and research reports. Based in Italy. 500+ connections."),
+    ("t06", at(27, 9, 15), "Google Chrome", "Orrin Valdane | Profile", "https://people.example/orrin-valdane",
+     "Orrin Valdane. Senior hydrologist and lead of the flood forecasting group. River gauges, rainfall models, "
+     "early warnings and field reports. Based in Norway. Invented profile page."),
     ("t07", at(27, 11, 0), "Visual Studio Code", "ax.rs — engram", "",
      "pub fn is_secure(role: &str, subrole: &str) -> bool {\n    role == \"AXSecureTextField\" || subrole == \"AXSecureTextField\"\n}\n"
      "// Password fields are never read. The accessibility walk stops after 6000 elements or 600 ms."),
@@ -108,7 +108,7 @@ QUESTIONS = [
     ("activity", "Which apps did I use the most on Thursday?", [["Google Chrome (1 hour 55 minutes)"]], []),
     # Content: retrieval and a grounded answer.
     ("content", "What was that EEG article about?", [["electrical", "brain"]], ["t04"]),
-    ("content", "Who is Paolo Mignone?", [["professor", "machine learning", "ML", "scientist"]], ["t06"]),
+    ("content", "Who is Orrin Valdane?", [["hydrologist", "flood"]], ["t06"]),
     ("content", "What was the sensitivity on Siena after alignment?", [["78"]], ["t03"]),
     ("content", "Where is my next meeting with Dr. Lee?", [["204"]], ["t03"]),
     ("content", "What do I need to rerun for Dr. Lee?", [["EEGNet"]], ["t03"]),
@@ -123,12 +123,12 @@ QUESTIONS = [
     ("content", "What did I read about Stage Manager?", [["strip", "left", "side"]], ["t10"]),
     ("content", "Which album reaction did I watch on YouTube?", [["Paper Moons"]], ["t17"]),
     # Period summaries: activity totals plus a cited summary.
-    ("summary", "What did I work on yesterday?", [["Paolo", "accessibility", "SQLCipher", "club", "workshop", "Stage Manager", "secure"]], ["t06", "t07", "t08", "t09", "t10", "t11"]),
+    ("summary", "What did I work on yesterday?", [["Orrin", "hydrolog", "flood", "accessibility", "SQLCipher", "club", "workshop", "Stage Manager", "secure"]], ["t06", "t07", "t08", "t09", "t10", "t11"]),
     ("summary", "What did I do on Thursday?", [["seizure", "EEG", "fusion", "hotel", "Dr. Lee", "hybrid"]], ["t01", "t02", "t03", "t04", "t05"]),
     ("summary", "Give me a recap of today", [["Qwen", "dataset", "flight", "timeparse", "parse", "Aisha"]], ["t12", "t13", "t14", "t15", "t16"]),
     # Consolidated memory (Phase 6): answered from day summaries and episodes,
     # which the evaluation builds first by consolidating Thursday and Friday.
-    ("day", "Summarise Friday for me", [["Paolo", "accessibility", "SQLCipher", "club", "workshop", "Stage Manager", "secure", "grocery"]], ["t06", "t07", "t08", "t09", "t10", "t11"]),
+    ("day", "Summarise Friday for me", [["Orrin", "hydrolog", "flood", "accessibility", "SQLCipher", "club", "workshop", "Stage Manager", "secure", "grocery"]], ["t06", "t07", "t08", "t09", "t10", "t11"]),
     ("day", "What was I doing on Thursday?", [["seizure", "EEG", "fusion", "hotel", "Dr. Lee", "hybrid", "Lee"]], ["t01", "t02", "t03", "t04", "t05"]),
     ("episode", "What happened in my meeting with Dr. Lee?", [["78", "EEGNet", "Siena", "sensitivity", "room 204"]], ["t03"]),
     ("episode", "What was I coding in the engram project on Friday?", [["secure", "password", "accessibility", "AXSecureTextField", "ax.rs"]], ["t07"]),

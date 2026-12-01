@@ -328,7 +328,7 @@ questions written beforehand, is the only unseen result:
 | Citations pointing at a supporting memory | 100% | 100% |
 | Unanswerable questions declined | 100% | 100% |
 | Answers naming something only seen in a sidebar or feed | 0 | 0 |
-| First word, p50 | 0.26 s | 0.34 s |
+| First word, p50 | 0.26 s | 0.28 s |
 
 On real memories, where captured pages are long, answers took 1.5 to 4.5
 seconds, with the first words after about one second (measured in Phase 6).

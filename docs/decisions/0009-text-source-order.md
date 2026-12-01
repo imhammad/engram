@@ -8,8 +8,8 @@
 Until Phase 4 every capture was a screenshot of the window, read with
 Tesseract. Even with the quality gate from ADR 0006, OCR text is noisy: tab
 strips, icons read as punctuation, bookmark bars. Real content that happens
-to contain many names and short labels looks like noise to the gate. The
-owner's LinkedIn page was dropped at "50% real words". OCR also knows
+to contain many names and short labels looks like noise to the gate. A
+real profile page was dropped at "50% real words". OCR also knows
 nothing about where the text came from, so a page's address was never kept.
 
 The app showing the text already knows exactly what it is. macOS exposes
@@ -71,10 +71,10 @@ adding a Swift helper binary or Rust Vision bindings to the shell; it adds
 about 1 MB to the sidecar. Tesseract is removed from the dependencies.
 
 **Measured on the owner's Mac** (`app/src-tauri/examples/ax_probe.rs`):
-reading a GitHub profile in Chrome took 110 to 136 ms (21 to 27 ms CPU) for
+reading a profile page in Chrome took 110 to 136 ms (21 to 27 ms CPU) for
 836 words. Reading a VS Code window took 35 to 61 ms (8 to 11 ms CPU). That's
 a fraction of Vision's 67 to 92 ms CPU. In the live test, a Wikipedia
-article came back whole (2,851 words with its URL), and the LinkedIn profile
+article came back whole (2,851 words with its URL), and the profile page
 that the OCR gate had dropped was saved.
 
 Two behaviours found in that test. First, Chromium and Electron apps build
@@ -89,7 +89,7 @@ not the whole editor, unless its screen reader mode is on.
 ## Consequences
 
 Captures are the text people actually read, with URLs, and far less noise.
-Pages like the LinkedIn profile now pass. OCR still covers apps without
+Pages like that profile now pass. OCR still covers apps without
 accessibility support and users who decline the permission.
 
 The costs: Engram asks for a third macOS permission, Accessibility, which is

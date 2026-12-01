@@ -21,22 +21,22 @@
     "untitled_media_claims": 0,
     "uncited_sentences_dropped": 2,
     "first_token_s": {
-      "p50": 0.34177704178728163,
-      "p95": 0.7990174705162645
+      "p50": 0.28366304095834494,
+      "p95": 0.6331891705514863
     },
     "full_answer_s": {
-      "p50": 1.1687503750436008,
-      "p95": 3.0683514537988232
+      "p50": 1.10980916605331,
+      "p95": 2.507628154498525
     },
     "activity_answer_s": {
-      "p50": 0.00013427040539681911
+      "p50": 0.0001247288892045617
     },
-    "tokens_per_s": 34.52089403031828,
-    "peak_rss_gb": 3.653500928,
+    "tokens_per_s": 38.77300400319422,
+    "peak_rss_gb": 3.561603072,
     "consolidation": {
       "days": 2,
       "episodes": 12,
-      "seconds": 25.6
+      "seconds": 22.2
     }
   },
   "rows": [
@@ -58,7 +58,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.0008092501666396856,
+      "total": 0.0007929999846965075,
       "tokens": 0,
       "dropped": 0
     },
@@ -80,7 +80,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.0002051668707281351,
+      "total": 0.00018062512390315533,
       "tokens": 0,
       "dropped": 0
     },
@@ -102,7 +102,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.0001874167937785387,
+      "total": 0.0001762078609317541,
       "tokens": 0,
       "dropped": 0
     },
@@ -124,7 +124,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00018158298917114735,
+      "total": 0.00016724993474781513,
       "tokens": 0,
       "dropped": 0
     },
@@ -146,7 +146,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 8.270912803709507e-05,
+      "total": 7.620803080499172e-05,
       "tokens": 0,
       "dropped": 0
     },
@@ -168,7 +168,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 8.695782162249088e-05,
+      "total": 8.216709829866886e-05,
       "tokens": 0,
       "dropped": 0
     },
@@ -190,7 +190,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 6.570783443748951e-05,
+      "total": 6.420910358428955e-05,
       "tokens": 0,
       "dropped": 0
     },
@@ -212,7 +212,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 8.362508378922939e-05,
+      "total": 8.220784366130829e-05,
       "tokens": 0,
       "dropped": 0
     },
@@ -239,16 +239,16 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.4968378748744726,
-      "total": 1.733910207869485,
+      "first_token": 0.43298029201105237,
+      "total": 1.6059615421108902,
       "tokens": 48,
       "dropped": 0
     },
     {
       "kind": "content",
-      "question": "Who is Paolo Mignone?",
+      "question": "Who is Orrin Valdane?",
       "route": "content",
-      "answer": "Paolo Mignone is an Associate Professor and Senior ML and Predictive AI Scientist focused on research-driven proofs of concept, benchmarking, and model evaluation, based in Italy [2]. He has over 500 connections on LinkedIn [2]. You explored his LinkedIn profile, noting his professional role and research focus [1].",
+      "answer": "Orrin Valdane is a senior hydrologist and lead of the flood forecasting group, managing river gauges, rainfall models, and early warnings, and invented the profile page [1][2].",
       "found": [
         "t06"
       ],
@@ -267,9 +267,9 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.31437208293937147,
-      "total": 2.0473677918780595,
-      "tokens": 67,
+      "first_token": 0.2675465829670429,
+      "total": 1.299642666010186,
+      "tokens": 42,
       "dropped": 0
     },
     {
@@ -295,8 +295,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.3349187080748379,
-      "total": 0.8544740409124643,
+      "first_token": 0.27842833404429257,
+      "total": 0.7887242091819644,
       "tokens": 21,
       "dropped": 0
     },
@@ -324,8 +324,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.31162720802240074,
-      "total": 0.5336235410068184,
+      "first_token": 0.2863904170226306,
+      "total": 0.5189344170503318,
       "tokens": 9,
       "dropped": 0
     },
@@ -335,9 +335,9 @@
       "route": "content",
       "answer": "You need to rerun EEGNet on the Siena recordings with the aligned features [3].",
       "found": [
+        "t02",
         "t09",
-        "t03",
-        "t02"
+        "t03"
       ],
       "cited": [
         "t03"
@@ -354,8 +354,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.6906462078914046,
-      "total": 1.1687503750436008,
+      "first_token": 0.6179174580611289,
+      "total": 1.10980916605331,
       "tokens": 19,
       "dropped": 0
     },
@@ -382,8 +382,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.15361504117026925,
-      "total": 0.5441766250878572,
+      "first_token": 0.2621236250270158,
+      "total": 0.6502472090069205,
       "tokens": 16,
       "dropped": 0
     },
@@ -410,8 +410,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.1669854170177132,
-      "total": 0.8364288751035929,
+      "first_token": 0.14791875006631017,
+      "total": 0.7371930829249322,
       "tokens": 24,
       "dropped": 0
     },
@@ -421,8 +421,8 @@
       "route": "content",
       "answer": "Qwen3-4B is released under the Apache 2.0 license [2].",
       "found": [
-        "t12",
-        "t04"
+        "t04",
+        "t12"
       ],
       "cited": [
         "t12"
@@ -439,8 +439,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.3584361248649657,
-      "total": 0.8510060838889331,
+      "first_token": 0.28366304095834494,
+      "total": 0.7607019999995828,
       "tokens": 19,
       "dropped": 0
     },
@@ -448,12 +448,12 @@
       "kind": "content",
       "question": "What value of k does reciprocal rank fusion use?",
       "route": "content",
-      "answer": "The value of k used in reciprocal rank fusion is 60 [2][3].",
+      "answer": "The value of k used in reciprocal rank fusion is 60 [3].",
       "found": [
         "t01",
-        "t10",
         "t02",
-        "t04"
+        "t04",
+        "t10"
       ],
       "cited": [
         "t02"
@@ -470,9 +470,9 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.9245642079040408,
-      "total": 1.4274642078671604,
-      "tokens": 18,
+      "first_token": 0.7706345829647034,
+      "total": 1.1720553750637919,
+      "tokens": 16,
       "dropped": 0
     },
     {
@@ -481,8 +481,8 @@
       "route": "content",
       "answer": "Your Kuala Lumpur hotel booking is for Friday 12 December 2026 to Sunday 14 December 2026 [1][2].",
       "found": [
-        "t05",
-        "t16"
+        "t16",
+        "t05"
       ],
       "cited": [
         "t05"
@@ -499,8 +499,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.49447733303532004,
-      "total": 1.3597372081130743,
+      "first_token": 0.3973820828832686,
+      "total": 1.2128837499767542,
       "tokens": 33,
       "dropped": 0
     },
@@ -510,8 +510,8 @@
       "route": "content",
       "answer": "Your flight to Kuala Lumpur leaves at 08:30 [3].",
       "found": [
-        "t05",
-        "t16"
+        "t16",
+        "t05"
       ],
       "cited": [
         "t16"
@@ -528,8 +528,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.47394579206593335,
-      "total": 0.8668760419823229,
+      "first_token": 0.28677999996580184,
+      "total": 0.6758276249747723,
       "tokens": 16,
       "dropped": 0
     },
@@ -557,8 +557,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.34177704178728163,
-      "total": 1.401122166775167,
+      "first_token": 0.3037903751246631,
+      "total": 1.2468752081040293,
       "tokens": 39,
       "dropped": 0
     },
@@ -585,8 +585,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.340992083074525,
-      "total": 1.8388640410266817,
+      "first_token": 0.2700485000386834,
+      "total": 1.6484002920333296,
       "tokens": 57,
       "dropped": 0
     },
@@ -597,8 +597,8 @@
       "answer": "You read that Stage Manager keeps the window you are working in front and centre and arranges your other apps in a strip on the left side of the screen so you can switch to them with a click [3].",
       "found": [
         "t04",
-        "t10",
-        "t07"
+        "t07",
+        "t10"
       ],
       "cited": [
         "t10"
@@ -615,8 +615,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.7850678330287337,
-      "total": 2.0169382500462234,
+      "first_token": 0.6136836670339108,
+      "total": 1.7047411249950528,
       "tokens": 43,
       "dropped": 0
     },
@@ -626,8 +626,8 @@
       "route": "content",
       "answer": "You watched the \"First Listen: Juno Hart - Paper Moons (Full Album Reaction)\" [1].",
       "found": [
-        "t14",
-        "t17"
+        "t17",
+        "t14"
       ],
       "cited": [
         "t17"
@@ -644,8 +644,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.35600387514568865,
-      "total": 0.925888542085886,
+      "first_token": 0.26311474991962314,
+      "total": 0.7982650408521295,
       "tokens": 22,
       "dropped": 0
     },
@@ -653,21 +653,19 @@
       "kind": "summary",
       "question": "What did I work on yesterday?",
       "route": "summary",
-      "answer": "You were active for 3 hours 55 minutes yesterday. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You explored Paolo Mignone's LinkedIn profile, noting his role as an Associate Professor and Senior ML Scientist focused on research-driven AI proofs of concept and model evaluation [1]. You reviewed a function that checks if a role or subrole matches \"AXSecureTextField\" to determine if a field is secure, noting that password fields are not read and accessibility walks have limits [2]. You learned how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation entirely [3]. You are being asked to volunteer as an interviewer for the CS club mock interview workshop on Wednesday at 5pm in the main lecture hall and need to confirm your availability by Monday [4]. You noted items to buy for the weekend including oat milk, coffee beans, basmati rice, spinach, eggs, and dark chocolate [6].",
+      "answer": "You were active for 3 hours 55 minutes yesterday. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You reviewed a function that checks for \"AXSecureTextField\" roles to assess field security, noting accessibility limitations and the lack of read access for password fields [2]. You explored how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation [3]. You confirmed your availability to volunteer as an interviewer for the CS club mock workshop on Wednesday at 5pm [4].",
       "found": [
-        "t06",
-        "t11",
-        "t08",
         "t09",
+        "t07",
         "t10",
-        "t07"
+        "t11",
+        "t06",
+        "t08"
       ],
       "cited": [
-        "t06",
-        "t11",
-        "t08",
         "t09",
-        "t07"
+        "t07",
+        "t08"
       ],
       "gold": [
         "t06",
@@ -687,7 +685,7 @@
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.0003841668367385864,
+      "total": 0.00031916704028844833,
       "tokens": 0,
       "dropped": 0
     },
@@ -699,15 +697,15 @@
       "found": [
         "t01",
         "t05",
-        "t03",
         "t02",
-        "t04"
+        "t04",
+        "t03"
       ],
       "cited": [
+        "t02",
         "t04",
         "t01",
-        "t03",
-        "t02"
+        "t03"
       ],
       "gold": [
         "t01",
@@ -726,7 +724,7 @@
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.00021541607566177845,
+      "total": 0.00020233308896422386,
       "tokens": 0,
       "dropped": 0
     },
@@ -736,16 +734,16 @@
       "route": "summary",
       "answer": "You were active for 3 hours 25 minutes today. Most of it went to Google Chrome (1 hour 35 minutes), Visual Studio Code (1 hour 30 minutes), Slack (20 minutes). Reviewed and analyzed a full album reaction video by Juno Hart titled \"Paper Moons\" [1]. Confirmed flight details for AirAsia AK 6125 from Alor Setar to Kuala Lumpur on 12 December 2026 [2]. Received confirmation of access to the CHB-MIT extension dataset for lab research [3].",
       "found": [
-        "t14",
         "t17",
-        "t16",
+        "t13",
         "t15",
+        "t14",
         "t12",
-        "t13"
+        "t16"
       ],
       "cited": [
-        "t17",
         "t16",
+        "t17",
         "t15"
       ],
       "gold": [
@@ -764,8 +762,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.0001954161562025547,
-      "total": 4.81761729111895,
+      "first_token": 0.00017574988305568695,
+      "total": 3.77646154188551,
       "tokens": 121,
       "dropped": 2
     },
@@ -773,21 +771,19 @@
       "kind": "day",
       "question": "Summarise Friday for me",
       "route": "summary",
-      "answer": "You were active for 3 hours 55 minutes on Friday 27 November. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You explored Paolo Mignone's LinkedIn profile, noting his role as an Associate Professor and Senior ML Scientist focused on research-driven AI proofs of concept and model evaluation [1]. You reviewed a function that checks if a role or subrole matches \"AXSecureTextField\" to determine if a field is secure, noting that password fields are not read and accessibility walks have limits [2]. You learned how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation entirely [3]. You are being asked to volunteer as an interviewer for the CS club mock interview workshop on Wednesday at 5pm in the main lecture hall and need to confirm your availability by Monday [4]. You noted items to buy for the weekend including oat milk, coffee beans, basmati rice, spinach, eggs, and dark chocolate [6].",
+      "answer": "You were active for 3 hours 55 minutes on Friday 27 November. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You reviewed a function that checks for \"AXSecureTextField\" roles to assess field security, noting accessibility limitations and the lack of read access for password fields [2]. You explored how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation [3]. You confirmed your availability to volunteer as an interviewer for the CS club mock workshop on Wednesday at 5pm [4].",
       "found": [
-        "t06",
-        "t11",
-        "t08",
         "t09",
+        "t07",
         "t10",
-        "t07"
+        "t11",
+        "t06",
+        "t08"
       ],
       "cited": [
-        "t06",
-        "t11",
-        "t08",
         "t09",
-        "t07"
+        "t07",
+        "t08"
       ],
       "gold": [
         "t06",
@@ -807,7 +803,7 @@
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.0009774169884622097,
+      "total": 0.00033762515522539616,
       "tokens": 0,
       "dropped": 0
     },
@@ -819,15 +815,15 @@
       "found": [
         "t01",
         "t05",
-        "t03",
         "t02",
-        "t04"
+        "t04",
+        "t03"
       ],
       "cited": [
+        "t02",
         "t04",
         "t01",
-        "t03",
-        "t02"
+        "t03"
       ],
       "gold": [
         "t01",
@@ -846,7 +842,7 @@
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.00021312478929758072,
+      "total": 0.00022433302365243435,
       "tokens": 0,
       "dropped": 0
     },
@@ -873,8 +869,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.6099537080153823,
-      "total": 2.8739885829854757,
+      "first_token": 0.40937749994918704,
+      "total": 2.366646667011082,
       "tokens": 81,
       "dropped": 0
     },
@@ -901,8 +897,8 @@
       "correct": false,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.22272366704419255,
-      "total": 0.7026141670066863,
+      "first_token": 0.15019945800304413,
+      "total": 0.5724001249764115,
       "tokens": 17,
       "dropped": 0
     },
@@ -924,7 +920,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.005421041045337915,
+      "total": 0.0047542499378323555,
       "tokens": 0,
       "dropped": 0
     },
@@ -946,7 +942,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.004111542133614421,
+      "total": 0.007208249997347593,
       "tokens": 0,
       "dropped": 0
     },
@@ -968,7 +964,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.004516875138506293,
+      "total": 0.00495162489823997,
       "tokens": 0,
       "dropped": 0
     },
@@ -990,7 +986,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.004307582974433899,
+      "total": 0.00402541714720428,
       "tokens": 0,
       "dropped": 0
     },
@@ -1013,8 +1009,8 @@
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.1819854169152677,
-      "total": 0.42752425000071526,
+      "first_token": 0.13902304181829095,
+      "total": 0.35123087489046156,
       "tokens": 9,
       "dropped": 0
     }

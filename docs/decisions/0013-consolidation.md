@@ -73,12 +73,11 @@ times, and open loops. It can be dismissed until the next day.
 **Measured.** On the evaluation fixture, consolidating two finished days
 into 12 episodes took 21 seconds with Qwen3-4B. Of four new questions
 answered from consolidated memory, three were correct. The miss was a cited
-but vague answer about code written on Friday. On the owner's real 27
-November, consolidation produced three episodes (reviewing the Engram
-interface, the GitHub profile page, finishing the Phase 0 pull request) and
-a day summary that matched them. It also surfaced one false open loop (a
-"to-do app" phrase in a profile bio), which led to skipping captures from
-unknown apps and dropping the bare "to-do" pattern.
+but vague answer about code written on Friday. On one real day
+of use, consolidation produced three episodes and a day summary that matched
+them. It also surfaced one false open loop from ordinary page text, which
+led to skipping captures from unknown apps and dropping the bare "to-do"
+pattern.
 
 ## Consequences
 
