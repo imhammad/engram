@@ -6,7 +6,7 @@ REAL = (
     "before the December review meeting.\n"
 )
 TAB_STRIP = "'@ OG »- BBE SOKO sOCOsBS CME | CHCOKKOO COR DOCO# FOO iz ki kik © 4 AAQ «x + +"
-MENU_BAR = "@ Engram File Edit View Window Help Alor Setar 7 a ? le"
+MENU_BAR = "@ Engram File Edit View Window Help Port Ellery 7 a ? le"
 
 
 def test_real_content_is_kept():

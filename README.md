@@ -22,21 +22,23 @@ a measurement script whose output is in `docs/`.
 
 | Claim | Evidence |
 | --- | --- |
-| Nothing leaves your Mac | Every API test runs with outbound sockets and DNS blocked ([`test_network_guard_itself_blocks_outside_addresses`](ai-engine/tests/test_api.py)); [`scripts/verify-network-zero.sh`](scripts/verify-network-zero.sh) runs the real engine in a sandbox that denies outbound traffic; the interface requests nothing but the engine ([smoke test](app/src/__tests__/smoke.test.tsx)) |
+| Nothing leaves your Mac | Every API test runs with outbound sockets and DNS blocked ([`test_network_guard_itself_blocks_outside_addresses`](ai-engine/tests/test_api.py)); [`scripts/verify-network-zero.sh`](scripts/verify-network-zero.sh) runs the real engine in a sandbox that denies outbound traffic; no page of the interface loads anything from another host ([`no-remote.test.tsx`](app/src/__tests__/no-remote.test.tsx)) |
 | Memories are encrypted at rest, and the key never appears in argv, the environment or logs | [`test_database_file_is_encrypted`, `test_wrong_key_cannot_open_the_database`, `test_key_comes_from_stdin_and_never_reaches_env_or_logs`](ai-engine/tests/test_store.py) |
 | Web pages and other programs can't use the engine | [`test_missing_token_is_rejected`, `test_preflight_from_other_origin_gets_no_cors_approval`](ai-engine/tests/test_api.py) |
 | Excluded and private windows are never captured, and secrets are removed before saving | [`test_excluded_window_is_never_captured`](ai-engine/tests/test_api.py), [Rust exclusion tests](app/src-tauri/src/exclusions.rs), [`test_redact.py`](ai-engine/tests/test_redact.py) |
 | Password fields are never read | [`secure_fields_are_recognised`](app/src-tauri/src/ax.rs) |
-| On YouTube and Spotify only the title is kept, never the feed or recommendations, and Engram never says you watched or listened to something without a title | [`test_media.py`](ai-engine/tests/test_media.py); 0 sidebar claims and 0 untitled watching or listening claims in [the workday evaluation](docs/eval/workday.md) |
+| On YouTube and Spotify only the title is kept, never the feed or recommendations | [`test_media.py`](ai-engine/tests/test_media.py); 0 sidebar claims in [the workday evaluation](docs/eval/workday.md) |
+| Sentences that say you watched or listened to something on these sites without a title from the sources are dropped | Unit tests in [`test_media.py`](ai-engine/tests/test_media.py). The evaluations do not trigger this filter |
+| "The last thing I watched" is the newest one, not the best match | [`test_the_last_video_is_the_newest_not_the_best_match`](ai-engine/tests/test_recall.py) |
 | Windows are captured after 30 seconds in front and rechecked every 2 minutes | [Tracker tests](app/src-tauri/src/window_tracker.rs) |
 | Activity answers are exact | [`test_activity_answer_comes_from_sessions`](ai-engine/tests/test_recall.py); 100% on the activity questions of [both evaluations](docs/eval/README.md) |
 | Recall cites its sources and says so when it doesn't know | [Citation and abstention tests](ai-engine/tests/test_recall.py); 100% correct abstention in [the evaluations](docs/eval/README.md) |
-| Answer accuracy is 97% on a harder workday set of 44 questions written before the run | [docs/eval/workday.md](docs/eval/workday.md) |
+| On a workday set of 43 questions written beforehand, the first run answered 94% correctly. After fixes made in response, and more questions, it is 95% of 50, which is no longer an unseen result | [First run](docs/eval/workday-first-run.md), [current](docs/eval/workday.md) |
 | "Today" lasts until 4 AM | [`test_timeparse.py`](ai-engine/tests/test_timeparse.py), [`test_just_after_midnight_today_includes_the_evening_and_says_so`](ai-engine/tests/test_recall.py) |
 | Forgetting is off until you choose it, and never removes what you kept | [`test_forgetting_is_off_by_default_and_previews_counts`, `test_forgetting_respects_pins_recall_and_keeps_episodes`](ai-engine/tests/test_consolidation.py) |
-| Answers start in under a second | First word 0.26 s p50 in [the workday evaluation](docs/eval/workday.md), and 0.78 s p50 over a synthetic week in [the benchmarks](docs/benchmarks.md) |
-| A capture costs about 17 ms, and a week of captures about 9 MB on disk | [docs/benchmarks.md](docs/benchmarks.md) |
-| In the background Engram uses under 1% of one CPU core | 0.4% average over 10 minutes for the app and engine together, about 1 GB of memory, mostly the models ([docs/benchmarks.md](docs/benchmarks.md)) |
+| On synthetic memories answers start in under a second (about one second on real ones) | First word 0.26 s p50 in [the workday evaluation](docs/eval/workday.md), and 0.78 s p50 over a synthetic week in [the benchmarks](docs/benchmarks.md) |
+| A capture costs about 17 ms, and a synthetic week about 9 MB on disk (random text from a small word list, so expect more from real text) | [docs/benchmarks.md](docs/benchmarks.md) |
+| With the Mac left untouched, Engram uses under 1% of one CPU core (its cost while you work has not been measured) | 0.4% average over 10 minutes for the app and engine together, about 1 GB of memory, mostly the models ([docs/benchmarks.md](docs/benchmarks.md)) |
 | Shortcuts that clash with the system are refused | [`shortcut_conflicts_are_caught`](app/src-tauri/src/overlay.rs) |
 
 ## Original Phase 1 - Desktop Foundation
@@ -311,21 +313,28 @@ between 2 and 4pm) are worked out in your local time zone by code, not by
 the model. The answer model is Qwen3-4B-Instruct-2507 (Apache 2.0, 2.5 GB,
 ADR 0011), running on the GPU through llama.cpp.
 
-How well this works is measured on two synthetic memories, with questions
-and answers written before the runs ([docs/eval](docs/eval/README.md)):
+Two synthetic memories check this ([docs/eval](docs/eval/README.md)). They
+are regression tests, not independent measures: the author of the pipeline
+wrote them, and fixed the pipeline after seeing the misses. The three-day
+set was written alongside the pipeline. The workday set's first run, on 43
+questions written beforehand, is the only unseen result:
+[**94%**](docs/eval/workday-first-run.md).
 
-| | Workday (44 questions) | Three days (35 questions) |
+| Current results | Workday (50 questions) | Three days (35 questions) |
 |---|---|---|
-| Answer accuracy, answerable questions | 97% | 97% |
-| Retrieval recall at 5 | 100% | 100% |
+| Answer accuracy, answerable questions | 95% | 97% |
+| "Last" and "latest" questions | 4 of 5 | none asked |
+| Supporting memory in the first 5 sources | 100% | 100% |
 | Citations pointing at a supporting memory | 100% | 100% |
 | Unanswerable questions declined | 100% | 100% |
-| Answers claiming something only seen in a sidebar or feed | 0 | 0 |
-| First word, p50 | 0.26 s | 0.30 s |
+| Answers naming something only seen in a sidebar or feed | 0 | 0 |
+| First word, p50 | 0.26 s | 0.28 s |
 
-The sets are small and synthetic, so read 97% as "passes these", not as a
-guarantee. The misses are listed in each report. Qwen3-4B was chosen over
-Phi-4-mini on the three-day set (ADR 0011).
+On real memories, where captured pages are long, answers took 1.5 to 4.5
+seconds, with the first words after about one second (measured in Phase 6).
+Qwen3-4B was chosen over Phi-4-mini on the three-day set (ADR 0011). On its
+30 questions at that time Qwen scored 100% and Phi 96% of the answerable
+ones, and Phi wrongly declined 7%.
 
 ## How Engram forgets
 

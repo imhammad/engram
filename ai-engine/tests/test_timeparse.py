@@ -90,7 +90,7 @@ def test_clock_times():
 
 @pytest.mark.parametrize("q", [
     "what was that EEG article about?",
-    "who is Paolo Mignone",
+    "who is Orrin Valdane",
     "summarise the seizure detection notes",
     "",
 ])

@@ -315,6 +315,12 @@ SYSTEM_PROMPT = (
     + NOT_FOUND
 )
 
+LATEST_RULE = (
+    " The sources are listed newest first. The question asks for the last or latest one, so answer from the "
+    "first source that fits the question and ignore older ones."
+)
+_PRESENT = {"watched": "watch", "listened to": "listen to", "opened": "open"}
+
 SUMMARY_PROMPT = (
     "You are Engram, a private memory assistant. Summarise what the user worked on, using ONLY the "
     "numbered sources from their own memories. Write two to four short sentences about the main "
@@ -340,7 +346,7 @@ def split_sentences(text: str) -> list[str]:
     # Initialisms: "U.S.A President", "the U.S. market", "A.I." stay one sentence.
     protected = re.sub(r"(?<=\b[A-Z])\.(?=[A-Z]\b)", "\x00", protected)
     protected = re.sub(r"(?<=[A-Z]\x00[A-Z])\.", "\x00", protected)
-    # Punctuation inside a quoted title ("Vegas Gone Wild!") does not end the sentence.
+    # Punctuation inside a quoted title ("Desert Gone Quiet!") does not end the sentence.
     protected = re.sub(r"[.!?](?=[\"”’])", lambda m: {".": "\x00", "!": "\x01", "?": "\x02"}[m.group(0)], protected)
     protected = protected.replace("...", "\x00\x00\x00")
     pieces = re.findall(r"[^.!?\n]+(?:[.!?]+(?:\s*\[\d+\])*)?|\s*\[\d+\]", protected)
@@ -536,7 +542,37 @@ def _recall(question: str, llm, embed: Callable[[str], list[float]], tz=None, no
 
     # Content questions.
     since, until = period.as_utc_iso() if period else (None, None)
+    latest = asks_for_latest(question)
+    if latest and (_WATCH.search(question) or _LISTEN.search(question)):
+        hit = latest_media(question, since, until)
+        if hit:
+            m, known, site, at = hit
+            source = Source(1, m["id"], m.get("app_name", ""), m.get("window_title", ""), m.get("url", ""), at, known)
+            verb = known.split(" on " + site, 1)[0].lower()
+            name = known.split(': "', 1)[1].rstrip('"')
+            day = _local(at, tz)
+            answer = (f'The last thing Engram saw you {_PRESENT[verb]} on {site} was "{name}", '
+                      f"on {day.strftime('%A')} {day.day} {day.strftime('%B')} at {day.strftime('%H:%M')} [1].")
+            yield {"type": "meta", "route": route, "period": period.label if period else None,
+                   "sources": [source.card()], "note": period.note if period else None}
+            db.touch_recalled([m["id"]])
+            yield {"type": "done", "route": route, "answer": answer, "sources": [source.card()], "dropped_sentences": 0}
+            return
     q_embedding = embed(question)
+    if latest:
+        # Time decides, so no episodes (they mix a stretch of work) and no model ranking.
+        sources = build_sources(newest_matches(question, q_embedding, since, until, app), question)
+        yield {"type": "meta", "route": route, "period": period.label if period else None,
+               "sources": [s.card() for s in sources], "note": period.note if period else None}
+        if not sources:
+            yield {"type": "done", "route": route, "answer": NOT_FOUND, "sources": [], "dropped_sentences": 0}
+            return
+        text = yield from _generate(llm, SYSTEM_PROMPT + LATEST_RULE, sources, question, tz)
+        body, dropped, cited = check_citations(text, [s.evidence() for s in sources])
+        db.touch_recalled([s.id for s in sources if s.n in cited])
+        yield {"type": "done", "route": route, "answer": body or NOT_FOUND,
+               "sources": [s.card() for s in sources if s.n in cited], "dropped_sentences": dropped}
+        return
     ids = relevant_search(question, q_embedding, limit=MAX_SOURCES, since=since, until=until, app=app)
     by_id = db.get_memories_by_ids(ids)
     # Consolidated episodes first: they summarise whole stretches of work and
@@ -592,7 +628,7 @@ def activity_matches(question: str, period: Period | None, tz, limit: int = 3) -
     grouped: dict[tuple, dict] = {}
     for s in db.sessions_between(since, until):
         title = s["window_title"] or ""
-        # Excluded windows, and titles that name nothing ("(643) YouTube 🔊"
+        # Excluded windows, and titles that name nothing ("(12) YouTube 🔊"
         # on a feed page), are not evidence of what was watched or read.
         if title == "[excluded]" or media.bare_title(title):
             continue
@@ -620,6 +656,83 @@ def _whole_day(period: Period) -> str | None:
     if s.hour == s.minute == 0 and (e - s).days == 1 and e.hour == e.minute == 0:
         return s.date().isoformat()
     return None
+
+
+# "The last thing I watched", "my latest note"; not "last night" or "the last 2 hours".
+_LATEST = re.compile(
+    r"\b(?:last|latest|newest|most recent(?:ly)?)\b(?!\s+(?:night|week|weekend|month|year|few|couple|hours?|days?|minutes?|"
+    r"evening|morning|afternoon|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d|one\b|two|three|four|"
+    r"five|six|seven|eight|nine|ten|twelve))", re.IGNORECASE)
+_WATCH = re.compile(r"\bwatch", re.IGNORECASE)
+_LISTEN = re.compile(r"\blisten", re.IGNORECASE)
+# Words of a "latest" question that do not describe the thing being asked for.
+_LATEST_NOISE = {"last", "latest", "newest", "most", "recent", "recently", "thing", "wrote", "written", "write",
+                 "read", "edited", "opened", "looked", "saw", "visited"}
+
+
+_LATEST_MEDIA_WORDS = set(
+    "what whats s was is were are the a an my i ve have did do which when tell me on in at to of that thing "
+    "last latest newest most recent recently watch watched watching listen listened listening video videos song songs "
+    "music track show episode movie film clip stream today yesterday tonight this week month morning evening afternoon "
+    "apple tv youtube spotify soundcloud netflix twitch vimeo".split())
+
+
+def asks_for_latest(question: str) -> bool:
+    return bool(_LATEST.search(question))
+
+
+def latest_media(question: str, since: str | None, until: str | None) -> tuple[dict, str, str, str] | None:
+    """(memory, sentence, site, time) of the newest video or song that fits a
+    "last watched / listened" question. Time order is exact, so code answers
+    it rather than the model. A page opened again without changing is not
+    captured again, so its activity sessions can move its time later."""
+    watch, listen = bool(_WATCH.search(question)), bool(_LISTEN.search(question))
+    if not (watch or listen):
+        return None
+    q = question.lower()
+    # Only for "the last video", not "the last video about Raft": a subject needs search.
+    if set(re.findall(r"[a-z0-9]+", q)) - _LATEST_MEDIA_WORDS:
+        return None
+    named = [name for name in {n for n, _ in list(media.SITES.values()) + list(media.APPS.values())} if name.lower() in q]
+    named = [n for n in named if not any(n != o and n in o for o in named)]   # "YouTube Music", not "YouTube"
+    seen: dict[tuple[str, str], str] = {}
+    for s in db.sessions_between(since or "0000", until or "9999"):
+        key = (s["app_name"], media.clean_title(s["window_title"] or ""))
+        seen[key] = max(seen.get(key, ""), s["started_at"])
+    best = None
+    for m in db.traces_between(since or "0000", until or "9999", limit=1_000_000):
+        app, title, url = m.get("app_name", ""), m.get("window_title", ""), m.get("url", "")
+        known = media.fact(app, title, url)
+        if known in (None, "", media.UNTITLED):
+            continue
+        site, verb = media.site_for(app, url)
+        if named and site not in named:
+            continue
+        # With a site named, either verb may ask about it; otherwise the verb decides.
+        if not named and not ((watch and verb == "Watched") or (listen and verb == "Listened to")):
+            continue
+        at = max(m["created_at"], seen.get((app, media.clean_title(title)), ""))
+        if best is None or at > best[3]:
+            best = (m, known, site, at)
+    return best
+
+
+def newest_matches(question: str, embedding: list[float], since, until, app) -> list[dict]:
+    """The memories that match a "latest" question's subject, newest first.
+    Only those matching the most of its words are kept, so that a newer but
+    barely related memory does not win."""
+    from search import STOPWORDS
+    ids = relevant_search(question, embedding, limit=20, since=since, until=until, app=app)
+    found = [m for m in db.get_memories_by_ids(ids).values()]
+    words = {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", question.lower())
+             if len(w) >= 3 and w not in STOPWORDS and w not in _LATEST_NOISE}
+
+    def overlap(m):
+        hay = " ".join(str(m.get(k) or "") for k in ("content", "app_name", "window_title", "url")).lower()
+        return sum(w in hay for w in words)
+
+    top = max((overlap(m) for m in found), default=0)
+    return sorted((m for m in found if overlap(m) == top), key=lambda m: m["created_at"], reverse=True)[:MAX_SOURCES]
 
 
 def episode_card(n: int, e: dict, tz) -> dict:

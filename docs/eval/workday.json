@@ -1,38 +1,42 @@
 {
   "report": {
     "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
-    "questions": 44,
+    "questions": 50,
     "retrieval_recall_at_5": 1.0,
+    "retrieval_recall_all_shown": 1.0,
+    "max_sources_shown": 7,
     "citation_correctness": 1.0,
     "answer_accuracy": {
       "activity": 1.0,
       "content": 0.9545454545454546,
       "summary": 1.0,
       "day_and_episode": 1.0,
-      "all_answerable": 0.9722222222222222
+      "latest": 0.8,
+      "all_answerable": 0.9512195121951219
     },
     "abstention_on_unanswerable": 1.0,
     "false_abstention_on_content": 0.045454545454545456,
     "sidebar_claims": 0,
+    "raw_untitled_media_claims": 0,
     "untitled_media_claims": 0,
-    "uncited_sentences_dropped": 2,
+    "uncited_sentences_dropped": 4,
     "first_token_s": {
-      "p50": 0.2646705210208893,
-      "p95": 0.6401799168379512
+      "p50": 0.2577260418329388,
+      "p95": 0.6639283415861428
     },
     "full_answer_s": {
-      "p50": 0.7148349370108917,
-      "p95": 2.559760516305687
+      "p50": 0.710316332988441,
+      "p95": 2.600844241026789
     },
     "activity_answer_s": {
-      "p50": 0.00012304098345339298
+      "p50": 8.145789615809917e-05
     },
-    "tokens_per_s": 37.783852045902364,
-    "peak_rss_gb": 3.66518272,
+    "tokens_per_s": 36.818769894294675,
+    "peak_rss_gb": 3.545284608,
     "consolidation": {
       "days": 1,
       "episodes": 3,
-      "seconds": 5.3
+      "seconds": 5.2
     }
   },
   "rows": [
@@ -47,11 +51,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.0007246250752359629,
-      "total": 0.0007330409716814756,
+      "first_token": 0.0007063751108944416,
+      "total": 0.0007174999918788671,
       "tokens": 1,
       "dropped": 0
     },
@@ -66,11 +73,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.00019937497563660145,
-      "total": 0.0002007919829338789,
+      "first_token": 0.0001487499102950096,
+      "total": 0.00015016691759228706,
       "tokens": 1,
       "dropped": 0
     },
@@ -85,11 +95,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.00016083300579339266,
-      "total": 0.0001659579575061798,
+      "first_token": 0.00010904204100370407,
+      "total": 0.00011895806528627872,
       "tokens": 1,
       "dropped": 0
     },
@@ -104,11 +117,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.00012012501247227192,
-      "total": 0.00012304098345339298,
+      "first_token": 7.466692477464676e-05,
+      "total": 7.558404467999935e-05,
       "tokens": 1,
       "dropped": 0
     },
@@ -123,11 +139,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.000206666998565197,
-      "total": 0.0002077920362353325,
+      "first_token": 0.0001760409213602543,
+      "total": 0.00017699995078146458,
       "tokens": 1,
       "dropped": 0
     },
@@ -142,11 +161,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 6.516603752970695e-05,
-      "total": 6.612506695091724e-05,
+      "first_token": 6.133387796580791e-05,
+      "total": 6.216694600880146e-05,
       "tokens": 1,
       "dropped": 0
     },
@@ -161,11 +183,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 6.550003308802843e-05,
-      "total": 6.625009700655937e-05,
+      "first_token": 6.125005893409252e-05,
+      "total": 6.195902824401855e-05,
       "tokens": 1,
       "dropped": 0
     },
@@ -180,11 +205,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 7.770804222673178e-05,
-      "total": 7.858301978558302e-05,
+      "first_token": 8.066697046160698e-05,
+      "total": 8.145789615809917e-05,
       "tokens": 1,
       "dropped": 0
     },
@@ -199,11 +227,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 7.091590669006109e-05,
-      "total": 7.166597060859203e-05,
+      "first_token": 6.904103793203831e-05,
+      "total": 6.975000724196434e-05,
       "tokens": 1,
       "dropped": 0
     },
@@ -213,11 +244,11 @@
       "route": "content",
       "answer": "The discount cap is 30 percent, as specified in the function comment that references ticket LED-482 [2].",
       "found": [
-        "w04",
-        "w07",
-        "w03",
+        "w13",
         "w09",
-        "w13"
+        "w07",
+        "w04",
+        "w03"
       ],
       "cited": [
         "w03"
@@ -228,11 +259,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 5,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.7813272080384195,
-      "total": 1.4255612909328192,
+      "first_token": 0.7736528341192752,
+      "total": 1.4694107500836253,
       "tokens": 26,
       "dropped": 0
     },
@@ -242,9 +276,9 @@
       "route": "content",
       "answer": "LED-482 [1]",
       "found": [
-        "w03",
+        "w07",
         "w04",
-        "w07"
+        "w03"
       ],
       "cited": [
         "w03"
@@ -255,11 +289,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 3,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.40301662497222424,
-      "total": 0.5964572499506176,
+      "first_token": 0.4097087080590427,
+      "total": 0.6121425000019372,
       "tokens": 8,
       "dropped": 0
     },
@@ -270,8 +307,8 @@
       "answer": "The discount_never_exceedes_cap test checks that applying a discount never exceeds the original amount, as seen in the test case where a 45% discount on 100_00 results in 70_00 [2].",
       "found": [
         "w15",
-        "w04",
-        "w07"
+        "w07",
+        "w04"
       ],
       "cited": [
         "w04"
@@ -282,11 +319,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 4,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.41805937490426004,
-      "total": 1.7510131249437109,
+      "first_token": 0.42535329097881913,
+      "total": 1.7495015829335898,
       "tokens": 52,
       "dropped": 0
     },
@@ -296,8 +336,8 @@
       "route": "content",
       "answer": "The request is rejected with HTTP 429 Too Many Requests, and the client should retry after the Retry-After header [1].",
       "found": [
-        "w05",
-        "w10"
+        "w10",
+        "w05"
       ],
       "cited": [
         "w05"
@@ -308,11 +348,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 2,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.26842929201666266,
-      "total": 0.9433834170922637,
+      "first_token": 0.2744242500048131,
+      "total": 0.9657898331061006,
       "tokens": 28,
       "dropped": 0
     },
@@ -322,9 +365,9 @@
       "route": "content",
       "answer": "You gave the API gateway rate limiter a burst size of 100 [2].",
       "found": [
+        "w10",
         "w02",
-        "w05",
-        "w10"
+        "w05"
       ],
       "cited": [
         "w10"
@@ -335,11 +378,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 3,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.2896368750371039,
-      "total": 0.7788644160609692,
+      "first_token": 0.2934659169986844,
+      "total": 0.7558200000785291,
       "tokens": 19,
       "dropped": 0
     },
@@ -349,14 +395,14 @@
       "route": "content",
       "answer": "CONCURRENTLY allows PostgreSQL to build the index without locking the table, enabling concurrent inserts, updates, or deletes on the table [1]. It prevents blocking operations on the table during index creation [2]. However, it takes longer than a non-concurrent index build [1]. The operation must be run outside a transaction block [3].",
       "found": [
+        "w13",
         "w06",
-        "w14",
-        "w13"
+        "w14"
       ],
       "cited": [
+        "w13",
         "w06",
-        "w14",
-        "w13"
+        "w14"
       ],
       "gold": [
         "w06"
@@ -364,11 +410,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 3,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.28428087499924004,
-      "total": 1.9826552919112146,
+      "first_token": 0.2843329159077257,
+      "total": 1.9851585829164833,
       "tokens": 68,
       "dropped": 0
     },
@@ -378,11 +427,11 @@
       "route": "content",
       "answer": "The ledger migration is blocked on the staging database password rotation [1].",
       "found": [
+        "w13",
         "w09",
-        "w14",
-        "w07",
         "w06",
-        "w13"
+        "w07",
+        "w14"
       ],
       "cited": [
         "w07"
@@ -393,11 +442,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 5,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.5790117079159245,
-      "total": 0.930203124997206,
+      "first_token": 0.5780604579485953,
+      "total": 0.9287872498389333,
       "tokens": 14,
       "dropped": 0
     },
@@ -407,8 +459,8 @@
       "route": "content",
       "answer": "Tom will ship the CSV export on Thursday [1].",
       "found": [
-        "w14",
-        "w07"
+        "w07",
+        "w14"
       ],
       "cited": [
         "w07"
@@ -419,11 +471,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 2,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.12984049995429814,
-      "total": 0.3962698749965057,
+      "first_token": 0.1328780420590192,
+      "total": 0.40829041693359613,
       "tokens": 11,
       "dropped": 0
     },
@@ -444,11 +499,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 1,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.06355233292561024,
-      "total": 0.33272637496702373,
+      "first_token": 0.06701554101891816,
+      "total": 0.34261187515221536,
       "tokens": 11,
       "dropped": 0
     },
@@ -470,11 +528,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 2,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.14936541591305286,
-      "total": 0.5363514999626204,
+      "first_token": 0.16160829202271998,
+      "total": 0.5520456251688302,
       "tokens": 16,
       "dropped": 0
     },
@@ -482,13 +543,13 @@
       "kind": "content",
       "question": "What is the Q4 target for invoice generation latency?",
       "route": "content",
-      "answer": "The Q4 target for invoice generation latency is 300 ms [3].",
+      "answer": "The Q4 target for invoice generation latency is to cut p95 from 900 ms to 300 ms [3].",
       "found": [
+        "w13",
+        "w09",
         "w15",
         "w01",
-        "w03",
-        "w09",
-        "w13"
+        "w03"
       ],
       "cited": [
         "w09"
@@ -499,12 +560,15 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 7,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.6608514169929549,
-      "total": 1.0713428750168532,
-      "tokens": 17,
+      "first_token": 0.6842594160698354,
+      "total": 1.4070987501181662,
+      "tokens": 29,
       "dropped": 0
     },
     {
@@ -524,11 +588,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 1,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.14251766598317772,
-      "total": 0.4372403329471126,
+      "first_token": 0.1488637498114258,
+      "total": 0.4386469158343971,
       "tokens": 12,
       "dropped": 0
     },
@@ -538,8 +605,8 @@
       "route": "content",
       "answer": "EUR and GBP [2].",
       "found": [
-        "w09",
-        "w13"
+        "w13",
+        "w09"
       ],
       "cited": [
         "w09"
@@ -550,11 +617,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 2,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.2609117500251159,
-      "total": 0.40220591705292463,
+      "first_token": 0.2685467910487205,
+      "total": 0.423882249975577,
       "tokens": 6,
       "dropped": 0
     },
@@ -575,11 +645,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 1,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.12720925000030547,
-      "total": 0.570275415899232,
+      "first_token": 0.13141587493009865,
+      "total": 0.6044975828845054,
       "tokens": 19,
       "dropped": 0
     },
@@ -600,11 +673,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 2,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.003993833088316023,
-      "total": 0.6267902080435306,
+      "first_token": 0.004200041061267257,
+      "total": 0.6508330830838531,
       "tokens": 17,
       "dropped": 0
     },
@@ -626,11 +702,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 2,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.2536421670811251,
-      "total": 0.6058790420647711,
+      "first_token": 0.2577260418329388,
+      "total": 0.6404783329926431,
       "tokens": 15,
       "dropped": 0
     },
@@ -651,11 +730,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 2,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.00482395791914314,
-      "total": 0.6508054579608142,
+      "first_token": 0.004060457926243544,
+      "total": 0.6887602501083165,
       "tokens": 18,
       "dropped": 0
     },
@@ -665,11 +747,11 @@
       "route": "content",
       "answer": "I couldn't find that in your memories.",
       "found": [
-        "w02",
-        "w14",
-        "w07",
+        "w13",
         "w09",
-        "w13"
+        "w02",
+        "w07",
+        "w14"
       ],
       "cited": [],
       "gold": [
@@ -678,11 +760,14 @@
       "abstained": true,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 6,
       "correct": false,
       "retrieved_gold": true,
       "cited_gold": false,
-      "first_token": 0.5973391250008717,
-      "total": 0.8167459579417482,
+      "first_token": 0.6173007909674197,
+      "total": 0.8418590410146862,
       "tokens": 9,
       "dropped": 0
     },
@@ -692,16 +777,16 @@
       "route": "content",
       "answer": "Because CREATE INDEX CONCURRENTLY cannot be run inside a transaction block [2]. The migration uses CREATE INDEX CONCURRENTLY, which requires a concurrent index build without transaction locks [4]. This operation must run outside a transaction to avoid conflicts and ensure proper indexing [1].",
       "found": [
-        "w06",
-        "w14",
-        "w07",
+        "w13",
         "w09",
-        "w13"
+        "w06",
+        "w07",
+        "w14"
       ],
       "cited": [
+        "w13",
         "w06",
-        "w14",
-        "w13"
+        "w14"
       ],
       "gold": [
         "w14",
@@ -710,11 +795,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 5,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.5715888339327648,
-      "total": 1.9244533339515328,
+      "first_token": 0.5901533749420196,
+      "total": 2.01718574995175,
       "tokens": 56,
       "dropped": 0
     },
@@ -724,9 +812,9 @@
       "route": "content",
       "answer": "The default rounding mode in Python's decimal module is ROUND_HALF_EVEN [3]. This mode rounds to the nearest value and breaks ties by rounding to the even neighbour [3]. You observed this in your exploration of Decimal Arithmetic in Python [1]. It aligns with the documentation on decimal arithmetic in Python 3.13 [3].",
       "found": [
-        "w02",
+        "w13",
         "w01",
-        "w13"
+        "w02"
       ],
       "cited": [
         "w02"
@@ -737,11 +825,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 5,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.4370791249675676,
-      "total": 2.1020209999987856,
+      "first_token": 0.4610717080067843,
+      "total": 2.2070527910254896,
       "tokens": 69,
       "dropped": 0
     },
@@ -751,11 +842,11 @@
       "route": "content",
       "answer": "The TODO in the invoice parser is to handle EUR amounts that use a comma as the decimal separator [3].",
       "found": [
+        "w13",
+        "w09",
         "w15",
         "w01",
-        "w03",
-        "w09",
-        "w13"
+        "w03"
       ],
       "cited": [
         "w01"
@@ -766,11 +857,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 7,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.6149147499818355,
-      "total": 1.144365333020687,
+      "first_token": 0.6503742919303477,
+      "total": 1.2109656669199467,
       "tokens": 22,
       "dropped": 0
     },
@@ -780,12 +874,12 @@
       "route": "content",
       "answer": "The invoice PDF generator was deployed to staging at 10:15 on Monday, 30 November [3].",
       "found": [
+        "w13",
+        "w09",
         "w15",
         "w01",
         "w07",
-        "w03",
-        "w09",
-        "w13"
+        "w03"
       ],
       "cited": [
         "w15"
@@ -796,33 +890,196 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 7,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.5742604580009356,
-      "total": 1.1746709159342572,
+      "first_token": 0.606511291814968,
+      "total": 1.230182666797191,
       "tokens": 25,
+      "dropped": 0
+    },
+    {
+      "kind": "latest",
+      "question": "What was the last thing I watched on YouTube?",
+      "route": "content",
+      "answer": "The last thing Engram saw you watch on YouTube was \"Lo-Fi Beats to Code To\", on Tuesday 1 December at 21:05 [1].",
+      "found": [
+        "w11"
+      ],
+      "cited": [
+        "w11"
+      ],
+      "gold": [
+        "w11"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 1,
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": null,
+      "total": 0.0017305419314652681,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "latest",
+      "question": "What is the latest video I watched?",
+      "route": "content",
+      "answer": "The last thing Engram saw you watch on YouTube was \"Lo-Fi Beats to Code To\", on Tuesday 1 December at 21:05 [1].",
+      "found": [
+        "w11"
+      ],
+      "cited": [
+        "w11"
+      ],
+      "gold": [
+        "w11"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 1,
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": null,
+      "total": 0.0002464170102030039,
+      "tokens": 0,
+      "dropped": 0
+    },
+    {
+      "kind": "latest",
+      "question": "What was the most recent note I wrote?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [
+        "w14"
+      ],
+      "cited": [],
+      "gold": [
+        "w14"
+      ],
+      "abstained": true,
+      "claimed": [],
+      "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 1,
+      "correct": false,
+      "retrieved_gold": true,
+      "cited_gold": false,
+      "first_token": 0.15957366698421538,
+      "total": 1.2258981249760836,
+      "tokens": 43,
+      "dropped": 2
+    },
+    {
+      "kind": "latest",
+      "question": "What was the last SQL file I edited?",
+      "route": "content",
+      "answer": "The last SQL file you edited was 0007_currency.sql [1].",
+      "found": [
+        "w13"
+      ],
+      "cited": [
+        "w13"
+      ],
+      "gold": [
+        "w13"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 1,
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.1418479580897838,
+      "total": 0.5547090410254896,
+      "tokens": 17,
+      "dropped": 0
+    },
+    {
+      "kind": "latest",
+      "question": "What was the last documentation page I read about indexes?",
+      "route": "content",
+      "answer": "The last documentation page you read about indexes was on PostgreSQL: Documentation: 16: CREATE INDEX [1].",
+      "found": [
+        "w06"
+      ],
+      "cited": [
+        "w06"
+      ],
+      "gold": [
+        "w06"
+      ],
+      "abstained": false,
+      "claimed": [],
+      "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 1,
+      "correct": true,
+      "retrieved_gold": true,
+      "cited_gold": true,
+      "first_token": 0.14855045801959932,
+      "total": 0.710316332988441,
+      "tokens": 23,
+      "dropped": 0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was the last thing I watched on Netflix?",
+      "route": "content",
+      "answer": "I couldn't find that in your memories.",
+      "found": [],
+      "cited": [],
+      "gold": [],
+      "abstained": true,
+      "claimed": [],
+      "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
+      "correct": true,
+      "retrieved_gold": null,
+      "cited_gold": null,
+      "first_token": null,
+      "total": 0.005398083012551069,
+      "tokens": 0,
       "dropped": 0
     },
     {
       "kind": "summary",
       "question": "What did I work on today?",
       "route": "summary",
-      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. You were active for 9 hours today. Most of it went to Visual Studio Code (5 hours), Google Chrome (2 hours), Microsoft Word (1 hour). Worked on migrating ledger tables by adding currency support with a concurrent index in the invoices table [2][5]. Noted that migration 0007 must run outside a transaction due to CREATE INDEX CONCURRENTLY and reminded Tom to be informed [1]. Reviewed technical implementation of rate limiting using a token bucket pattern in ratelimit.go [4].",
+      "answer": "Since it's just after midnight, I'm counting all of Tuesday 1 December, up to now, as today. You were active for 9 hours today. Most of it went to Visual Studio Code (5 hours), Google Chrome (2 hours), Microsoft Word (1 hour). Worked on migrating ledger tables by adding currency support with a concurrent index in the invoices table [2][5]. Noted that migration 0007 must run outside a transaction due to CREATE INDEX CONCURRENTLY and reminded Tom to be informed [1]. Reviewed technical implementation of rate limiting in the API gateway using a token bucket algorithm [4].",
       "found": [
-        "w14",
-        "w08",
+        "w13",
         "w10",
+        "w09",
         "w11",
         "w07",
-        "w09",
-        "w13"
+        "w08",
+        "w14"
       ],
       "cited": [
+        "w13",
         "w10",
         "w09",
-        "w14",
-        "w13"
+        "w14"
       ],
       "gold": [
         "w03",
@@ -839,12 +1096,15 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 7,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.00022416701540350914,
-      "total": 3.0869663329795003,
-      "tokens": 98,
+      "first_token": 0.0002187499776482582,
+      "total": 3.191531416028738,
+      "tokens": 97,
       "dropped": 1
     },
     {
@@ -853,13 +1113,13 @@
       "route": "summary",
       "answer": "Since it's just after midnight, this evening means Tuesday 1 December evening, up to now. You were active for 2 hours 20 minutes this evening. Most of it went to Visual Studio Code (1 hour 30 minutes), Google Chrome (50 minutes). I worked on modifying the invoices table to add a currency column and created a concurrent index for it [2][1]. I also noted that the migration must run outside a transaction due to the concurrent index creation [1].",
       "found": [
+        "w13",
         "w11",
-        "w14",
-        "w13"
+        "w14"
       ],
       "cited": [
-        "w14",
-        "w13"
+        "w13",
+        "w14"
       ],
       "gold": [
         "w11",
@@ -869,11 +1129,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 3,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.00022487493697553873,
-      "total": 1.4798653749749064,
+      "first_token": 0.00021033384837210178,
+      "total": 1.563090791925788,
       "tokens": 63,
       "dropped": 1
     },
@@ -881,21 +1144,21 @@
       "kind": "summary",
       "question": "Give me a recap of this morning",
       "route": "summary",
-      "answer": "You were active for 3 hours 10 minutes this morning. Most of it went to Visual Studio Code (1 hour 30 minutes), Zoom (45 minutes), Google Chrome (40 minutes). Worked on testing the discount cap logic in the ledger-service, verifying that discounts do not exceed 30% and are applied correctly [5][6]. Reviewed PostgreSQL documentation on concurrent index creation and its implications for database concurrency [3]. Participated in a stand-up meeting with Priya and Tom regarding ledger migration issues and the release schedule shift [1]. Listened to the song \"Weightless\" by Marconi Union during the morning [2].",
+      "answer": "You were active for 3 hours 10 minutes this morning. Most of it went to Visual Studio Code (1 hour 30 minutes), Zoom (45 minutes), Google Chrome (40 minutes). Worked on testing the discount cap logic in the ledger-service, verifying that discounts do not exceed 30% and are applied correctly [5][6]. Reviewed PostgreSQL documentation on concurrent index creation and its implications for concurrent database operations [3]. Participated in a stand-up meeting with Priya and Tom regarding ledger migration issues and the release schedule, with action to send discount cap test results [1]. Listened to the song \"Weightless\" by Marconi Union during the morning [2].",
       "found": [
         "w06",
+        "w16",
+        "w07",
         "w05",
         "w04",
-        "w07",
-        "w03",
-        "w16"
+        "w03"
       ],
       "cited": [
         "w06",
-        "w04",
+        "w16",
         "w07",
-        "w03",
-        "w16"
+        "w04",
+        "w03"
       ],
       "gold": [
         "w03",
@@ -907,12 +1170,15 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 6,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.00019754096865653992,
-      "total": 2.9342746660113335,
-      "tokens": 92,
+      "first_token": 0.0003558751195669174,
+      "total": 3.310623708181083,
+      "tokens": 101,
       "dropped": 0
     },
     {
@@ -921,14 +1187,14 @@
       "route": "summary",
       "answer": "Since it's just after midnight, yesterday means Monday 30 November (today still counts as Tuesday 1 December). You were active for 1 hour 45 minutes yesterday. Most of it went to Visual Studio Code (1 hour), Google Chrome (30 minutes), Slack (15 minutes). You reviewed a Python function that parses invoice rows and calculates total amounts, handling EUR values with comma separators, from [1]. You explored Python's decimal module and its default ROUND_HALF_EVEN rounding behavior for precise arithmetic, from [2]. You are verifying the footer of the newly deployed invoice PDF template in staging, from [3].",
       "found": [
-        "w02",
         "w15",
-        "w01"
+        "w01",
+        "w02"
       ],
       "cited": [
-        "w02",
         "w15",
-        "w01"
+        "w01",
+        "w02"
       ],
       "gold": [
         "w01",
@@ -938,11 +1204,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 3,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.00023291597608476877,
-      "total": 0.00023654091637581587,
+      "first_token": 0.000361250014975667,
+      "total": 0.0003652081359177828,
       "tokens": 1,
       "dropped": 0
     },
@@ -952,14 +1221,14 @@
       "route": "summary",
       "answer": "You were active for 1 hour 45 minutes on Monday 30 November. Most of it went to Visual Studio Code (1 hour), Google Chrome (30 minutes), Slack (15 minutes). You reviewed a Python function that parses invoice rows and calculates total amounts, handling EUR values with comma separators, from [1]. You explored Python's decimal module and its default ROUND_HALF_EVEN rounding behavior for precise arithmetic, from [2]. You are verifying the footer of the newly deployed invoice PDF template in staging, from [3].",
       "found": [
-        "w02",
         "w15",
-        "w01"
+        "w01",
+        "w02"
       ],
       "cited": [
-        "w02",
         "w15",
-        "w01"
+        "w01",
+        "w02"
       ],
       "gold": [
         "w01",
@@ -969,11 +1238,14 @@
       "abstained": false,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": true,
+      "sources_shown": 3,
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.0001438339240849018,
+      "total": 0.00015449989587068558,
       "tokens": 0,
       "dropped": 0
     },
@@ -991,11 +1263,14 @@
       "abstained": true,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 3,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.4342702080029994,
-      "total": 0.6453621659893543,
+      "first_token": 0.47719166707247496,
+      "total": 0.7035555420443416,
       "tokens": 9,
       "dropped": 0
     },
@@ -1012,11 +1287,14 @@
       "abstained": true,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 1,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.12816370802465826,
-      "total": 0.33093891700264066,
+      "first_token": 0.13755316706374288,
+      "total": 0.3467378329951316,
       "tokens": 9,
       "dropped": 0
     },
@@ -1031,11 +1309,14 @@
       "abstained": true,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.004755624919198453,
+      "total": 0.004499417031183839,
       "tokens": 0,
       "dropped": 0
     },
@@ -1052,11 +1333,14 @@
       "abstained": true,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 1,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.12688833300489932,
-      "total": 0.32879095803946257,
+      "first_token": 0.13695070799440145,
+      "total": 0.34454062511213124,
       "tokens": 9,
       "dropped": 0
     },
@@ -1074,11 +1358,14 @@
       "abstained": true,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 2,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.27322816697414964,
-      "total": 0.4864895419450477,
+      "first_token": 0.2931594578549266,
+      "total": 0.5246031249407679,
       "tokens": 9,
       "dropped": 0
     },
@@ -1093,11 +1380,14 @@
       "abstained": true,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.005849041976034641,
+      "total": 0.006480167154222727,
       "tokens": 0,
       "dropped": 0
     },
@@ -1112,11 +1402,14 @@
       "abstained": true,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.003077999921515584,
+      "total": 0.0030815419740974903,
       "tokens": 0,
       "dropped": 0
     },
@@ -1131,11 +1424,14 @@
       "abstained": true,
       "claimed": [],
       "unbacked": [],
+      "raw_unbacked": [],
+      "gold_in_5": null,
+      "sources_shown": 0,
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.0031319999834522605,
+      "total": 0.0033643750939518213,
       "tokens": 0,
       "dropped": 0
     }

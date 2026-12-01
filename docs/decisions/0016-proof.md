@@ -20,7 +20,7 @@ runs in CI, or to a measurement script whose output is committed under
 `docs/` (the "Claims and evidence" table). A claim without evidence is
 removed or reworded.
 
-**A harder, independent evaluation.** `evaluation/workday_fixture.py` scripts
+**A harder evaluation.** `evaluation/workday_fixture.py` scripts
 a synthetic workday with 44 questions. Each question has the words a correct
 answer must contain, the words it must not contain, and the memories that
 support it. All of it was written before the first run and is not tuned
@@ -65,3 +65,16 @@ something worth remembering. A video's title is a smaller fact, but a true
 one. The name check is a heuristic: it can drop a correct sentence that
 uses a name the source spells differently, and it does not catch an
 invented name written in lower case.
+
+## Correction, 1 December 2026
+
+The evaluation described above is not independent, as its heading claimed:
+the author of the pipeline wrote it and fixed the pipeline against it. Only
+the first run (94%) was unseen. The three-day set was not written before its
+runs. The count of untitled watching claims used the filter's own function,
+so its zero proved nothing. It is now scored by `evaluation/media_claims.py`
+against hand-written truth. Recall@5 had counted every source shown. "Last"
+and "latest" questions now sort by time: the last watched or listened item
+is found by code, and others are answered from the best matches, newest
+first. Real window titles had been copied into tests. They are now invented,
+and tests and fixtures must not contain real captured content.

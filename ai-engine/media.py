@@ -45,7 +45,7 @@ _SUFFIXES = re.compile(
     r"\s*(?:[-–—|•·]\s*)?(?:YouTube Music|YouTube|Spotify(?: – Web Player)?|SoundCloud|Netflix|Twitch|Vimeo)\s*$",
     re.IGNORECASE,
 )
-_NOISE = re.compile(r"^\s*\(\d+\+?\)\s*|[\U0001F507-\U0001F50A]")  # "(643) " unread count, speaker icons
+_NOISE = re.compile(r"^\s*\(\d+\+?\)\s*|[\U0001F507-\U0001F50A]")  # "(12) " unread count, speaker icons
 _LYRICS = re.compile(r"\s*-\s*song and lyrics by\s*", re.IGNORECASE)
 
 
@@ -59,7 +59,7 @@ def site_for(app_name: str, url: str) -> tuple[str, str] | None:
 
 
 def clean_title(title: str) -> str:
-    """'(643) Song Title - YouTube 🔊' -> 'Song Title'."""
+    """'(12) Song Title - YouTube 🔊' -> 'Song Title'."""
     t = _NOISE.sub(" ", title or "")
     t = _LYRICS.sub(" by ", t)
     t = _SUFFIXES.sub("", t)
@@ -71,7 +71,7 @@ _SITE_NAMES = {name.lower() for name, _ in list(SITES.values()) + list(APPS.valu
 
 def bare_title(title: str) -> bool:
     """A window title that names no video, song or page: empty, or just a
-    site ("(643) YouTube 🔊" while a feed plays in the background)."""
+    site ("(12) YouTube 🔊" while a feed plays in the background)."""
     name = clean_title(title).lower()
     return not name or name in _SITE_NAMES or name in ("spotify premium", "spotify free")
 

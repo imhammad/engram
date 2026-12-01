@@ -67,7 +67,7 @@ phased plan.
   (ADR 0015).
 - Phase 8 (proof) is complete:
   - Every README claim links to a test or a measurement.
-  - A harder, independent workday evaluation with 44 questions scores 97% answer accuracy, with no answer claiming something only seen in a sidebar (docs/eval).
+  - A workday evaluation written by the pipeline's author scored 94% on its first, unseen run, and 95% of 50 questions after fixes made in response (docs/eval).
   - Benchmark scripts measure capture, search and answer latency, idle cost and index size on this Mac (docs/benchmarks.md).
   - Video and music pages keep their title and skip feeds, and Recall drops broken fragments and names its sources never mention (ADR 0016).
   - Added tracker state-machine tests in Rust and front-end smoke tests, and fixed the leaked-semaphore warning at quit.
