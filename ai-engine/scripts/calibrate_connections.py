@@ -46,7 +46,7 @@ UNRELATED = [
     ("Book flights to Kuala Lumpur for the December conference",
      "Fix the popup text overflow in the Engram window"),
     ("Research integrity agent checks citations against CrossRef and Semantic Scholar",
-     "Weather is drizzly in Alor Setar with a high of 32 degrees"),
+     "Weather is drizzly in Port Ellery with a high of 32 degrees"),
     ("Club meeting agenda: resume reviews and mock interviews next week",
      "Python virtual environment with llama.cpp built for Metal"),
     ("CORAL domain alignment improved cross-dataset accuracy on Siena",

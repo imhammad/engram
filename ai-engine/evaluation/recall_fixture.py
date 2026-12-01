@@ -67,7 +67,7 @@ TRACES = [
      "Aisha: good news, our access to the CHB-MIT extension dataset was approved this morning. I will share the download "
      "link by Monday. Please do not redistribute the files outside the lab."),
     ("t16", at(28, 16, 45), "Google Chrome", "AirAsia booking confirmation", "https://www.airasia.com/booking",
-     "Flight AK 6125 from Alor Setar to Kuala Lumpur on Friday 12 December 2026, departing 08:30 and arriving 09:25. "
+     "Flight AK 6125 from Port Ellery to Kuala Lumpur on Friday 12 December 2026, departing 08:30 and arriving 09:25. "
      "One passenger, 20 kg checked baggage."),
     # A reaction video whose page also shows another artist's album in the
     # recommendations (made-up names; the real case was seen in the Phase 7

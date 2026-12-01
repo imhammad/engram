@@ -21,22 +21,22 @@
     "untitled_media_claims": 0,
     "uncited_sentences_dropped": 2,
     "first_token_s": {
-      "p50": 0.28366304095834494,
-      "p95": 0.6331891705514863
+      "p50": 0.2809362499974668,
+      "p95": 0.6295426917029545
     },
     "full_answer_s": {
-      "p50": 1.10980916605331,
-      "p95": 2.507628154498525
+      "p50": 1.0914558751974255,
+      "p95": 2.437417800305411
     },
     "activity_answer_s": {
-      "p50": 0.0001247288892045617
+      "p50": 0.00018793751951307058
     },
-    "tokens_per_s": 38.77300400319422,
-    "peak_rss_gb": 3.561603072,
+    "tokens_per_s": 38.66191594699546,
+    "peak_rss_gb": 3.509272576,
     "consolidation": {
       "days": 2,
       "episodes": 12,
-      "seconds": 22.2
+      "seconds": 23.0
     }
   },
   "rows": [
@@ -58,7 +58,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.0007929999846965075,
+      "total": 0.0011913341004401445,
       "tokens": 0,
       "dropped": 0
     },
@@ -80,7 +80,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00018062512390315533,
+      "total": 0.0002675838768482208,
       "tokens": 0,
       "dropped": 0
     },
@@ -102,7 +102,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.0001762078609317541,
+      "total": 0.0002636250574141741,
       "tokens": 0,
       "dropped": 0
     },
@@ -124,7 +124,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00016724993474781513,
+      "total": 0.00024929200299084187,
       "tokens": 0,
       "dropped": 0
     },
@@ -146,7 +146,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 7.620803080499172e-05,
+      "total": 0.00011437502689659595,
       "tokens": 0,
       "dropped": 0
     },
@@ -168,7 +168,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 8.216709829866886e-05,
+      "total": 0.0001230000052601099,
       "tokens": 0,
       "dropped": 0
     },
@@ -190,7 +190,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 6.420910358428955e-05,
+      "total": 9.6459174528718e-05,
       "tokens": 0,
       "dropped": 0
     },
@@ -212,7 +212,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 8.220784366130829e-05,
+      "total": 0.0001265830360352993,
       "tokens": 0,
       "dropped": 0
     },
@@ -239,8 +239,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.43298029201105237,
-      "total": 1.6059615421108902,
+      "first_token": 0.4330596250947565,
+      "total": 1.6305909580551088,
       "tokens": 48,
       "dropped": 0
     },
@@ -267,8 +267,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.2675465829670429,
-      "total": 1.299642666010186,
+      "first_token": 0.2637794578913599,
+      "total": 1.2926385828759521,
       "tokens": 42,
       "dropped": 0
     },
@@ -295,8 +295,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.27842833404429257,
-      "total": 0.7887242091819644,
+      "first_token": 0.2840601250063628,
+      "total": 0.799423041054979,
       "tokens": 21,
       "dropped": 0
     },
@@ -324,8 +324,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.2863904170226306,
-      "total": 0.5189344170503318,
+      "first_token": 0.26969274994917214,
+      "total": 0.4907722088973969,
       "tokens": 9,
       "dropped": 0
     },
@@ -354,8 +354,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.6179174580611289,
-      "total": 1.10980916605331,
+      "first_token": 0.612149084219709,
+      "total": 1.0914558751974255,
       "tokens": 19,
       "dropped": 0
     },
@@ -382,8 +382,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.2621236250270158,
-      "total": 0.6502472090069205,
+      "first_token": 0.1363239160273224,
+      "total": 0.5215600000228733,
       "tokens": 16,
       "dropped": 0
     },
@@ -410,8 +410,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.14791875006631017,
-      "total": 0.7371930829249322,
+      "first_token": 0.14666591701097786,
+      "total": 0.7315699169412255,
       "tokens": 24,
       "dropped": 0
     },
@@ -421,8 +421,8 @@
       "route": "content",
       "answer": "Qwen3-4B is released under the Apache 2.0 license [2].",
       "found": [
-        "t04",
-        "t12"
+        "t12",
+        "t04"
       ],
       "cited": [
         "t12"
@@ -439,8 +439,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.28366304095834494,
-      "total": 0.7607019999995828,
+      "first_token": 0.2809362499974668,
+      "total": 0.7381368749774992,
       "tokens": 19,
       "dropped": 0
     },
@@ -448,10 +448,10 @@
       "kind": "content",
       "question": "What value of k does reciprocal rank fusion use?",
       "route": "content",
-      "answer": "The value of k used in reciprocal rank fusion is 60 [3].",
+      "answer": "The value of k used in reciprocal rank fusion is 60 [2][3].",
       "found": [
-        "t01",
         "t02",
+        "t01",
         "t04",
         "t10"
       ],
@@ -470,9 +470,9 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.7706345829647034,
-      "total": 1.1720553750637919,
-      "tokens": 16,
+      "first_token": 0.7630931669846177,
+      "total": 1.2272491669282317,
+      "tokens": 18,
       "dropped": 0
     },
     {
@@ -499,8 +499,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.3973820828832686,
-      "total": 1.2128837499767542,
+      "first_token": 0.4154435829259455,
+      "total": 1.2266594169195741,
       "tokens": 33,
       "dropped": 0
     },
@@ -528,8 +528,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.28677999996580184,
-      "total": 0.6758276249747723,
+      "first_token": 0.415315292077139,
+      "total": 0.8203521249815822,
       "tokens": 16,
       "dropped": 0
     },
@@ -557,8 +557,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.3037903751246631,
-      "total": 1.2468752081040293,
+      "first_token": 0.30630549998022616,
+      "total": 1.2600972501095384,
       "tokens": 39,
       "dropped": 0
     },
@@ -585,8 +585,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.2700485000386834,
-      "total": 1.6484002920333296,
+      "first_token": 0.2703819158487022,
+      "total": 1.6629096658434719,
       "tokens": 57,
       "dropped": 0
     },
@@ -596,8 +596,8 @@
       "route": "content",
       "answer": "You read that Stage Manager keeps the window you are working in front and centre and arranges your other apps in a strip on the left side of the screen so you can switch to them with a click [3].",
       "found": [
-        "t04",
         "t07",
+        "t04",
         "t10"
       ],
       "cited": [
@@ -615,8 +615,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.6136836670339108,
-      "total": 1.7047411249950528,
+      "first_token": 0.6147037500049919,
+      "total": 1.6964342088904232,
       "tokens": 43,
       "dropped": 0
     },
@@ -626,8 +626,8 @@
       "route": "content",
       "answer": "You watched the \"First Listen: Juno Hart - Paper Moons (Full Album Reaction)\" [1].",
       "found": [
-        "t17",
-        "t14"
+        "t14",
+        "t17"
       ],
       "cited": [
         "t17"
@@ -644,8 +644,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.26311474991962314,
-      "total": 0.7982650408521295,
+      "first_token": 0.2619284999091178,
+      "total": 0.8002656251192093,
       "tokens": 22,
       "dropped": 0
     },
@@ -655,17 +655,17 @@
       "route": "summary",
       "answer": "You were active for 3 hours 55 minutes yesterday. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You reviewed a function that checks for \"AXSecureTextField\" roles to assess field security, noting accessibility limitations and the lack of read access for password fields [2]. You explored how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation [3]. You confirmed your availability to volunteer as an interviewer for the CS club mock workshop on Wednesday at 5pm [4].",
       "found": [
+        "t06",
         "t09",
         "t07",
+        "t08",
         "t10",
-        "t11",
-        "t06",
-        "t08"
+        "t11"
       ],
       "cited": [
-        "t09",
         "t07",
-        "t08"
+        "t08",
+        "t09"
       ],
       "gold": [
         "t06",
@@ -685,7 +685,7 @@
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.00031916704028844833,
+      "total": 0.0003364591393619776,
       "tokens": 0,
       "dropped": 0
     },
@@ -695,16 +695,16 @@
       "route": "summary",
       "answer": "You were active for 4 hours on Thursday 26 November. Most of it went to Google Chrome (1 hour 55 minutes), Visual Studio Code (1 hour 15 minutes), Notes (40 minutes). You reviewed a hybrid search function that combines keyword and vector rankings, removing stopwords to improve FTS5 query accuracy [1]. You analyzed Reciprocal Rank Fusion and found it outperformed Condorcet methods in TREC experiments using a 1/(k+rank) formula with k=60 [2]. You discussed improvements in seizure detection with Dr. Lee, noting a 17 percentage point increase in sensitivity and reduced false alarms after Euclidean alignment, with action items to rerun EEGNet and prepare figures [4]. You studied EEG's role in recording neocortical neuron activity and its application in diagnosing epilepsy [5].",
       "found": [
-        "t01",
-        "t05",
-        "t02",
         "t04",
-        "t03"
+        "t02",
+        "t03",
+        "t05",
+        "t01"
       ],
       "cited": [
-        "t02",
-        "t04",
         "t01",
+        "t04",
+        "t02",
         "t03"
       ],
       "gold": [
@@ -724,7 +724,7 @@
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.00020233308896422386,
+      "total": 0.00019708392210304737,
       "tokens": 0,
       "dropped": 0
     },
@@ -732,17 +732,16 @@
       "kind": "summary",
       "question": "Give me a recap of today",
       "route": "summary",
-      "answer": "You were active for 3 hours 25 minutes today. Most of it went to Google Chrome (1 hour 35 minutes), Visual Studio Code (1 hour 30 minutes), Slack (20 minutes). Reviewed and analyzed a full album reaction video by Juno Hart titled \"Paper Moons\" [1]. Confirmed flight details for AirAsia AK 6125 from Alor Setar to Kuala Lumpur on 12 December 2026 [2]. Received confirmation of access to the CHB-MIT extension dataset for lab research [3].",
+      "answer": "You were active for 3 hours 25 minutes today. Most of it went to Google Chrome (1 hour 35 minutes), Visual Studio Code (1 hour 30 minutes), Slack (20 minutes). Reviewed and analyzed a full album reaction video featuring Juno Hart's \"Paper Moons\" [1]. Confirmed access to the CHB-MIT extension dataset for lab research, with a note on non-redistribution [3].",
       "found": [
-        "t17",
-        "t13",
-        "t15",
         "t14",
         "t12",
-        "t16"
+        "t13",
+        "t15",
+        "t16",
+        "t17"
       ],
       "cited": [
-        "t16",
         "t17",
         "t15"
       ],
@@ -762,9 +761,9 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.00017574988305568695,
-      "total": 3.77646154188551,
-      "tokens": 121,
+      "first_token": 0.00015395903028547764,
+      "total": 3.0153056250419468,
+      "tokens": 90,
       "dropped": 2
     },
     {
@@ -773,17 +772,17 @@
       "route": "summary",
       "answer": "You were active for 3 hours 55 minutes on Friday 27 November. Most of it went to Visual Studio Code (2 hours), Google Chrome (1 hour 30 minutes), Mail (15 minutes). You reviewed a function that checks for \"AXSecureTextField\" roles to assess field security, noting accessibility limitations and the lack of read access for password fields [2]. You explored how to set a raw 256-bit AES key in SQLCipher using PRAGMA key with a hex literal, bypassing key derivation [3]. You confirmed your availability to volunteer as an interviewer for the CS club mock workshop on Wednesday at 5pm [4].",
       "found": [
+        "t06",
         "t09",
         "t07",
+        "t08",
         "t10",
-        "t11",
-        "t06",
-        "t08"
+        "t11"
       ],
       "cited": [
-        "t09",
         "t07",
-        "t08"
+        "t08",
+        "t09"
       ],
       "gold": [
         "t06",
@@ -803,7 +802,7 @@
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.00033762515522539616,
+      "total": 0.00033937511034309864,
       "tokens": 0,
       "dropped": 0
     },
@@ -813,16 +812,16 @@
       "route": "summary",
       "answer": "You were active for 4 hours on Thursday 26 November. Most of it went to Google Chrome (1 hour 55 minutes), Visual Studio Code (1 hour 15 minutes), Notes (40 minutes). You reviewed a hybrid search function that combines keyword and vector rankings, removing stopwords to improve FTS5 query accuracy [1]. You analyzed Reciprocal Rank Fusion and found it outperformed Condorcet methods in TREC experiments using a 1/(k+rank) formula with k=60 [2]. You discussed improvements in seizure detection with Dr. Lee, noting a 17 percentage point increase in sensitivity and reduced false alarms after Euclidean alignment, with action items to rerun EEGNet and prepare figures [4]. You studied EEG's role in recording neocortical neuron activity and its application in diagnosing epilepsy [5].",
       "found": [
-        "t01",
-        "t05",
-        "t02",
         "t04",
-        "t03"
+        "t02",
+        "t03",
+        "t05",
+        "t01"
       ],
       "cited": [
-        "t02",
-        "t04",
         "t01",
+        "t04",
+        "t02",
         "t03"
       ],
       "gold": [
@@ -842,7 +841,7 @@
       "retrieved_gold": true,
       "cited_gold": true,
       "first_token": null,
-      "total": 0.00022433302365243435,
+      "total": 0.0002015829086303711,
       "tokens": 0,
       "dropped": 0
     },
@@ -869,8 +868,8 @@
       "correct": true,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.40937749994918704,
-      "total": 2.366646667011082,
+      "first_token": 0.4140133748296648,
+      "total": 2.3732080420013517,
       "tokens": 81,
       "dropped": 0
     },
@@ -897,8 +896,8 @@
       "correct": false,
       "retrieved_gold": true,
       "cited_gold": true,
-      "first_token": 0.15019945800304413,
-      "total": 0.5724001249764115,
+      "first_token": 0.15009375009685755,
+      "total": 0.5601012089755386,
       "tokens": 17,
       "dropped": 0
     },
@@ -920,7 +919,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.0047542499378323555,
+      "total": 0.007111416896805167,
       "tokens": 0,
       "dropped": 0
     },
@@ -942,7 +941,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.007208249997347593,
+      "total": 0.0034796660766005516,
       "tokens": 0,
       "dropped": 0
     },
@@ -964,7 +963,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00495162489823997,
+      "total": 0.0032900830265134573,
       "tokens": 0,
       "dropped": 0
     },
@@ -986,7 +985,7 @@
       "retrieved_gold": null,
       "cited_gold": null,
       "first_token": null,
-      "total": 0.00402541714720428,
+      "total": 0.003032249864190817,
       "tokens": 0,
       "dropped": 0
     },
@@ -1009,8 +1008,8 @@
       "correct": true,
       "retrieved_gold": null,
       "cited_gold": null,
-      "first_token": 0.13902304181829095,
-      "total": 0.35123087489046156,
+      "first_token": 0.13058654102496803,
+      "total": 0.3440054580569267,
       "tokens": 9,
       "dropped": 0
     }
