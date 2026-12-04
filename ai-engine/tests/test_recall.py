@@ -93,6 +93,13 @@ def test_initialisms_and_quoted_titles_do_not_split_a_sentence():
     ]
 
 
+def test_a_quoted_note_of_two_sentences_stays_one_sentence():
+    text = 'The most recent note you wrote was: "Run 0007 outside a transaction. Tell Tom in the morning." [1]'
+    assert recall.split_sentences(text) == [text]
+    clean, dropped, _ = recall.check_citations(text, ["Notes Late notes Run 0007 outside a transaction. Tell Tom in the morning."])
+    assert clean == text and dropped == 0
+
+
 def test_file_names_and_terse_answers_survive():
     assert recall.split_sentences("I edited parser.py to read files [1]. Done.") == ["I edited parser.py to read files [1].", "Done."]
     clean, dropped, _ = recall.check_citations("LED-482 [1]", ["see ticket LED-482"])
