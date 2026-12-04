@@ -15,7 +15,7 @@
 
 https://github.com/user-attachments/assets/5f048aeb-e739-4073-ad84-f18520d07ecb
 
-<p align="center"><sub>Engram running in demo mode, with an invented workday: yesterday's recap, then three questions asked from the ask bar.</sub></p>
+<p align="center"><sub>Engram in demo mode, with an invented workday: the dashboard, yesterday's recap, and three questions answered with their sources.</sub></p>
 
 ## How it works in 60 seconds
 
