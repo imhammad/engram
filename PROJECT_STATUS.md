@@ -88,9 +88,14 @@ with FTS5 and sqlite-vec.
 ## Git workflow
 Branch per feature → PR → merge → delete branch → sync local main.
 Conventional commit prefixes: feat/fix/chore/docs.
+- Phase 9 (identity, README, release):
+  - One generated glyph is used for the app icon, the menu bar, the floating mark and the README, with an ember signature accent (docs/identity.md, ADR 0017).
+  - The README is rewritten around four hand-drawn diagrams and one invented day.
+  - An unsigned .dmg with a model installer is prepared, along with a write-up on consolidation and forgetting.
+  - Two of the three open evaluation misses are fixed.
 
 ## Next planned phase
-Phase 9 of the new plan (to be confirmed with the owner).
+Phase 10 of the new plan (to be confirmed with the owner).
 
 ## Known open items
 - OCR still picks up UI chrome within a scoped window; the quality
