@@ -18,6 +18,8 @@ for package in ("llama_cpp", "sqlcipher3", "sqlite_vec", "sentence_transformers"
 
 # Numbered schema migrations, read at startup from next to store.py.
 datas += [("migrations/*.sql", "migrations")]
+# Demo mode loads the invented workday (demo.py).
+hiddenimports += ["evaluation", "evaluation.workday_fixture"]
 
 
 a = Analysis(

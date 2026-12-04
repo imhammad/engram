@@ -108,6 +108,11 @@ db.close_interrupted_sessions()
 # First start on the Phase 3 store: bring over the old plain database.
 legacy_import.import_legacy(paths.get_data_dir(), embed_text)
 
+# Demo mode, for screen recordings: an empty store filled with an invented day.
+import demo
+if demo.mode():
+    print(f"Demo mode ({demo.mode()}): loaded {demo.seed(embed_text)} invented traces; nothing real is recorded.")
+
 
 class MemoryCreate(BaseModel):
     content: str
@@ -202,6 +207,8 @@ def user_rules() -> list[dict]:
 @app.post("/activity")
 def record_activity(entry: ActivityEntry):
     """A window switch: closes the current session and opens a new one."""
+    if demo.mode():
+        return {"ignored": True, "reason": "demo mode"}
     if is_system_process(entry.app_name):
         return {"ignored": True, "reason": "system dialog"}
     # The shell already skips excluded windows; this is the second check.
@@ -213,6 +220,8 @@ def record_activity(entry: ActivityEntry):
 @app.post("/activity/stop")
 def stop_activity(stop: ActivityStop):
     """Activity paused: idle, sleep, screen lock or quit. Ends the open session."""
+    if demo.mode():
+        return {"closed": False}
     reason = stop.reason if stop.reason in ("idle", "sleep", "lock", "pause", "quit") else "idle"
     ended_at = stop.ended_at
     if ended_at is None and stop.ended_seconds_ago:
@@ -322,6 +331,8 @@ def extract_capture_text(request: ScreenCaptureRequest, other_windows: list[str]
 
 @app.post("/capture/screen")
 def capture_screen(request: ScreenCaptureRequest = ScreenCaptureRequest()):
+    if demo.mode():
+        return {"saved": False, "reason": "Demo mode: nothing real is recorded."}
     app_name = request.app_name
     title = redact(request.window_title)
     url = redact(request.url)
@@ -383,6 +394,8 @@ def capture_screen(request: ScreenCaptureRequest = ScreenCaptureRequest()):
 
 @app.post("/capture/audio")
 def capture_audio():
+    if demo.mode():
+        return {"saved": False, "reason": "Demo mode: nothing real is recorded."}
     try:
         transcript = redact(record_and_transcribe())
     except Exception as exc:

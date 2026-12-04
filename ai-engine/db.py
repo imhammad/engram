@@ -113,6 +113,10 @@ def update_trace_content(memory_id: str, content: str, embedding: list[float]) -
     return True
 
 
+def memory_count() -> int:
+    return connect().execute("SELECT COUNT(*) FROM traces").fetchone()[0]
+
+
 def delete_all_memories() -> int:
     """Everything remembered: traces and what was built from them."""
     conn = connect()
