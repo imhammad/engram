@@ -26,7 +26,9 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": [
+      "app"
+    ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -36,6 +38,12 @@
     ],
     "externalBin": [
       "binaries/engram-ai-engine"
-    ]
+    ],
+    "macOS": {
+      "signingIdentity": "-",
+      "hardenedRuntime": false
+    },
+    "shortDescription": "A private memory for your Mac",
+    "category": "Productivity"
   }
 }

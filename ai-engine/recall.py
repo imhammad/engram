@@ -309,7 +309,9 @@ SYSTEM_PROMPT = (
     "You are Engram, a private memory assistant. Answer the user's question using ONLY the numbered "
     "sources from their own memories, speaking to them as \"you\". Rules: every sentence must end with the number of the source it "
     "comes from, like [1] or [2][3]. Do not use outside knowledge. Do not invent details. Keep it to "
-    "one to four short sentences."
+    "one to four short sentences. Give the specific details the sources contain (names, numbers, values, "
+    "file and function names) rather than describing them in general terms; a value written in code or SQL "
+    "counts."
     + MEDIA_RULE
     + " If the sources do not contain the answer, reply with exactly: "
     + NOT_FOUND
@@ -335,6 +337,22 @@ _ABBREVIATIONS = ("Dr.", "Mr.", "Mrs.", "Ms.", "Prof.", "St.", "e.g.", "i.e.", "
 _STOP = re.compile(r"[.!?]")
 
 
+def _protect_quoted(text: str) -> str:
+    out, inside = [], False
+    for i, ch in enumerate(text):
+        if ch == '"':
+            inside = not inside
+        elif ch == "“":
+            inside = True
+        elif ch == "”":
+            inside = False
+        if inside and ch in ".!?":
+            ch = {".": "\x00", "!": "\x01", "?": "\x02"}[ch]
+        out.append(ch)
+    # A quote never closed is not a quote: leave that text as it was.
+    return "".join(out) if not inside else text
+
+
 def split_sentences(text: str) -> list[str]:
     """Split an answer into sentences, keeping trailing citations ("... brain.[1]")
     with their sentence and not splitting on "Dr.", "2.0", "U.S.A", a quoted "Title!" or "...".
@@ -346,7 +364,9 @@ def split_sentences(text: str) -> list[str]:
     # Initialisms: "U.S.A President", "the U.S. market", "A.I." stay one sentence.
     protected = re.sub(r"(?<=\b[A-Z])\.(?=[A-Z]\b)", "\x00", protected)
     protected = re.sub(r"(?<=[A-Z]\x00[A-Z])\.", "\x00", protected)
-    # Punctuation inside a quoted title ("Desert Gone Quiet!") does not end the sentence.
+    # Punctuation inside quotes ("Desert Gone Quiet!", a quoted note of two
+    # sentences) does not end the sentence.
+    protected = _protect_quoted(protected)
     protected = re.sub(r"[.!?](?=[\"”’])", lambda m: {".": "\x00", "!": "\x01", "?": "\x02"}[m.group(0)], protected)
     protected = protected.replace("...", "\x00\x00\x00")
     pieces = re.findall(r"[^.!?\n]+(?:[.!?]+(?:\s*\[\d+\])*)?|\s*\[\d+\]", protected)
@@ -575,17 +595,15 @@ def _recall(question: str, llm, embed: Callable[[str], list[float]], tz=None, no
         return
     ids = relevant_search(question, q_embedding, limit=MAX_SOURCES, since=since, until=until, app=app)
     by_id = db.get_memories_by_ids(ids)
-    # Consolidated episodes first: they summarise whole stretches of work and
-    # survive after their raw traces fade (ADR 0013).
     from search import STOPWORDS
     q_words = {w for w in re.findall(r"[a-z0-9]+", question.lower()) if len(w) >= 4 and w not in STOPWORDS}
     episodes = db.get_episodes_by_ids(db.episode_search(q_words, q_embedding, since, until))
-    sources = [Source(i, e["id"], ", ".join(a["app_name"] for a in e["apps"][:2]), e["title"], "", e["started_at"],
-                      f"Episode: {e['title']}. {_CITE.sub('', e['summary']).strip()}", kind="episode")
-               for i, e in enumerate(episodes.values(), 1)]
-    for s in build_sources([by_id[i] for i in ids if i in by_id], question):
-        s.n = len(sources) + 1
-        sources.append(s)
+    # The raw memories come first, since they hold the details; episodes follow
+    # and still answer when their raw traces have faded (ADR 0013).
+    sources = build_sources([by_id[i] for i in ids if i in by_id], question)
+    for e in episodes.values():
+        sources.append(Source(len(sources) + 1, e["id"], ", ".join(a["app_name"] for a in e["apps"][:2]), e["title"], "",
+                              e["started_at"], f"Episode: {e['title']}. {_CITE.sub('', e['summary']).strip()}", kind="episode"))
     # Songs, videos and sites often exist only as window titles in activity:
     # add matching sessions as sources too.
     for item in activity_matches(question, period, tz):

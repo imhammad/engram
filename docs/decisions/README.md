@@ -35,5 +35,6 @@ the link in both.
 - [0014: Forgetting by design](0014-forgetting-by-design.md)
 - [0015: The presence: menu-bar mode, a floating mark and global shortcuts](0015-the-presence.md)
 - [0016: Proof: claims backed by tests and measurements, and media pages keep their titles](0016-proof.md)
+- [0017: Identity and the first release](0017-identity-and-release.md)
 
 See also [the security write-up](../threat-model.md), [the Recall evaluations](../eval/README.md) and [the benchmarks](../benchmarks.md).

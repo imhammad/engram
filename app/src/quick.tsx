@@ -6,6 +6,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import "./fonts";
 import "./quick.css";
 import { api, apiStream } from "./lib/api";
+import Glyph from "./components/Glyph";
 
 // The mini Recall panel: opened by the mark or by the ask shortcut, from any
 // app, without taking focus away from it until you type (ADR 0015).
@@ -124,12 +125,7 @@ function Quick() {
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden rounded-[14px] border border-border bg-canvas font-sans text-ink">
       <div className="flex items-center gap-3 border-b border-border px-4 py-3">
-        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 fill-accent" aria-hidden="true">
-          <path
-            opacity="0.85"
-            d="M3 15.2 C 6.5 14.6, 9.5 11.6, 13 10.4 C 15.6 9.5, 17.8 9.2, 19.6 9.6 C 21.2 10 21.2 12 19.6 12.4 C 17.6 12.9, 15.6 12.6, 13.3 13.2 C 9.8 14.1, 6.6 15.6, 3 15.4 Z"
-          />
-        </svg>
+        <Glyph small className="h-6 w-6 shrink-0 text-trace" />
         <input
           ref={input}
           value={question}

@@ -195,14 +195,16 @@ QUESTIONS = [
 ]
 
 
-def load(embed) -> None:
-    """Insert the fixture into the configured store, as raw captures."""
+def load(embed, shift: timedelta = timedelta(0)) -> None:
+    """Insert the fixture into the configured store, as raw captures.
+    shift moves every time (demo mode uses it to make the workday yesterday)."""
     import db
 
     for tid, when, app, title, url, text in TRACES:
         db.insert_trace(text, embed(text), source="screen_ocr", app_name=app, window_title=title, url=url,
-                        created_at=when.astimezone(timezone.utc).isoformat(), trace_id=tid, text_source="accessibility")
+                        created_at=(when + shift).astimezone(timezone.utc).isoformat(), trace_id=tid,
+                        text_source="accessibility")
     for app, start, minutes, *title in SESSIONS:
-        s = start.astimezone(timezone.utc)
+        s = (start + shift).astimezone(timezone.utc)
         db.insert_session(app, title[0] if title else "", s.isoformat(),
                           (s + timedelta(minutes=minutes)).isoformat(), "switch")

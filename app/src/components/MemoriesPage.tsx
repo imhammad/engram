@@ -241,9 +241,10 @@ async function captureAudio() {
             </button>
             <button
               onClick={() => deleteMemory(m.id)}
+              aria-label="Delete this memory"
               className="text-xs text-ink-muted hover:text-red-600"
             >
-              ✕
+              Delete
             </button>
           </div>
         </div>
