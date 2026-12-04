@@ -154,7 +154,9 @@ pub fn run() {
             app.manage(PauseItem(pause_item));
 
             TrayIconBuilder::with_id(TRAY_ID)
-                .icon(app.default_window_icon().unwrap().clone())
+                // The glyph as a template image: macOS tints it for light and dark menu bars.
+                .icon(tauri::image::Image::from_bytes(include_bytes!("../icons/tray-template@2x.png"))?)
+                .icon_as_template(true)
                 .tooltip("Engram")
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id.as_ref() {

@@ -7,6 +7,7 @@ import DashboardPage from "./components/DashboardPage";
 import SettingsPage from "./components/SettingsPage";
 import LedgerPage from "./components/LedgerPage";
 import RecallPage from "./components/RecallPage";
+import Glyph from "./components/Glyph";
 
 type Tab = "recall" | "dashboard" | "memories" | "ledger" | "settings";
 
@@ -106,6 +107,7 @@ function App() {
     <div className="flex h-screen w-screen bg-canvas font-sans text-ink">
       <aside className="w-64 border-r border-border bg-surface-muted p-4">
         <h1 className="mb-6 flex items-center gap-2 text-lg font-semibold">
+          <Glyph small className="h-7 w-7 text-trace" />
           Engram
         </h1>
         <nav className="flex flex-col gap-1">

@@ -1,0 +1,9 @@
+{
+  "canvas":  {"light": "#F7F5F2", "dark": "#1E1C19"},
+  "surface": {"light": "#FFFFFF", "dark": "#26231F"},
+  "border":  {"light": "#E5E2DC", "dark": "#3A3530"},
+  "ink":     {"light": "#22201C", "dark": "#EDE9E3"},
+  "muted":   {"light": "#6B6B65", "dark": "#A8A29A"},
+  "teal":    {"light": "#0F6B5C", "dark": "#7CC4AD"},
+  "accent":  {"light": "#C2410C", "dark": "#F08A5D"}
+}
